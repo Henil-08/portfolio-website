@@ -12,7 +12,7 @@ import { heightAt } from "./terrain";
 import { Cone, FootballBody, TYRE_H, TYRE_R, Tyre } from "./models/props";
 import { nightGlow } from "./models/props/shared";
 import { ease } from "./smooth";
-import { NEXT } from "./look";
+import { LOOK_B, NEXT } from "./look";
 import { garageView } from "./garage/state";
 
 // Lighting keyframes, Concrete & Ink (docs/BRAND.md "World"). The day/night cycle blends
@@ -40,6 +40,19 @@ export const SCENES_NEXT = {
   day: { ...SCENES.day, sun: 3.1, sunColor: "#fff3e6", hemi: 0.12, hemiSky: "#dde6f0", hemiGround: "#b3ada2", env: 0.16, exposure: 1.1, toe: 0.5 },
   golden: { ...SCENES.golden, sun: 2.7, sunColor: "#ffcfa3", hemi: 0.14, hemiSky: "#e4e2ea", hemiGround: "#958d82", env: 0.13, exposure: 1.15, toe: 0.55 },
   night: { ...SCENES.night, sun: 0.55, sunColor: "#9db4d8", hemi: 0.2, hemiSky: "#3a475a", hemiGround: "#101215", env: 0.025, exposure: 1.35, toe: 0.75 },
+} as const;
+
+// Route B (look.ts LOOK_B, /docs/brand/evolve): the polish pass with light that has a direction.
+// The key is warmer and stronger and the fill cooler and lower, about 7:1 on the ground by day
+// against next's 4:1 (fill = hemi + env x 1.28: 0.21 against next's 0.33), so a form has a lit side and a shade side. The sky goes cool overhead and
+// warm paper at the horizon, and the fog takes the horizon's colour, so distance reads as haze
+// instead of everything sitting at one grey. Night is blue, not black: a stronger cool moon over a
+// blue sky fill, opened up by the exposure, so roofs, trees and the car keep their silhouettes
+// against the sky while the lamps and the orange still carry the picture.
+export const SCENES_B = {
+  day: { ...SCENES_NEXT.day, sun: 3.5, sunColor: "#ffeedb", hemi: 0.07, hemiSky: "#c3d4e6", hemiGround: "#a8987c", env: 0.11, exposure: 1.06, top: "#b4c6d2", mid: "#ebe4d6", bottom: "#e3d8c5", fog: "#e6dccb" },
+  golden: { ...SCENES_NEXT.golden, sun: 3.0, sunColor: "#ffb979", hemi: 0.09, hemiSky: "#c8cde4", hemiGround: "#8f7f6c", env: 0.1, exposure: 1.12, top: "#a9b8cc", mid: "#f0d6b8", bottom: "#e5cfb6", fog: "#e9d3ba" },
+  night: { ...SCENES_NEXT.night, sun: 0.9, sunColor: "#88aee6", hemi: 0.3, hemiSky: "#3c5680", hemiGround: "#12161d", env: 0.03, exposure: 1.55, toe: 0.6, top: "#070c18", mid: "#16213a", bottom: "#0d121c", fog: "#182139" },
 } as const;
 
 // The garage studio (bloom/state.ts `studio`): the proposal's turntable light (app/docs/brand/world
@@ -120,7 +133,7 @@ export function Weather() {
 
 type Params = { sun: number; sunColor: THREE.Color; hemi: number; hemiSky: THREE.Color; hemiGround: THREE.Color; env: number; exposure: number; toe: number; top: THREE.Color; mid: THREE.Color; bottom: THREE.Color; fog: THREE.Color };
 const K = Object.fromEntries(
-  Object.entries(NEXT ? SCENES_NEXT : SCENES).map(([k, v]) => [
+  Object.entries(LOOK_B ? SCENES_B : NEXT ? SCENES_NEXT : SCENES).map(([k, v]) => [
     k,
     { exposure: 1, toe: 1, ...v, sunColor: new THREE.Color(v.sunColor), hemiSky: new THREE.Color(v.hemiSky), hemiGround: new THREE.Color(v.hemiGround), top: new THREE.Color(v.top), mid: new THREE.Color(v.mid), bottom: new THREE.Color(v.bottom), fog: new THREE.Color(v.fog) },
   ])

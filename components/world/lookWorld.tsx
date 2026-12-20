@@ -96,6 +96,52 @@ export function LookTone() {
   return <primitive object={effect} />;
 }
 
+/* ------------------------------------------------------------------ route B grade */
+
+// Route B (look.ts LOOK_B): after the tone map, three small moves, all in a perceptual space (the
+// square root of the mapped colour, close to sRGB), so they act on what the eye sees:
+//  1. split tone: shade leans cool, light leans warm (multiplied, so paper stays paper-bright);
+//  2. a saturation budget: only mid-saturated greens and blues (grass, leaves, water, sky) are lifted.
+//     Neutrals (paper, concrete, sand, ink, asphalt; under ~0.12, and anything warm) and the fully saturated
+//     orange are left exactly where they are, so R04 One orange still holds;
+//  3. a gentle S in the mid-tones for contrast, ends pinned so paper and ink don't move.
+const GRADE = /* glsl */ `
+uniform float amount;
+const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
+  vec3 p = sqrt(max(inputColor.rgb, 0.0));
+  float l = dot(p, LUMA);
+  vec3 tint = mix(vec3(0.95, 0.985, 1.045), vec3(1.03, 1.0, 0.955), smoothstep(0.25, 0.8, l));
+  p *= mix(vec3(1.0), tint, amount);
+  float mx = max(p.r, max(p.g, p.b));
+  float mn = min(p.r, min(p.g, p.b));
+  float s = (mx - mn) / max(mx, 1e-4);
+  // warm sand and gravel sit near 0.1 after the key's warmth: they stay neutral, only greens and blues lift
+  float hueGB = smoothstep(-0.02, 0.06, p.g - p.r) + smoothstep(0.0, 0.08, p.b - p.r);
+  float lift = smoothstep(0.12, 0.22, s) * (1.0 - smoothstep(0.55, 0.8, s)) * clamp(hueGB, 0.0, 1.0);
+  float pl = dot(p, LUMA);
+  p = mix(vec3(pl), p, 1.0 + 0.35 * lift * amount);
+  vec3 q = clamp(p, 0.0, 1.0);
+  p = mix(p, q * q * (3.0 - 2.0 * q), 0.14 * amount);
+  outputColor = vec4(p * p, inputColor.a);
+}`;
+
+export class LookGradeEffect extends Effect {
+  constructor() {
+    super("LookGradeEffect", GRADE, { blendFunction: BlendFunction.SRC, uniforms: new Map([["amount", new THREE.Uniform(1)]]) });
+  }
+}
+
+/** Route B's colour grade (World.tsx, after LookTone). Eases off in the garage studio, whose paper light is the approved one. */
+export function LookGrade() {
+  const effect = useMemo(() => new LookGradeEffect(), []);
+  useEffect(() => () => effect.dispose(), [effect]);
+  useFrame(() => {
+    effect.uniforms.get("amount")!.value = 1 - studio.k;
+  });
+  return <primitive object={effect} />;
+}
+
 /** Without a composer (phones' light version) the renderer tone maps; its exposure follows here. */
 export function LookExposure() {
   useFrame((state) => {

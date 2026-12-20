@@ -30,8 +30,8 @@ import "./aoTransparency";
 import { indoor } from "./indoor";
 import { cullFrame, pauseCulling } from "./instanceCull";
 import { COARSE, TIERS, governor, useQuality } from "./quality";
-import { LOOK_TIERS, NEXT } from "./look";
-import { CarFill, ContactShadow, LookEnvironment, LookExposure, LookTier, LookTone, StaticAO } from "./lookWorld";
+import { LOOK_B, LOOK_TIERS, NEXT } from "./look";
+import { CarFill, ContactShadow, LookEnvironment, LookExposure, LookGrade, LookTier, LookTone, StaticAO } from "./lookWorld";
 
 export default function World() {
   // Phones get the light version from the start (quality.ts: Low, no post, MSAA on the canvas).
@@ -125,6 +125,8 @@ export default function World() {
             <>{T.ao && <N8AO halfRes aoRadius={1.6} intensity={1.4} distanceFalloff={0.7} color="#151515" />}</>
             <Bloom luminanceThreshold={1} luminanceSmoothing={0.2} intensity={0.25} mipmapBlur />
             <LookTone />
+            {/* route B (look.ts LOOK_B): the colour grade, on the mapped image before the AA */}
+            <>{LOOK_B && <LookGrade />}</>
             <>{!L.msaa && <SMAA />}</>
             <>{L.grain && <Noise premultiply={false} blendFunction={BlendFunction.OVERLAY} opacity={0.045} />}</>
             <>{L.grain && <Vignette offset={0.3} darkness={0.18} />}</>

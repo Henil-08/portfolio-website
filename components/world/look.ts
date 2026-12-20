@@ -30,28 +30,40 @@
 import * as THREE from "three";
 import type { Tier } from "./quality";
 
-type Choice = "current" | "next";
+type Choice = "current" | "next" | "b";
+const CHOICES: readonly Choice[] = ["current", "next", "b"];
 
-/** A `?name=next|current` switch, remembered in this browser under `hg-<name>`. */
+/** A `?name=next|b|current` switch, remembered in this browser under `hg-<name>`. */
 function choice(name: string): Choice {
   if (typeof window === "undefined") return "current";
   const key = `hg-${name}`;
-  const q = new URLSearchParams(window.location.search).get(name);
-  if (q === "next" || q === "current") {
+  const q = new URLSearchParams(window.location.search).get(name) as Choice | null;
+  if (q && CHOICES.includes(q)) {
     try {
       window.localStorage.setItem(key, q);
     } catch {}
     return q;
   }
   try {
-    return window.localStorage.getItem(key) === "next" ? "next" : "current";
+    const kept = window.localStorage.getItem(key) as Choice | null;
+    return kept && CHOICES.includes(kept) ? kept : "current";
   } catch {
     return "current";
   }
 }
 
-/** The rendering polish pass is on (`?look=next`). */
-export const NEXT = choice("look") === "next";
+const LOOK = choice("look");
+/**
+ * Route B (docs/BRAND.md 2026-12-20, /docs/brand/evolve): `?look=b` is the polish pass plus the
+ * evolved light: a warmer, stronger key over a cooler, lower fill (about 7:1 on the ground by
+ * day), a sky that is cool overhead and warm at the horizon so distance reads, a blue night
+ * instead of a black one, and a colour grade (lookWorld.tsx LookGrade) that splits warm
+ * highlights from cool shade and lifts only the mid-saturated colours (grass, leaves, water),
+ * leaving paper, concrete, ink and the orange where they are.
+ */
+export const LOOK_B = LOOK === "b";
+/** The rendering polish pass is on (`?look=next`, and under `?look=b`). */
+export const NEXT = LOOK === "next" || LOOK_B;
 /** The lower, longer chase camera (`?cam=next`). */
 export const CAM_NEXT = choice("cam") === "next";
 /** The quiet driving HUD (`?hud=next`). */
