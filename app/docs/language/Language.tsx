@@ -29,7 +29,8 @@ function Cap({ children }: { children: React.ReactNode }) {
 
 export default function Language() {
   const [dark, setDark] = useState(false);
-  const [mascot, setMascot] = useState(false);
+  // Dot is part of this language, always on. (Pip, the plain dot, stays for tiny sizes.)
+  const mascot = true;
   const [mood, setMood] = useState<Mood>("idle");
   const [tone, setTone] = useState<Tone>("ink");
   const [replay, setReplay] = useState(0);
@@ -61,7 +62,6 @@ export default function Language() {
           ))}
         </nav>
         <div className="side-switches">
-          <Toggle on={mascot} onChange={setMascot} label="Mascot" />
           <Toggle on={dark} onChange={setDark} label="Dark" />
         </div>
       </aside>
@@ -99,7 +99,7 @@ export default function Language() {
 
         {/* ---------- 2 logo ---------- */}
         <section className="sec">
-          <Head n={2} title="Logo" line="A lowercase wordmark with a round, raised dot. With the mascot on, the dot wakes up." />
+          <Head n={2} title="Logo" line="A lowercase wordmark whose i is dotted by Dot. The symbol is Dot alone." />
           <div className="grid g-3">
             <figure className="tile t-wide on-paper">
               <Wordmark size={120} />
@@ -153,7 +153,7 @@ export default function Language() {
 
         {/* ---------- 3 mascot ---------- */}
         <section className="sec">
-          <Head n={3} title="Mascot" line="Optional. Dot is the face of my agent, so its moods are agent states. Switch it on in the sidebar to see it across the system." />
+          <Head n={3} title="Mascot" line="Dot is the face of my agent, so its moods are agent states." />
           <div className="mascot">
             <figure className="tile mascot-stage">
               <Dot size={260} mood={mood} tone={tone} shadow />
