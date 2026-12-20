@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import Cursor from "@/components/brand/Cursor";
+import { UI_B_SCRIPT } from "@/components/brand/ui";
 import "./globals.css";
 
 // The brand type (docs/BRAND.md): IBM Plex Sans for everything, Plex Mono for codes and figures.
@@ -30,7 +31,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${plex.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${plex.variable} ${plexMono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* route B's interface switch (components/brand/ui.ts): sets html[data-ui] before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: UI_B_SCRIPT }} />
+      </head>
       <body className="min-h-screen">
         {children}
         <Cursor />

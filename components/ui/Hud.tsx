@@ -17,6 +17,7 @@ import PowerMeter from "./PowerMeter";
 import { pop } from "@/components/world/sound";
 import { PanelBody, ProjectItem, useSheetBox, zoneCode, zoneMeta } from "./Panels";
 import { Decode, Stage, d } from "@/components/brand/motion";
+import { useUiB } from "@/components/brand/ui";
 import { projects } from "@/content/projects";
 import Ask from "./Ask";
 import MapMenu from "./MapMenu";
@@ -115,6 +116,8 @@ function Tab({ label, k, onClick, className = "", children }: { label: string; k
  * A `box` (the garage's reading panel, Panels.tsx `useSheetBox`) places it exactly, full height.
  */
 function Sheet({ code, kicker, title, onClose, box, children }: { code: string; kicker: string; title: string; onClose: () => void; box?: CSSProperties | null; children: React.ReactNode }) {
+  // route B (components/brand/ui.ts): the place code leaves the header, the kicker names it
+  const uiB = useUiB();
   const sheet = (
     <Stage motion className={box ? "flex min-h-0 flex-1 flex-col" : "fixed inset-x-3 bottom-3 z-30 flex max-h-[62svh] flex-col sm:inset-x-auto sm:bottom-auto sm:right-5 sm:top-[4.5rem] sm:max-h-[calc(100svh-11rem)] sm:w-[440px]"}>
       {(run) => (
@@ -122,7 +125,7 @@ function Sheet({ code, kicker, title, onClose, box, children }: { code: string; 
           <div className="relative flex items-center gap-3 px-4 py-2 font-mono text-[12px] text-white">
             <span className="dsa-x absolute inset-0 bg-ink" style={d(80)} />
             <span className="relative min-w-0 truncate">
-              <Decode text={`${code} · ${kicker}`} run={run} delay={200} />
+              <Decode text={uiB ? kicker : `${code} · ${kicker}`} run={run} delay={200} />
             </span>
             <button onClick={onClose} aria-label="Close" className="relative ml-auto flex shrink-0 items-center gap-1.5 transition hover:text-signal">
               <span className="bg-white px-1.5 text-ink pointer-coarse:hidden">Esc</span> Close

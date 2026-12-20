@@ -154,6 +154,18 @@ body {
 [data-anim] .dsa-corner{position:absolute;width:14px;height:14px;border-color:var(--color-signal);opacity:0;transition:opacity .15s,transform .2s;pointer-events:none}
 [data-anim] .dsa-card:hover .dsa-corner{opacity:1;transform:translate(var(--cx),var(--cy))}
 @media (prefers-reduced-motion:reduce){[data-run] *{animation-duration:1ms!important;animation-delay:0ms!important}}
+/* route B (components/brand/ui.ts, html[data-ui=b]): four primitives, Draw, Wipe, Rise, Count.
+   Nothing moves in steps: the flicker and the pop become the rise, the scan line is gone. */
+.ui-rise{display:inline-block;animation:dsa-rise .32s cubic-bezier(.2,.7,.2,1) both}
+/* .ui-b turns it on for one block, .ui-current keeps a block as it was (the side-by-side on /docs/brand/evolve) */
+html[data-ui=b] [data-anim] .dsa-pop,.ui-b [data-anim] .dsa-pop{transform:none;opacity:0}
+html[data-ui=b] [data-run] :is(.dsa-flicker,.dsa-pop),.ui-b [data-run] :is(.dsa-flicker,.dsa-pop){animation:dsa-rise .32s cubic-bezier(.2,.7,.2,1) var(--d,0ms) both}
+html[data-ui=b] .dsa-scan,.ui-b .dsa-scan{display:none}
+html .ui-current [data-anim] .dsa-pop{transform:scale(0);opacity:1}
+html .ui-current [data-run] .dsa-pop{animation:dsa-pop .28s cubic-bezier(.3,1.7,.5,1) var(--d,0ms) both}
+html .ui-current [data-run] .dsa-flicker{animation:dsa-flicker .55s steps(1,end) var(--d,0ms) both}
+html .ui-current .dsa-scan{display:block}
+@media (prefers-reduced-motion:reduce){.ui-rise{animation:none}}
 
 /* --- the mark (components/brand/mark.tsx) */
 .hgm{transform-box:fill-box}

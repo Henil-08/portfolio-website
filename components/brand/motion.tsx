@@ -4,6 +4,7 @@
 // it waits and data-run once it is on screen; the dsa-* classes in globals.css then play with
 // a per-element delay from d(ms). Decode and Count animate text and figures in place.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useUiB } from "./ui";
 
 /* ------------------------------------------------------------------ motion */
 
@@ -33,8 +34,23 @@ function glyph(ch: string) {
   return set[(Math.random() * set.length) | 0];
 }
 
-/** Text that decodes left to right through random glyphs. */
-export function Decode({ text, run, delay = 0, dur = 450 }: { text: string; run: boolean; delay?: number; dur?: number }) {
+/** Text that decodes left to right through random glyphs (route B, `?ui=b`: it rises in instead). */
+export function Decode({ mode, ...props }: { text: string; run: boolean; delay?: number; dur?: number; /** force one side (the /docs/brand/evolve comparison) */ mode?: "current" | "b" }) {
+  const b = useUiB();
+  return (mode ? mode === "b" : b) ? <Rise {...props} /> : <Scramble {...props} />;
+}
+
+/** Route B's text primitive (components/brand/ui.ts): fades up 6 px, once, no glyphs. Long text (radio, answers) rises faster than it would decode. */
+function Rise({ text, run, delay = 0, dur = 450 }: { text: string; run: boolean; delay?: number; dur?: number }) {
+  if (!run) return <>{text}</>;
+  return (
+    <span key={text} className="ui-rise" style={{ animationDelay: `${delay}ms`, animationDuration: `${Math.min(420, Math.max(260, dur * 0.6))}ms` }}>
+      {text}
+    </span>
+  );
+}
+
+function Scramble({ text, run, delay = 0, dur = 450 }: { text: string; run: boolean; delay?: number; dur?: number }) {
   const [out, setOut] = useState("");
   useEffect(() => {
     if (!run) return;
