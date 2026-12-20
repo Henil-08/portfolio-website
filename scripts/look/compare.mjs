@@ -20,7 +20,8 @@ const sharp = createRequire(import.meta.url)("sharp");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 mkdirSync(out, { recursive: true });
 
-const LOOKS = ["current", "next"];
+// LOOKS=current,next,b picks the looks (route B is ?look=b, /docs/brand/evolve); the contact sheets pair the first with the last
+const LOOKS = (process.env.LOOKS ?? "current,next").split(",");
 const CONDS = [
   ["day", "day", "clear"],
   ["dusk", "golden", "clear"],
@@ -63,7 +64,7 @@ async function shoot(browser, look) {
   await page.addStyleTag({ content: HIDE_HUD });
   // let the boot's AO bake and the baked light land and fade in (look=next), and the shaders settle
   await sleep(6000);
-  if (look === "next")
+  if (look !== "current")
     for (let i = 0; i < 60; i++) {
       const ready = await page.evaluate(() => (window.__lookAO?.queued ?? 0) === 0 && (!!window.__bake?.stats?.().baked || location.search.includes("bake=off"))).catch(() => true);
       if (ready) break;
@@ -111,16 +112,17 @@ async function sheets() {
   for (const [cond] of CONDS) {
     const rows = [];
     for (const pose of POSES) {
-      const tiles = await Promise.all(LOOKS.map((l) => sharp(join(out, `${l}-${pose.id}-${cond}.jpg`)).resize(W, H).toBuffer()));
+      const pair = [LOOKS[0], LOOKS[LOOKS.length - 1]];
+      const tiles = await Promise.all(pair.map((l) => sharp(join(out, `${l}-${pose.id}-${cond}.jpg`)).resize(W, H).toBuffer()));
       rows.push({ pose, tiles });
     }
     const top = 40;
     const rowH = H + 30;
-    const comp = [{ input: label(`Look comparison · ${cond} · left: current · right: ?look=next${process.env.BAKE === "off" ? " (bake off)" : " (baked light on)"}`, W * 2 + 10, 40), left: 0, top: 0 }];
+    const comp = [{ input: label(`Look comparison · ${cond} · left: ${LOOKS[0]} · right: ?look=${LOOKS[LOOKS.length - 1]}${process.env.BAKE === "off" ? " (bake off)" : " (baked light on)"}`, W * 2 + 10, 40), left: 0, top: 0 }];
     rows.forEach(({ pose, tiles }, i) => {
       const y = top + i * rowH;
-      comp.push({ input: label(`${pose.name} · current`, W), left: 0, top: y });
-      comp.push({ input: label(`${pose.name} · next`, W), left: W + 10, top: y });
+      comp.push({ input: label(`${pose.name} · ${LOOKS[0]}`, W), left: 0, top: y });
+      comp.push({ input: label(`${pose.name} · ${LOOKS[LOOKS.length - 1]}`, W), left: W + 10, top: y });
       comp.push({ input: tiles[0], left: 0, top: y + 30 });
       comp.push({ input: tiles[1], left: W + 10, top: y + 30 });
     });
