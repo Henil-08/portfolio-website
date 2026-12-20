@@ -8,6 +8,7 @@ disagree, the page is what the owner approved; fix this file.
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | Owner chose **route B: evolve the design language** (over polish only), after a review that found the world one grey value, mixed modelling styles, sizes off, and the interface's stepped motion reading as choppy. Supersedes the 2026-11-07 "no new art direction" for this work; the identity itself (paper, ink, one orange, Plex, the mark, R01–R06, the models) stays. B adds rules for the 3D (key and fill, value bands, warm light and cool shade, a saturation budget, haze, a blue night), four motion primitives (Draw, Wipe, Rise, Count) and fewer codes, plus a scale table and a modelling grammar as proposals. Built behind `?look=b` (components/world/look.ts `LOOK_B`, Effects.tsx `SCENES_B`, lookWorld.tsx `LookGrade`) and `?ui=b` (components/brand/ui.ts); review page /docs/brand/evolve. Not the default yet: the owner approves each part there. |
 | 2026-11-09 | Owner approved a rendering polish pass that keeps the identity (same palette, models, UI): filmic tone mapping, re-lighting with CC0 HDRI reflections, real materials (roughness variety, clearcoat cars, CC0 micro-textures tinted to the palette), better AA, contact shadows, and Blender-baked lighting/AO for the static world. Built behind `?look=next` for side-by-side review; the lower cinematic camera and the quieter driving HUD come as separate switches (`?cam=next`, `?hud=next`). Tools approved: Blender (Homebrew), Poly Haven / ambientCG CC0 assets, KTX2. |
 | 2026-11-07 | Owner: keep the existing identity, no new art direction (the four directions on /docs/brand/direction are rejected; reference only). Work now = polish that identity, smooth performance on every browser, and no bugs. Teardown room is designed in the current look. |
 | 2026-11-07 | Garage experience: owner picked **02 Teardown** (project on a drawing-table turntable, exploded into labelled parts, reassembles to the next). Not ready yet: must be stable, the room around it (walls) must be designed, overall polish. Mock at /docs/brand/world#garage until approved for the game. |
@@ -247,6 +248,8 @@ Short, declarative, units on everything. The radio keeps its warm F1-engineer vo
   `font-mono` resolve to them. `--font-geist*` are temporary aliases for the canvas labels.
 - app/icon.svg: the favicon (the still mark on paper).
 - Reference pages: /docs/brand/system (System.tsx) and /docs/brand/world (World.tsx, models.tsx).
+  /docs/brand/evolve (Evolve.tsx) is the route B review: stills, the 3D light and colour rules, the motion
+  side by side, codes, scale and modelling proposals.
   /docs/brand redirects to the system page.
 - /docs/brand/places (app/docs/brand/places/*): every interactable place (zones, contact medallions,
   timeline, start) for review. One canvas mounts the real world once and draws it into each card's box
