@@ -1,0 +1,101 @@
+/* Direction A, Attention. Everything here is scoped under .att so nothing leaks into the rest of the site. */
+.att {
+  --ink: #111111;
+  --paper: #f3f2ed;
+  --graphite: #5d5d58;
+  --rule: #cfcdc4;
+  --orange: #ff4f00;
+  font-family: var(--font-att), system-ui, sans-serif;
+  font-feature-settings: "ss01", "tnum";
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+.att .att-display {
+  font-stretch: 82%;
+  font-variation-settings: "wdth" 82;
+}
+.att .att-label {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+/* a cell of the attention map: ink at its weight. Opacity only, so changes stay on the compositor. */
+.att .att-cell {
+  background: var(--ink);
+  transition: opacity 180ms ease-out;
+}
+.att .att-cell[data-best] {
+  background: var(--orange);
+}
+
+/* the hero map draws itself the way the logo does: each cell fills from the left to its weight */
+@keyframes att-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes att-fade {
+  from { opacity: 0; }
+}
+@keyframes att-rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.att .att-draw {
+  transform-origin: left center;
+  animation: att-fill 520ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both;
+}
+.att .att-draw[data-best] {
+  animation: att-fade 360ms ease-out var(--d, 0ms) both;
+}
+.att .att-rise {
+  animation: att-rise 560ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both;
+}
+
+/* focus: a 2px ink ring, offset so it reads on dark cells too */
+.att :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.att .att-cell:focus-visible,
+.att [role="gridcell"]:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 1px;
+}
+
+.att .att-link {
+  position: relative;
+}
+.att .att-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms ease-out;
+}
+.att .att-link:hover::after,
+.att .att-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.att input::placeholder {
+  color: var(--graphite);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att .att-draw,
+  .att .att-rise {
+    animation: none;
+  }
+  .att .att-cell {
+    transition: none;
+  }
+}
