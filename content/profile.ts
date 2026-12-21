@@ -1,4 +1,5 @@
-// Who I am, in facts. Sources: my two résumés (Latest, and DV+ML) and my publications list.
+// Who I am, in facts. Sources: my two résumés (Latest, and DV+ML), my publications list and the
+// numbers on my old site's first page.
 // Nothing here is typed from memory: if it isn't on one of those, it doesn't go on the site.
 // Never add the phone number.
 
@@ -19,13 +20,13 @@ export const profile = {
   oneLiner: "I build AI that works in the real world.",
 };
 
-/** Headline numbers, each straight from a résumé line. Citations are live (lib/citations.ts), not here. */
-export const stats = [
-  { value: "50h→11h", label: "SQL validation in the S/4HANA migration" },
-  { value: "500+", label: "days a year saved in customer onboarding" },
-  { value: "50K+", label: "downloads of the Hyperlab app" },
-  { value: "4.0", label: "GPA, MS in Data Science" },
-  { value: "2", label: "patents, one pending" },
+/** The numbers on the first view, from my own site (henilgajjar.framer.ai). Papers and citations
+ * are added next to them from content/publications.ts and the live count (lib/citations.ts). */
+export const metrics = [
+  { value: "4+", label: "years in industry" },
+  { value: "6+", label: "years in ML" },
+  { value: "3+", label: "years with LLMs and agents" },
+  { value: "7+", label: "years of Python and SQL" },
 ];
 
 /**
