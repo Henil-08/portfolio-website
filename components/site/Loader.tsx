@@ -1,19 +1,24 @@
 "use client";
 
-// The first thing on a first visit: squared paper, and Tuck carrying the page in, one cell at a
-// time. The cells follow real progress (fonts, then the page's load) but never rush faster than
-// about a second; when they're full he cheers and the sheet lifts away to show the page. Once per
-// visit (sessionStorage), never under reduced motion, and a click or a key skips it. The inline
-// script hides it before first paint when it isn't wanted, and if scripts never run it lifts
-// itself after a few seconds (CSS).
+// The first thing on a first visit, and it becomes the page: my name builds itself out of pixel
+// cells on squared paper while Tuck walks along the top of it laying them, as fast as the page
+// really loads (fonts, then load; never quicker than MIN_MS). Complete, the cells punch out and
+// the printed name is underneath; then the paper fades and the name flies to its place as the
+// hero's headline, where the real one takes over. Once per visit (sessionStorage), never under
+// reduced motion; a click or a key skips to the end. The inline script (loader-script.ts) hides it
+// before first paint when it isn't wanted, and without scripts it gets out of the way by itself.
 import { useEffect, useRef, useState } from "react";
 import { PixelMark, PixelNumber, Sprite } from "@/components/squared";
+import { crisp, fontOf, sampleText, seeded, type PxCell } from "@/components/squared/pixel-text";
 import { profile } from "@/content/profile";
 import { LOADER_KEY as KEY } from "./loader-script";
 import "./loader.css";
 
-const CELLS = 16;
-const MIN_MS = 1100;
+const MIN_MS = 1500;
+const PRINT_MS = 650;
+const FLY_MS = 720;
+
+type Phase = "build" | "print" | "fly" | "gone";
 
 const unwanted = () => {
   try {
@@ -25,89 +30,189 @@ const unwanted = () => {
 
 export default function Loader() {
   const ref = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<"run" | "cheer" | "lift" | "gone">("run");
+  const name = useRef<HTMLSpanElement>(null);
+  const cv = useRef<HTMLCanvasElement>(null);
+  const [phase, setPhase] = useState<Phase>("build");
   const [p, setP] = useState(0);
+  const [front, setFront] = useState(0);
 
   useEffect(() => {
     const el = ref.current!;
     const timers: number[] = [];
     const root = document.documentElement;
-    const finish = () => {
-      try {
-        sessionStorage.setItem(KEY, "1");
-      } catch {}
-      root.style.removeProperty("overflow");
-    };
+    const release = () => root.style.removeProperty("overflow");
     if (el.hasAttribute("data-skip") || unwanted()) {
-      timers.push(window.setTimeout(() => setState("gone")));
+      timers.push(window.setTimeout(() => setPhase("gone")));
       return () => timers.forEach(clearTimeout);
     }
     root.style.overflow = "hidden";
-    let target = 0.2;
+    // the hero's own name waits until this one lands on it
+    const heroName = document.querySelector<HTMLElement>(".hero .hero-name");
+    heroName?.style.setProperty("visibility", "hidden");
+    const reveal = () => heroName?.style.removeProperty("visibility");
+
+    let target = 0.15;
     let shown = 0;
     let raf = 0;
     let ended = false;
+    let px: { cells: (PxCell & { k: number })[]; w: number; h: number; cell: number; color: string } | null = null;
     const t0 = performance.now();
     const bump = (v: number) => (target = Math.max(target, v));
-    document.fonts?.ready.then(() => bump(0.65));
+
+    const sample = () => {
+      const n = name.current!;
+      const r = n.getBoundingClientRect();
+      const cs = getComputedStyle(n);
+      const size = parseFloat(cs.fontSize);
+      const cell = Math.max(3, Math.round(size / 17));
+      const t = sampleText(profile.name, fontOf(n), cell, r.height);
+      const rand = seeded(7);
+      // built roughly left to right, behind Tuck
+      const cells = t.cells.map((c) => ({ ...c, k: c.x / t.w + rand() * 0.18 })).sort((a, b) => a.k - b.k);
+      px = { cells, w: t.w, h: t.h, cell, color: cs.color };
+      crisp(cv.current!, t.w, t.h);
+    };
+    document.fonts.ready.then(() => {
+      if (ended) return;
+      sample();
+      bump(0.6);
+    });
     if (document.readyState === "complete") bump(1);
     else addEventListener("load", () => bump(1), { once: true });
     timers.push(window.setTimeout(() => bump(1), 3000));
+
+    const drawBuild = (q: number) => {
+      if (!px) return;
+      const ctx = cv.current!.getContext("2d")!;
+      const dpr = cv.current!.width / px.w;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, px.w, px.h);
+      ctx.fillStyle = px.color;
+      const len = px.cells.length;
+      const n = Math.max(0, Math.min(len, Math.floor(q * len) || 0));
+      for (let i = 0; i < n; i++) {
+        const c = px.cells[i];
+        const fresh = n - i < 24 ? (24 - (n - i)) / 24 : 0; // the newest cells are still dropping in
+        ctx.fillRect(c.x, c.y - fresh * px.cell * 3, px.cell, px.cell);
+      }
+      setFront(n ? (px.cells[n - 1]?.x ?? 0) / px.w : 0);
+    };
+
+    // the cells punch out (fall away like chads) and the printed name is underneath
+    const punch = () => {
+      if (!px) return;
+      const ctx = cv.current!.getContext("2d")!;
+      const rand = seeded(11);
+      const bits = px.cells.map((c) => ({ ...c, d: rand() * 260, vx: (rand() - 0.5) * 90, vy: -30 - rand() * 50 }));
+      const p0 = performance.now();
+      const { w, h, cell, color } = px;
+      const step = (now: number) => {
+        const t = now - p0;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = color;
+        for (const b of bits) {
+          const k = (t - b.d) / 380;
+          if (k >= 1) continue;
+          if (k <= 0) {
+            ctx.fillRect(b.x, b.y, cell, cell);
+            continue;
+          }
+          const s = k * 0.38;
+          ctx.globalAlpha = 1 - k;
+          ctx.fillRect(b.x + b.vx * s, b.y + b.vy * s + 1400 * s * s, cell, cell);
+          ctx.globalAlpha = 1;
+        }
+        if (t < 700) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, w, h);
+      };
+      requestAnimationFrame(step);
+    };
+
+    // the printed name flies to the hero's headline; the real one takes over when it lands
+    const fly = () => {
+      setPhase("fly");
+      release();
+      const n = name.current!;
+      const hero = heroName;
+      const a = n.getBoundingClientRect();
+      const b = hero?.getBoundingClientRect();
+      if (b && b.bottom > 0 && b.top < innerHeight) {
+        const s = b.width / a.width;
+        n.animate([{ transform: "none" }, { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${s})` }], {
+          duration: FLY_MS,
+          easing: "cubic-bezier(.2,.75,.2,1)",
+          fill: "forwards",
+        });
+      }
+      timers.push(
+        window.setTimeout(() => {
+          try {
+            sessionStorage.setItem(KEY, "1");
+          } catch {}
+          reveal();
+          setPhase("gone");
+        }, FLY_MS + 40),
+      );
+    };
 
     const end = (skip: boolean) => {
       if (ended) return;
       ended = true;
       cancelAnimationFrame(raf);
       setP(1);
-      setState(skip ? "lift" : "cheer");
-      timers.push(window.setTimeout(() => setState("lift"), skip ? 0 : 700));
-      timers.push(
-        window.setTimeout(() => {
-          setState("gone");
-          finish();
-        }, skip ? 600 : 1300),
-      );
+      if (skip) {
+        cv.current?.getContext("2d")?.clearRect(0, 0, 4000, 4000);
+        setPhase("print");
+        timers.push(window.setTimeout(fly, 60));
+        return;
+      }
+      drawBuild(1);
+      setPhase("print");
+      punch();
+      timers.push(window.setTimeout(fly, PRINT_MS));
     };
-    const step = (now: number) => {
+
+    const loop = (now: number) => {
       const goal = Math.min(target, (now - t0) / MIN_MS);
-      shown += (goal - shown) * 0.16;
-      if (goal >= 1 && shown > 0.985) return end(false);
+      shown += (goal - shown) * 0.14;
+      if (goal >= 1 && shown > 0.99 && px) return end(false);
       setP(shown);
-      raf = requestAnimationFrame(step);
+      drawBuild(shown);
+      raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(step);
+    raf = requestAnimationFrame(loop);
     const skip = () => end(true);
     addEventListener("pointerdown", skip, { once: true });
     addEventListener("keydown", skip, { once: true });
     return () => {
+      ended = true;
       cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);
       removeEventListener("pointerdown", skip);
       removeEventListener("keydown", skip);
-      finish();
+      release();
+      reveal();
     };
   }, []);
 
-  if (state === "gone") return null;
-  const on = Math.round(p * CELLS);
+  if (phase === "gone") return null;
   return (
-    <div ref={ref} id="ld" className="ld sq-paper sq-paper-squared" data-state={state} aria-hidden suppressHydrationWarning>
-      <div className="ld-mid" style={{ ["--p" as string]: on / CELLS }}>
-        <div className="ld-track">
-          <span className="ld-tuck">
-            <Sprite anim={state === "run" ? "carry" : "celebrate"} scale={5} />
+    <div ref={ref} id="ld" className="ld" data-phase={phase} aria-hidden suppressHydrationWarning>
+      <div className="ld-bg sq-paper sq-paper-squared" />
+      <div className="ld-mid">
+        <div className="ld-stage">
+          <span ref={name} className="ld-name">
+            {profile.name}
           </span>
-          <ol className="ld-cells">
-            {Array.from({ length: CELLS }, (_, i) => (
-              <li key={i} data-on={i < on ? "1" : undefined} />
-            ))}
-          </ol>
+          <canvas ref={cv} className="ld-px" />
+          <span className="ld-tuck" style={{ left: `calc(${front * 100}% - 70px)` }}>
+            <Sprite anim={phase === "build" ? "carry" : "celebrate"} scale={4} />
+          </span>
         </div>
-        <PixelNumber value={`${Math.round(p * 100)}%`} cell={5} className="ld-pct" />
+        <PixelNumber value={`${Math.round(p * 100)}%`} cell={4} className="ld-pct" />
       </div>
       <p className="ld-foot">
         <PixelMark size={28} />
-        <span>{profile.name}</span>
       </p>
     </div>
   );
