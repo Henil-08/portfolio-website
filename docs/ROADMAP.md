@@ -1,5 +1,9 @@
 # World v3 roadmap
 
+> **2026-12-21: read this first.** On 2026-12-20 the owner scrapped the game concept and pivoted to an
+> AI-engineer portfolio with a fresh identity. On 2026-12-21 he chose **Squared** (docs/identity/squared.md).
+> The current work is **step 12** at the bottom of this file. Steps 1–11 are the old drivable world, kept for history.
+
 Hand-off plan for the drivable portfolio. Any model or person should be able
 to pick up the **first unticked step** from this file alone. Each step is
 small, verified with headless screenshots, and committed on its own
@@ -499,3 +503,15 @@ grass, orange sand) once approved. Proposals with turntable models: `/docs/brand
         (Island.tsx `ASPHALT`, `lit`, `roadPaint`); paper edge line both sides; W05 ink/paper kerbs in the bends; gravel trap
         behind the kerb (street/Runoff.tsx); pit entry/exit lines only off the track, no dark slivers or notches (PitRoads.tsx);
         ink/paper start line. Owner to check. Places.tsx pit lane lines still use an unlit material (swap to `roadPaint`).
+
+### 12. Identity: Squared (owner, 2026-12-21)
+
+Spec: docs/identity/squared.md. Live reference: /docs/squared. Decision: docs/BRAND.md.
+
+- [x] Identity chosen: Squared (/docs/tuck/mix), after the rounds listed in the spec's "How we got here".
+- [x] Final spec written; BRAND.md now points at Squared; the Datasheet spec is archived in docs/archive/.
+- [ ] System extracted to components/squared/ (tokens, fonts, Mark, Tuck, PunchNumber, Timeline, paper primitives). The book uses it.
+- [ ] Fixes: Tuck never covers text, template clipping, dark grain, reduced motion, mobile, keyboard focus.
+- [ ] Brand assets exported to public/brand/squared/ by scripts/brand/squared-assets.mjs.
+- [ ] Next: apply Squared to the real site (home, work, project pages, about, contact), with favicon and metadata. This needs the owner's go-ahead.
+
