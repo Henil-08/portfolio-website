@@ -41,6 +41,7 @@ The site is one page for a visitor in a rush (owner, 2026-12-21): skim first, de
 - [x] (6605c9b) Experience (S03): the timeline, compact roles with "All of it", education and skills.
 - [x] (6605c9b) Research (S04) and Contact (S05). Section tabs follow the scroll; old URLs redirect.
 - [x] Ten projects with repo screenshots and GitHub buttons, hero numbers, plain copy (owner, 2026-12-21).
+- [x] Home pitches me: loader, cycling pitch, projects on the desk, the scroll story (owner, 2026-12-21).
 - [ ] Résumé (S07): a print-ready sheet with the secondary lockup, email only.
 - [ ] Owner review of the one page; tune from his notes.
 
