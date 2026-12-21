@@ -37,8 +37,8 @@ Started 2026-12-21. The old 3D game site is gone (commit 5860ed4) and this site 
 Add each page's tab to components/site/nav.ts as it lands.
 
 
-- [ ] Work (S02): project cards with punch numbers, from content/projects.ts.
-- [ ] Project pages (S03): one squared sheet per project, covering what I did, the numbers with units, stack and links.
+- [x] (3329c72) Work (S02): project cards with punch numbers, from content/projects.ts.
+- [x] (3329c72) Project pages (S03): one squared sheet per project, covering what I did, the numbers with units, stack and links.
 - [ ] About (S04): the timeline from content/experience.ts, with "walk it with Tuck".
 - [ ] Contact (S05): one line and a press button. It opens mail to profile.email.
 - [ ] Résumé (S07): a print-ready sheet with the secondary lockup, email only.
