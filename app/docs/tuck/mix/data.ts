@@ -1,6 +1,6 @@
-// Facts only, from content/*.ts. Henil's lines are plain first person; Tuck's are his own.
-import { education, experience } from "@/content/experience";
-import { profile, story } from "@/content/profile";
+// The book's copy. Facts only, from content/*.ts. Henil's lines are plain first person; Tuck's are
+// his own. Timeline data lives with the Timeline in components/squared/timeline-data.ts.
+import { profile } from "@/content/profile";
 
 export const EMAIL = profile.email;
 export const ROLE = "AI/ML Software Engineer at Waters";
@@ -45,64 +45,7 @@ export const TRAITS = [
   { t: "Stubborn", q: "Kicks when picked up. Never actually leaves." },
 ];
 
-/* ------------------------------------------------------------ timeline */
-
-const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-const parseMonth = (s: string): number | null => {
-  const m = s.trim().toLowerCase().match(/^([a-z]{3})[a-z]*\s+(\d{4})$/);
-  if (!m) return null;
-  const i = MONTHS.indexOf(m[1]);
-  return i < 0 ? null : Number(m[2]) * 12 + i;
-};
-const parseRange = (dates: string): [number, number | null] => {
-  const [a, b] = dates.split(/\s+[–-]\s+/);
-  return [parseMonth(a) ?? 0, !b || /present/i.test(b) ? null : parseMonth(b)];
-};
-export const yearOf = (m: number) => Math.floor(m / 12);
-export const fmtMonth = (m: number) => `${MONTHS[m % 12][0].toUpperCase()}${MONTHS[m % 12].slice(1)} ${yearOf(m)}`;
-export function fmtDuration(start: number, end: number) {
-  const n = end - start + 1;
-  const y = Math.floor(n / 12);
-  const mo = n % 12;
-  if (!y) return `${mo} mo`;
-  return mo ? `${y} yr ${mo} mo` : `${y} yr`;
-}
-
-export type Span = { id: string; kind: "role" | "edu" | "lead"; org: string; title: string; start: number; end: number | null; points: string[] };
-
-export function spans(): Span[] {
-  const roles: Span[] = experience.map((r, i) => {
-    const [start, end] = parseRange(r.dates);
-    return { id: `r${i}`, kind: r.kind === "Team lead" || r.kind === "Research" || r.kind === "Teaching" ? "lead" : "role", org: r.company, title: r.title, start, end, points: r.points.slice(0, 2) };
-  });
-  const edu: Span[] = education.map((e, i) => {
-    const [start, end] = parseRange(e.dates);
-    return { id: `e${i}`, kind: "edu", org: e.school, title: e.degree, start, end, points: [e.detail] };
-  });
-  return [...roles, ...edu].sort((a, b) => a.start - b.start || (b.end ?? 1e9) - (a.end ?? 1e9));
-}
-
-export function chapters(now: number) {
-  return story.map((c) => {
-    const ys = c.years.match(/\d{4}/g) ?? [];
-    const start = Number(ys[0]) * 12;
-    const end = /now/i.test(c.years) ? now : ys[1] ? Number(ys[1]) * 12 + 11 : start + 11;
-    return { lap: c.lap, place: c.place, years: c.years, title: c.title, start, end };
-  });
-}
-
 /* ------------------------------------------------------------ colour */
-
-const lin = (v: number) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-const lum = (hex: string) => {
-  const n = parseInt(hex.slice(1), 16);
-  return 0.2126 * lin(((n >> 16) & 255) / 255) + 0.7152 * lin(((n >> 8) & 255) / 255) + 0.0722 * lin((n & 255) / 255);
-};
-/** WCAG contrast ratio between two hex colours, to one decimal. */
-export const contrast = (a: string, b: string) => {
-  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
-  return Math.round(((x + 0.05) / (y + 0.05)) * 10) / 10;
-};
 
 export const INKS = [
   { id: "card", name: "Card", hex: "#F2EDE1", role: "The paper. Every page starts here.", on: "#161D33" },

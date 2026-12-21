@@ -3,9 +3,7 @@
 // Every template is built at its real pixel size and scaled to fit the page, so what you see is
 // the true ratio and the true layout, just smaller.
 import { useEffect, useRef, type ReactNode } from "react";
-import { CutMark, PixelMark, StampMark } from "./Mark";
-import { PixelNum } from "./Parts";
-import Sprite from "./Sprite";
+import { CutMark, PixelMark, PixelNumber, Sprite, StampMark, Tape } from "@/components/squared";
 import { EMAIL } from "./data";
 
 function Board({ w, h, name, note, children, tone = "card" }: { w: number; h: number; name: string; note?: string; children: ReactNode; tone?: "card" | "iron" | "chip" | "squared" }) {
@@ -66,10 +64,10 @@ export default function Templates() {
             </h2>
             <p className="tm-t-hero-sub">These days that mostly means giving models the context and tools they need to actually be useful.</p>
             <div className="tm-t-hero-ctas">
-              <span className="tm-btn tm-btn-press">
+              <span className="sq-btn sq-btn-press">
                 <span>See the work</span>
               </span>
-              <span className="tm-btn tm-btn-plain">
+              <span className="sq-btn sq-btn-plain">
                 <span>Ask me something</span>
               </span>
             </div>
@@ -78,9 +76,9 @@ export default function Templates() {
             <Sprite anim="sit" flip scale={8} w={26} h={26} oy={2} label="Tuck sitting on the card" />
           </div>
           <Prints n={8} gap={30} style={{ left: 740, top: 760 }} />
-          <span className="tm-tape tm-tape-washi" style={{ position: "absolute", right: 120, top: 120, width: 180, height: 34, rotate: "8deg" }} />
+          <Tape kind="washi" style={{ position: "absolute", right: 120, top: 120, width: 180, height: 34, rotate: "8deg" }} />
           <div className="tm-t-hero-card">
-            <PixelNum value="50h→11h" cell={9} />
+            <PixelNumber value="50h→11h" cell={9} />
             <p>SQL updates and validation, Waters</p>
           </div>
         </div>
@@ -150,7 +148,7 @@ export default function Templates() {
             <Sprite anim="read" scale={12} w={28} h={26} oy={2} label="Tuck reading" />
           </div>
           <div className="tm-t-slide-foot">
-            <PixelMark size={56} blink={false} paint={{ E: "#161D33", F: "#F2EDE1" }} />
+            <PixelMark size={56} blink={false} colourway="night" />
             <span>Henil Gajjar</span>
           </div>
         </div>

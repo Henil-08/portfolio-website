@@ -2,6 +2,7 @@
 // sub-pixel positions, no rotation. If Tuck moves, he moves a whole pixel.
 // In this world he is also a die-cut sticker: one cell of white paper around his outline, so he
 // reads as a printed thing that peeled itself off the sheet.
+import { INK } from "../tokens";
 import { ANIM, PAL, renderCells, type Cell, type Frame } from "./sprites";
 
 export const AXIS = 22; // mirror line (cells): Tuck's feet sit on x = 11
@@ -30,7 +31,7 @@ export function cells(
   }
 }
 
-export const STICKER = "#FFFDF8";
+export const STICKER = INK.sticker;
 
 /** The die-cut edge: every empty cell that touches the figure (8 ways), one cell wide. */
 export function edge(list: Cell[], k = "o"): Cell[] {

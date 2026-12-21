@@ -1,6 +1,7 @@
-import Book from "./Book";
+import { permanentRedirect } from "next/navigation";
 
+// Squared was option 2 of the Tuck worlds and became the identity. Its book lives at /docs/squared;
+// the book's source (Book.tsx and the sheets) stays in this folder.
 export default function MixPage() {
-  const d = new Date();
-  return <Book now={d.getFullYear() * 12 + d.getMonth()} />;
+  permanentRedirect("/docs/squared");
 }

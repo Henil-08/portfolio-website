@@ -1,0 +1,120 @@
+/* Squared tokens. Everything is scoped to .sq so nothing leaks onto :root; the live site keeps its
+   own tokens until the identity is applied. Two layers: the inks and stocks themselves (fixed
+   values, used for the mark, Tuck and specimens), and roles (paper, ink, accent, press...) that
+   components read, so night can swap them. Same values as tokens.ts. */
+
+.sq {
+  /* ---- inks and stocks */
+  --sq-card: #f2ede1;
+  --sq-card-shade: #e9e2d2; /* the back tabs, a second card */
+  --sq-sticker: #fffdf8;
+  --sq-backing: #f7f4ec; /* sticker-sheet backing, glossy */
+  --sq-chip: #d8cfbc;
+  --sq-chip-light: #ebe5d8; /* chipboard sheets on the desk */
+  --sq-chip-deep: #b8ad96;
+  --sq-iron: #161d33;
+  --sq-iron-70: #4a5068;
+  --sq-carbon: #222b45;
+  --sq-patina: #0b807a;
+  --sq-patina-deep: #075c58;
+  --sq-patina-lit: #3cc2b4;
+  --sq-rhod: #e5336b;
+  --sq-rhod-deep: #ae1f4e;
+  --sq-rhod-lit: #ff6b93;
+  --sq-eye: #fbf8f1; /* Tuck's eyes, a shade off sticker */
+
+  /* ---- roles (day) */
+  --sq-desk: var(--sq-chip);
+  --sq-paper: var(--sq-card);
+  --sq-stock: var(--sq-sticker);
+  --sq-ink: var(--sq-iron);
+  --sq-ink-2: var(--sq-iron-70);
+  --sq-accent: var(--sq-patina);
+  --sq-accent-text: var(--sq-patina-deep);
+  --sq-press: var(--sq-rhod);
+  --sq-press-edge: var(--sq-rhod-deep);
+  --sq-press-ink: var(--sq-iron);
+  --sq-now-text: var(--sq-rhod-deep); /* small rhodamine text: dates, now */
+  --sq-focus: var(--sq-rhod);
+  --sq-graph: rgba(11, 128, 122, 0.13);
+  --sq-graph-major: rgba(11, 128, 122, 0.26);
+  --sq-shade: 22, 29, 51; /* shadow colour, as r, g, b */
+
+  /* ---- type */
+  --sq-print: var(--sq-font-print), Georgia, serif;
+  --sq-pixel: var(--sq-font-pixel), ui-monospace, monospace;
+  --sq-text-poster: 900 120px/0.9 var(--sq-print);
+  --sq-text-title: 800 64px/1 var(--sq-print);
+  --sq-text-head: 800 40px/1.05 var(--sq-print);
+  --sq-text-sub: 700 24px/1.25 var(--sq-print);
+  --sq-text-body: 400 19px/1.5 var(--sq-print);
+  --sq-text-note: italic 400 15px/1.45 var(--sq-print);
+  --sq-text-pixel: 500 22px/1 var(--sq-pixel);
+  --sq-text-pixel-small: 500 15px/1.1 var(--sq-pixel);
+
+  /* ---- space: counted in squares of the paper */
+  --sq-sq: 24px;
+  --sq-hair: 4px;
+  --sq-nib: 8px;
+  --sq-pinch: 12px;
+  --sq-square: 24px;
+  --sq-two: 48px;
+  --sq-three: 72px;
+  --sq-five: 120px;
+  --sq-sheet: 1176px; /* 49 squares, 12 columns, one-square gutters */
+
+  /* ---- radius */
+  --sq-r-slip: 3px; /* speech slips, tokens, toasts */
+  --sq-r-button: 4px;
+  --sq-r-tab: 7px;
+  --sq-r-sticker: 10px;
+
+  /* ---- heights: how far a piece of paper is off the one under it */
+  --sq-laid: 0 1px 0 rgba(22, 29, 51, 0.08), 0 3px 6px -1px rgba(22, 29, 51, 0.18);
+  --sq-lifted: 0 1px 0 rgba(22, 29, 51, 0.06), 0 14px 22px -8px rgba(22, 29, 51, 0.3);
+  --sq-held: 0 26px 36px -10px rgba(22, 29, 51, 0.28);
+
+  /* ---- motion */
+  --sq-frame: steps(1, end); /* pixels: whole frames, 10 fps */
+  --sq-lay: cubic-bezier(0.3, 1.5, 0.5, 1); /* paper put down */
+  --sq-lift: cubic-bezier(0.2, 0.8, 0.2, 1); /* paper picked up */
+  --sq-fall: cubic-bezier(0.5, 0, 0.9, 0.6); /* chads falling */
+  --sq-lay-time: 320ms;
+  --sq-lift-time: 180ms;
+  --sq-press-in: 90ms;
+  --sq-press-out: 260ms;
+  --sq-punch-time: 600ms;
+  --sq-punch-stagger: 260ms;
+  --sq-ink-time: 420ms;
+  --sq-dry-time: 7s;
+  --sq-blink-time: 120ms;
+  --sq-blink-every: 4s;
+
+  /* ---- textures */
+  --sq-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .09  0 0 0 0 .11  0 0 0 0 .2  0 0 0 .55 -.18'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --sq-fibre: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .26  0 0 0 0 .18  2.6 0 0 0 -1.55'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --sq-wearmask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -5 0 0 0 3.9'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>");
+}
+
+/* Night: the desk is iron, sheets are carbon, words are card. Patina and rhodamine are lifted so
+   they keep their contrast. The inks above stay what they are; only the roles move. */
+.sq[data-sq-theme="night"] {
+  --sq-desk: var(--sq-iron);
+  --sq-paper: var(--sq-carbon);
+  --sq-stock: var(--sq-carbon);
+  --sq-ink: var(--sq-card);
+  --sq-ink-2: var(--sq-chip);
+  --sq-accent: var(--sq-patina-lit);
+  --sq-accent-text: var(--sq-patina-lit);
+  --sq-press: var(--sq-rhod-lit);
+  --sq-press-edge: var(--sq-rhod);
+  --sq-press-ink: var(--sq-iron);
+  --sq-now-text: var(--sq-rhod-lit);
+  --sq-focus: var(--sq-rhod-lit);
+  --sq-graph: rgba(60, 194, 180, 0.13);
+  --sq-graph-major: rgba(60, 194, 180, 0.26);
+  --sq-shade: 0, 0, 0;
+  --sq-laid: 0 1px 0 rgba(0, 0, 0, 0.2), 0 3px 6px -1px rgba(0, 0, 0, 0.4);
+  --sq-lifted: 0 1px 0 rgba(0, 0, 0, 0.18), 0 14px 22px -8px rgba(0, 0, 0, 0.55);
+  --sq-held: 0 26px 36px -10px rgba(0, 0, 0, 0.5);
+}

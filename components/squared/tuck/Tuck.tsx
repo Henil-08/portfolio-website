@@ -8,21 +8,29 @@
 // What this world adds: he is a die-cut sticker with a real paper shadow that grows when he is
 // lifted off the sheet, his boots leave iron-ink footprints that dry in a few seconds, and he
 // can walk the career timeline end to end, reading out the chapters as he passes them.
-import { useEffect, useRef } from "react";
-import { fit, frameAt, reduced, tuck } from "./draw";
+// House rule: he never stands on or over text. Every landing spot, the window-bottom floor
+// included, is checked against the page's text lines; ledges with words above them are passed
+// through, and if words end up under him (you scrolled, he landed hard) he walks to the nearest
+// clear spot, or steps off, or leaves for a bit.
+import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
+import { fit, frameAt, reduced, tuck as drawTuck } from "./draw";
 import { ANIM } from "./sprites";
+import { TUCK_CMD, logTuck, publishTuckPosition, tuck, type TuckCommand, type TuckControls } from "./control";
 
-export type Cmd =
-  | { type: "call"; el?: Element | null }
-  | { type: "goto"; el: Element; x: number; then?: string; done?: () => void }
-  | { type: "fetch"; item: HTMLElement; slot: HTMLElement; ledge: Element; done?: () => void }
-  | { type: "act"; name: "wave" | "read" | "sleep" | "celebrate" | "yawn" | "knock" }
-  | { type: "think"; on: boolean; el?: Element | null }
-  | { type: "say"; text: string; ms?: number }
-  | { type: "tour"; el: Element; stops: { x: number; text: string }[]; done?: () => void };
+type Cmd = TuckCommand;
 
-export const tell = (cmd: Cmd) => window.dispatchEvent(new CustomEvent<Cmd>("tm:cmd", { detail: cmd }));
-export const LOG = "tm:log";
+export type TuckProps = {
+  /** which elements are surfaces; their top edge is the ledge. Default `[data-ledge]`. */
+  ledgeSelector?: string;
+  /** extra surfaces, e.g. elements outside the root, read on every scan */
+  ledges?: () => Element[];
+  /** accessible name for his canvas */
+  label?: string;
+  /** every log line ("Landed on the title.") */
+  onLog?: (line: string) => void;
+  /** the same controls as `tuck` / `useTuck()`, through a ref */
+  ref?: Ref<TuckControls>;
+};
 
 type Ledge = { el: Element; name: string; l: number; r: number; t: number; b: number };
 type Support = { kind: "ledge"; el: Element } | { kind: "floor" } | null;
@@ -46,16 +54,29 @@ const GREET = () => {
   return "Evening.";
 };
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+// modes where he's settled somewhere (as opposed to walking, falling, being carried)
+const REST = new Set<string>(["idle", "sit", "read", "look", "sleep", "think", "wave", "yawn", "knock", "celebrate"]);
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
-export default function Pal() {
+/**
+ * Tuck, loose on the page: the desktop-pet engine. Render one per page, inside the `.sq` root;
+ * he stands on anything matching `ledgeSelector` (or returned by `ledges`), the bottom of the
+ * window is the floor. Drive him with `tuck` / `useTuck()` or a ref; read `useTuckPosition()` and
+ * `useTuckLog()` to follow him. Under reduced motion he sits on the `data-spawn` ledge and stays.
+ */
+export default function Tuck({ ledgeSelector = "[data-ledge]", ledges: extraLedges, label = "Tuck, a small pixel character in a hood who wanders around this page", onLog, ref }: TuckProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sayRef = useRef<HTMLDivElement>(null);
+  const opts = useRef({ ledgeSelector, extraLedges, onLog });
+  useEffect(() => {
+    opts.current = { ledgeSelector, extraLedges, onLog };
+  });
+  useImperativeHandle(ref, () => tuck, []);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
     const bubble = sayRef.current!;
-    const root = canvas.closest(".tm-root") as HTMLElement;
+    const root = (canvas.closest(".sq") as HTMLElement | null) ?? document.body;
     const still = reduced();
     const S = () => (innerWidth < 640 ? 2 : innerWidth < 1100 ? 3 : 4);
 
@@ -63,7 +84,9 @@ export default function Pal() {
     let ledges: Ledge[] = [];
     const scan = () => {
       ledges = [];
-      root.querySelectorAll("[data-ledge]").forEach((el) => {
+      const els = new Set<Element>(root.querySelectorAll(opts.current.ledgeSelector));
+      opts.current.extraLedges?.().forEach((e) => els.add(e));
+      els.forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.width < 40 || r.height < 2) return;
         // big pixel type sits lower than its box: stand on the letters, not the line box
@@ -71,7 +94,89 @@ export default function Pal() {
         const dy = (parseFloat(cs.getPropertyValue("--ledge-dy")) || 0) * parseFloat(cs.fontSize);
         ledges.push({ el, name: (el as HTMLElement).dataset.ledge || "a ledge", l: r.left + scrollX, r: r.right + scrollX, t: r.top + scrollY + dy, b: r.bottom + scrollY });
       });
+      scanText();
     };
+
+    /* ------------------------------------------------ text he must not cover */
+    // Every visible line of text near the window, in document px. Read from the text nodes
+    // themselves (a Range per node), so a paragraph's empty right side is still room to stand.
+    type TextLine = { l: number; r: number; t: number; b: number; el: Element };
+    let text: TextLine[] = [];
+    const range = document.createRange();
+    const scanText = () => {
+      const top = scrollY - innerHeight * 0.5;
+      const bottom = scrollY + innerHeight * 1.5;
+      const out: TextLine[] = [];
+      const seen = new Map<Element, boolean>();
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (!n.nodeValue || !n.nodeValue.trim()) continue;
+        const p = n.parentElement;
+        if (!p) continue;
+        let ok = seen.get(p);
+        if (ok === undefined) {
+          const pr = p.getBoundingClientRect();
+          ok =
+            pr.width > 0 &&
+            pr.bottom + scrollY > top &&
+            pr.top + scrollY < bottom &&
+            !p.closest("[data-tuck-ignore]") &&
+            (typeof p.checkVisibility !== "function" || p.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+          seen.set(p, ok);
+        }
+        if (!ok) continue;
+        range.selectNodeContents(n);
+        for (const r of range.getClientRects()) if (r.width > 1 && r.height > 1) out.push({ l: r.left + scrollX, r: r.right + scrollX, t: r.top + scrollY, b: r.bottom + scrollY, el: p });
+      }
+      text = out;
+    };
+    // his body, standing with his feet at (x, y): 22 cells wide plus the sticker edge, 24 tall
+    const body = (x: number, y: number) => {
+      const s = S();
+      return { l: x - 12 * s, r: x + 12 * s, t: y - 25 * s, b: y - s };
+    };
+    /** would he cover text standing at (x, y)? Text inside `own` (the ledge itself) doesn't count. */
+    const covers = (x: number, y: number, own: Element | null = null) => {
+      const b = body(x, y);
+      for (const t of text) {
+        if (t.r <= b.l + 2 || t.l >= b.r - 2 || t.b <= b.t + 2 || t.t >= b.b) continue;
+        if (own && own.contains(t.el)) continue;
+        return true;
+      }
+      return false;
+    };
+    /** the stretches of [a, b] where he can stand at height y without covering text */
+    const clearSpans = (a: number, b: number, y: number, own: Element | null = null): [number, number][] => {
+      const s = S();
+      const band = { t: y - 25 * s, b: y - s };
+      const blocked: [number, number][] = [];
+      for (const t of text) {
+        if (t.b <= band.t + 2 || t.t >= band.b) continue;
+        if (own && own.contains(t.el)) continue;
+        blocked.push([t.l - 12 * s + 2, t.r + 12 * s - 2]);
+      }
+      blocked.sort((p, q) => p[0] - q[0]);
+      const spans: [number, number][] = [];
+      let from = a;
+      for (const [l, r] of blocked) {
+        if (r < from) continue;
+        if (l > b) break;
+        if (l > from) spans.push([from, Math.min(l, b)]);
+        from = Math.max(from, r);
+      }
+      if (from < b) spans.push([from, b]);
+      return spans;
+    };
+    /** the nearest x to `x` in [a, b] where he can stand, or null if there's nowhere */
+    const nearestClear = (a: number, b: number, y: number, own: Element | null, x: number) => {
+      let best: number | null = null;
+      for (const [l, r] of clearSpans(a, b, y, own)) {
+        const c = Math.max(l, Math.min(r, x));
+        if (best === null || Math.abs(c - x) < Math.abs(best - x)) best = c;
+      }
+      return best;
+    };
+    const ownOf = (sup: Support) => (sup?.kind === "ledge" ? sup.el : null);
     const ledgeOf = (el: Element) => ledges.find((l) => l.el === el);
     const floorY = () => scrollY + innerHeight;
 
@@ -86,12 +191,15 @@ export default function Pal() {
       grab: null as null | { px: number; py: number; vx: number; vy: number; since: number; still: number },
       offSince: -1, lastInput: 0, lastScroll: 0, scrollV: 0, throws: 0,
       sayUntil: 0, parts: [] as { x: number; y: number; vx: number; vy: number; life: number; k: string }[],
-      clock: 0, lift: 0, stepAcc: 0, foot: 1 as 1 | -1,
+      clock: 0, lift: 0, stepAcc: 0, foot: 1 as 1 | -1, coverT: 0, hurry: false,
       prints: [] as { x: number; y: number; at: number; dir: 1 | -1 }[],
     };
     const pointer = { x: -999, y: -999, at: -10, vx: 0, vy: 0 };
 
-    const log = (text: string) => window.dispatchEvent(new CustomEvent(LOG, { detail: text }));
+    const log = (text: string) => {
+      logTuck(text);
+      opts.current.onLog?.(text);
+    };
     const say = (text: string, ms = 2200) => {
       bubble.textContent = text;
       st.sayUntil = st.clock + ms / 1000;
@@ -99,6 +207,7 @@ export default function Pal() {
     };
     const where = () => (st.support?.kind === "ledge" ? ledgeOf(st.support.el)?.name ?? "something" : "the floor");
     const set = (mode: Mode, dur = Infinity) => {
+      if (mode !== "walk") st.hurry = false;
       st.mode = mode;
       st.t = 0;
       st.until = dur;
@@ -108,13 +217,41 @@ export default function Pal() {
       st.exprUntil = st.clock + s;
     };
 
-    const bounds = (): [number, number] => {
+    // the whole of what he's standing on, ends included
+    const fullBounds = (): [number, number] => {
       const s = S();
       if (st.support?.kind === "ledge") {
         const L = ledgeOf(st.support.el);
         if (L) return [L.l + 5 * s, L.r - 5 * s];
       }
       return [scrollX + 9 * s, scrollX + innerWidth - 9 * s];
+    };
+    // where he may wander: the clear stretch he's on (jobs may cross words; idling may not)
+    const bounds = (): [number, number] => {
+      const full = fullBounds();
+      if (st.job || !st.support) return full;
+      const sp = clearSpans(full[0], full[1], st.y, ownOf(st.support)).find(([l, r]) => st.x >= l - 1 && st.x <= r + 1);
+      return sp ?? full;
+    };
+    const coversHere = () => !!st.support && covers(st.x, st.y, ownOf(st.support));
+    // a real end of the surface (not just the end of a clear stretch): where he can sit or step off
+    const realEdges = (): number[] => {
+      const [A, B] = fullBounds();
+      const [a, b] = bounds();
+      return [...(Math.abs(a - A) < 2 ? [a] : []), ...(Math.abs(b - B) < 2 ? [b] : [])];
+    };
+    // somewhere clear to drop in near x: the floor below, or failing that a visible ledge
+    const clearDrop = (x: number): { x: number; L: Ledge | null } | null => {
+      const s = S();
+      const fx = nearestClear(scrollX + 10 * s, scrollX + innerWidth - 10 * s, floorY(), null, x);
+      if (fx !== null) return { x: fx, L: null };
+      const vis = ledges.filter((l) => l.t > scrollY + 80 && l.t < scrollY + innerHeight - 40);
+      let best: { x: number; L: Ledge | null } | null = null;
+      for (const L of vis) {
+        const lx = nearestClear(L.l + 5 * s, L.r - 5 * s, L.t, L.el, x);
+        if (lx !== null && (!best || Math.abs(lx - x) < Math.abs(best.x - x))) best = { x: lx, L };
+      }
+      return best;
     };
     const onScreen = () => {
       const s = S();
@@ -134,6 +271,8 @@ export default function Pal() {
     const dropIn = (x: number, target?: Ledge | null) => {
       const s = S();
       st.support = null;
+      // land on a clear stretch of the target, not on its words
+      if (target) x = nearestClear(target.l + 5 * s, target.r - 5 * s, target.t, target.el, x) ?? x;
       st.x = Math.max(scrollX + 10 * s, Math.min(scrollX + innerWidth - 10 * s, x));
       st.y = scrollY - 4 * s;
       if (target)
@@ -152,13 +291,21 @@ export default function Pal() {
     };
 
     /* ------------------------------------------------ jobs */
-    const ledgeAbove = (el: Element) => el.closest("[data-ledge]") ?? el;
+    const ledgeAbove = (el: Element) => el.closest(opts.current.ledgeSelector) ?? el;
+    // the surface his current job is about: he may land on it even where there are words
+    const jobLedge = (): Element | null => {
+      const j = st.job;
+      if (!j) return null;
+      if (j.kind === "fetch") return j.ledge;
+      if (j.kind === "think") return j.el ? ledgeAbove(j.el) : null;
+      return j.el;
+    };
     const startJob = () => {
       const j = st.job;
       if (!j) return;
       if (j.kind === "think") {
         const L = j.el ? ledgeOf(ledgeAbove(j.el)) : null;
-        if (L && st.support?.kind === "ledge" && st.support.el === L.el) return walkTo(L.r - 14 * S(), "think");
+        if (L && st.support?.kind === "ledge" && st.support.el === L.el) return walkTo(nearestClear(L.l + 5 * S(), L.r - 5 * S(), L.t, L.el, L.r - 14 * S()) ?? L.r - 14 * S(), "think");
         if (L && L.t > scrollY && L.t < scrollY + innerHeight) return dropIn(L.r - 14 * S(), L);
         set("think");
         return;
@@ -274,6 +421,7 @@ export default function Pal() {
     /* ------------------------------------------------ deciding */
     const decide = () => {
       if (st.job) return startJob();
+      if (coversHere()) return seekClear();
       const quiet = st.clock - st.lastInput;
       if (quiet > 28) {
         set("yawn", 1.7);
@@ -287,12 +435,12 @@ export default function Pal() {
         if (Math.abs(x - st.x) < 50) x = st.x + (Math.random() < 0.5 ? -1 : 1) * 90;
         walkTo(x);
         log(`Walking ${x > st.x ? "right" : "left"} along ${where()}.`);
-      } else if (r < 0.56) {
-        walkTo(Math.random() < 0.5 ? a : b, "sit");
-      } else if (r < 0.64) {
-        walkTo(Math.random() < 0.5 ? a : b, "read");
-      } else if (r < 0.72 && st.support?.kind === "ledge") {
-        walkTo(Math.random() < 0.5 ? a : b, "drop");
+      } else if (r < 0.56 && realEdges().length) {
+        walkTo(pick(realEdges()), "sit");
+      } else if (r < 0.64 && realEdges().length) {
+        walkTo(pick(realEdges()), "read");
+      } else if (r < 0.72 && st.support?.kind === "ledge" && realEdges().length) {
+        walkTo(pick(realEdges()), "drop");
       } else if (r < 0.72 && st.support?.kind === "floor") {
         walkTo(Math.random() < 0.5 ? a : b, "wall");
       } else if (r < 0.77 && st.support?.kind === "floor") {
@@ -310,16 +458,51 @@ export default function Pal() {
       }
     };
 
+    // words under him: walk to the nearest clear spot; if there's none, step off (a ledge) or
+    // leave by the nearer side for a while (the floor)
+    const seekClear = () => {
+      const sup = st.support;
+      if (!sup) return;
+      const s = S();
+      const [A, B] = fullBounds();
+      const x = nearestClear(A, B, st.y, ownOf(sup), st.x);
+      if (x !== null) {
+        walkTo(x);
+        st.hurry = st.mode === "walk";
+        log("Shuffled off the words.");
+        return;
+      }
+      if (sup.kind === "ledge") {
+        walkTo(st.x - A < B - st.x ? A : B, "drop");
+        log(`No room on ${where()}. Stepping off.`);
+        return;
+      }
+      st.dir = st.x - scrollX < innerWidth / 2 ? -1 : 1;
+      st.target = st.dir > 0 ? scrollX + innerWidth + 20 * s : scrollX - 20 * s;
+      st.then = "off";
+      set("walk");
+      log("All words down here. Back in a bit.");
+    };
+
     /* ------------------------------------------------ commands */
     const onCmd = (e: Event) => {
-      if (still) return;
+      if (still) {
+        const c = (e as CustomEvent<Cmd>).detail;
+        // jobs still finish (the page's buttons work without him); he just doesn't move
+        if (c.type === "fetch" || c.type === "tour" || c.type === "goto") c.done?.();
+        if (c.type !== "think" && c.type !== "say") log("Reduced motion is on, so he stays put.");
+        return;
+      }
       const c = (e as CustomEvent<Cmd>).detail;
       st.lastInput = st.clock;
       if (st.mode === "carried") return;
       if (c.type === "say") return say(c.text, c.ms);
       if (c.type === "act") {
         if (st.mode === "sleep" && c.name !== "sleep") flash("shock", 0.6);
-        if (c.name === "read") return walkTo(st.dir > 0 ? bounds()[1] : bounds()[0], "read");
+        if (c.name === "read") {
+          const e = realEdges();
+          return e.length ? walkTo(e.length > 1 ? (st.dir > 0 ? e[1] : e[0]) : e[0], "read") : set("read", rand(7, 12));
+        }
         if (c.name === "sleep") {
           set("yawn", 1.7);
           st.then = "sleep";
@@ -330,7 +513,9 @@ export default function Pal() {
       if (c.type === "call") {
         const L = c.el ? ledgeOf(ledgeAbove(c.el)) : null;
         st.job = null;
-        return dropIn(L ? rand(L.l + 40, L.r - 40) : scrollX + innerWidth * rand(0.3, 0.7), L);
+        if (L) return dropIn(rand(L.l + 40, L.r - 40), L);
+        const d = clearDrop(scrollX + innerWidth * rand(0.3, 0.7));
+        return d ? dropIn(d.x, d.L) : say("No room. Too many words.", 1800);
       }
       if (c.type === "fetch") {
         if (st.carrying) return;
@@ -388,7 +573,7 @@ export default function Pal() {
       st.lastInput = st.clock;
       if (still) return;
       const d = Math.hypot(e.clientX - (st.x - scrollX), e.clientY - (st.y - scrollY - 10 * S()));
-      root.classList.toggle("tm-grab", !st.grab && hit(e.clientX, e.clientY));
+      root.classList.toggle("sq-grab", !st.grab && hit(e.clientX, e.clientY));
       if (st.grab) return;
       if (d < 160) wake();
       if (d < 90 && Math.hypot(pointer.vx, pointer.vy) > 1800 && st.support && ["idle", "walk", "look", "sit"].includes(st.mode)) {
@@ -407,7 +592,7 @@ export default function Pal() {
         if (st.carrying) dropCarry();
         st.job = null;
         set("carried");
-        root.classList.add("tm-held");
+        root.classList.add("sq-held");
         log("Picked up by the hood. Objecting.");
         if (Math.random() < 0.6) say(pick(["Put me down. Politely.", "Hey.", "I can walk."]), 1600);
         return;
@@ -423,7 +608,7 @@ export default function Pal() {
     const onUp = () => {
       if (!st.grab) return;
       st.grab = null;
-      root.classList.remove("tm-held");
+      root.classList.remove("sq-held");
       const vx = Math.max(-1600, Math.min(1600, pointer.vx * 0.9));
       const vy = Math.max(-1800, Math.min(1400, pointer.vy * 0.9));
       const thrown = Math.hypot(vx, vy) > 700;
@@ -451,15 +636,25 @@ export default function Pal() {
     const spawn = () => {
       scan();
       const title = ledges.find((l) => l.el.hasAttribute("data-spawn"));
-      if (still && title) {
-        st.support = { kind: "ledge", el: title.el };
-        st.x = title.r - 10 * S();
-        st.y = title.t;
+      if (still) {
+        // reduced motion: he is simply there, sitting somewhere clear, and stays
+        const s = S();
+        const spot = title ? { x: nearestClear(title.l + 5 * s, title.r - 5 * s, title.t, title.el, title.r - 10 * s), L: title } : null;
+        const d = spot && spot.x !== null ? { x: spot.x, L: spot.L } : clearDrop(scrollX + innerWidth * 0.6);
+        if (!d) return set("off");
+        st.support = d.L ? { kind: "ledge", el: d.L.el } : { kind: "floor" };
+        st.x = d.x;
+        st.y = d.L ? d.L.t : floorY();
         st.dir = -1;
         set("sit");
         return;
       }
-      dropIn(title ? title.r - 12 * S() : scrollX + innerWidth * 0.6);
+      if (title) dropIn(title.r - 12 * S(), title);
+      else {
+        const d = clearDrop(scrollX + innerWidth * 0.6);
+        if (d) dropIn(d.x, d.L);
+        else dropIn(scrollX + innerWidth * 0.6);
+      }
       st.then = "greet";
     };
     // wait for fonts and the title canvases to settle so he lands where the title really is
@@ -514,6 +709,28 @@ export default function Pal() {
 
       if (!still) step(dt, s);
 
+      // reduced motion on the floor: the page scrolls under him, so if words arrive he is simply
+      // somewhere else (no walking), or out of sight until there's room
+      if (still && spawned && scanT === 0.4 && (st.mode === "off" || (st.support?.kind === "floor" && coversHere()))) {
+        const d = clearDrop(st.mode === "off" ? scrollX + innerWidth * 0.6 : st.x);
+        if (d && !d.L) {
+          st.support = { kind: "floor" };
+          st.x = d.x;
+          st.y = floorY();
+          set("sit");
+        } else if (st.mode !== "off") set("off");
+      }
+
+      // never settle on words: if he's resting over text for a moment, move
+      if (!still && !st.job && st.support && REST.has(st.mode) && coversHere()) {
+        st.coverT += dt;
+        if (st.coverT > 0.35) {
+          st.coverT = 0;
+          if (st.mode === "sleep") flash("shock", 0.5);
+          seekClear();
+        }
+      } else st.coverT = 0;
+
       // offscreen? come back
       if (!still && st.mode !== "off" && st.mode !== "carried") {
         if (!onScreen()) {
@@ -523,23 +740,53 @@ export default function Pal() {
             if (st.carrying) dropCarry();
             if (st.job?.kind === "fetch") st.job.stage = "reach";
             if (Math.random() < 0.55 || st.job) {
-              const vis = ledges.filter((l) => l.t > scrollY + 80 && l.t < scrollY + innerHeight - 40 && l.r - l.l > 120);
+              const vis = ledges.filter((l) => l.t > scrollY + 80 && l.t < scrollY + innerHeight - 40 && l.r - l.l > 120 && clearSpans(l.l + 5 * s, l.r - 5 * s, l.t, l.el).length);
               const L = vis.length ? pick(vis) : null;
-              dropIn(L ? rand(L.l + 30, L.r - 30) : scrollX + rand(0.2, 0.8) * innerWidth);
-              if (!st.job) log("Followed you down the page.");
+              const d = L ? { x: rand(L.l + 30, L.r - 30), L } : clearDrop(scrollX + rand(0.2, 0.8) * innerWidth);
+              if (d) {
+                dropIn(d.x, d.L);
+                if (!st.job) log("Followed you down the page.");
+              } else set("off", rand(3, 6));
             } else peekIn();
           }
         } else st.offSince = -1;
       }
 
       draw(s);
+      publish();
       raf = requestAnimationFrame(tick);
+    };
+
+    let lastPos = "";
+    const publish = () => {
+      const p = {
+        x: Math.round(st.x),
+        y: Math.round(st.y),
+        clientX: Math.round(st.x - scrollX),
+        clientY: Math.round(st.y - scrollY),
+        mode: st.mode as string,
+        dir: st.dir,
+        on: st.support?.kind === "ledge" ? (ledgeOf(st.support.el)?.name ?? null) : st.support ? "floor" : null,
+        visible: st.mode !== "off" && onScreen(),
+      };
+      const key = `${p.x},${p.y},${p.clientX},${p.clientY},${p.mode},${p.dir},${p.on},${p.visible}`;
+      if (key === lastPos) return;
+      lastPos = key;
+      publishTuckPosition(p);
     };
 
     const peekIn = () => {
       const s = S();
+      const dirs: (1 | -1)[] = Math.random() < 0.5 ? [1, -1] : [-1, 1];
+      const dir = dirs.find((d) => !covers(d > 0 ? scrollX + 6 * s : scrollX + innerWidth - 6 * s, floorY()));
+      if (!dir) {
+        // words all along the bottom: come back from the top onto something clear, or wait
+        const d = clearDrop(scrollX + rand(0.2, 0.8) * innerWidth);
+        if (d) return dropIn(d.x, d.L);
+        return set("off", rand(3, 6));
+      }
       st.support = { kind: "floor" };
-      st.dir = Math.random() < 0.5 ? 1 : -1;
+      st.dir = dir;
       st.x = st.dir > 0 ? scrollX - 2 * s : scrollX + innerWidth + 2 * s;
       st.y = floorY();
       set("peek", 1.8);
@@ -575,9 +822,12 @@ export default function Pal() {
           }
           if (st.vy > 0) {
             let best: Ledge | null = null;
+            const mine = jobLedge();
             for (const L of ledges) {
               if (st.x < L.l + 3 * s || st.x > L.r - 3 * s) continue;
-              if (prev <= L.t + 0.5 && st.y >= L.t && (!best || L.t < best.t)) best = L;
+              if (!(prev <= L.t + 0.5 && st.y >= L.t)) continue;
+              if (L.el !== mine && covers(st.x, L.t, L.el)) continue;
+              if (!best || L.t < best.t) best = L;
             }
             if (best) return land({ kind: "ledge", el: best.el }, best.t);
             if (st.y >= floorY()) return land({ kind: "floor" }, floorY());
@@ -619,7 +869,7 @@ export default function Pal() {
             }
           }
           const touring = st.job?.kind === "tour" && st.job.stage === "run";
-          const speed = (st.carrying ? 0.8 : touring ? 2.2 : 1) * WALK * (s / 3);
+          const speed = (st.carrying ? 0.8 : touring || st.hurry ? 2.2 : 1) * WALK * (s / 3);
           // a boot comes down every few pixels: leave a print
           st.stepAcc += speed * dt;
           if (st.stepAcc > 5 * s && st.support) {
@@ -692,7 +942,8 @@ export default function Pal() {
         }
         case "peek":
           if (st.t >= st.until) {
-            st.target = st.dir > 0 ? scrollX + rand(80, innerWidth * 0.5) : scrollX + innerWidth - rand(80, innerWidth * 0.5);
+            const want = st.dir > 0 ? scrollX + rand(80, innerWidth * 0.5) : scrollX + innerWidth - rand(80, innerWidth * 0.5);
+            st.target = nearestClear(scrollX + 9 * s, scrollX + innerWidth - 9 * s, floorY(), null, want) ?? want;
             set("walk");
           }
           return;
@@ -825,7 +1076,7 @@ export default function Pal() {
       o.clearRect(0, 0, off.width, off.height);
       o.setTransform(dpr, 0, 0, dpr, 0, 0);
       o.imageSmoothingEnabled = false;
-      tuck(o, f, 5 * s, 8 * s, s, { flip, expr, sticker: true });
+      drawTuck(o, f, 5 * s, 8 * s, s, { flip, expr, sticker: true });
       ctx.save();
       ctx.imageSmoothingEnabled = false;
       ctx.shadowColor = `rgba(${INK},${(0.32 - 0.14 * l).toFixed(3)})`;
@@ -871,7 +1122,8 @@ export default function Pal() {
       let expr: string | undefined;
       if (st.clock < st.exprUntil) expr = st.expr;
       const m = st.mode;
-      const blink = (st.clock % 4.1) < 0.12 || (st.clock % 6.7) < 0.1;
+      // no blinking under reduced motion: he sits still
+      const blink = !still && ((st.clock % 4.1) < 0.12 || (st.clock % 6.7) < 0.1);
       switch (m) {
         case "walk":
           return { anim: st.carrying ? "carry" : "walk", expr: expr ?? (st.carrying ? "up" : blink ? "blink" : undefined), flip };
@@ -908,6 +1160,7 @@ export default function Pal() {
     // eyes follow the pointer when it has moved recently
     const eyes = (blink: boolean) => {
       if (blink) return "blink";
+      if (still) return undefined;
       if (st.clock - st.lastInput > 4 || pointer.at < 0) return undefined;
       const s = S();
       const dx = pointer.x - (st.x - scrollX);
@@ -923,7 +1176,7 @@ export default function Pal() {
 
     raf = requestAnimationFrame(tick);
     window.addEventListener("resize", resize);
-    window.addEventListener("tm:cmd", onCmd);
+    window.addEventListener(TUCK_CMD, onCmd);
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { capture: true });
     window.addEventListener("pointerup", onUp);
@@ -940,7 +1193,9 @@ export default function Pal() {
       clearTimeout(spawnTimer);
       spawned = true;
       window.removeEventListener("resize", resize);
-      window.removeEventListener("tm:cmd", onCmd);
+      window.removeEventListener(TUCK_CMD, onCmd);
+      root.classList.remove("sq-grab", "sq-held");
+      publishTuckPosition(null);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown, { capture: true });
       window.removeEventListener("pointerup", onUp);
@@ -951,8 +1206,9 @@ export default function Pal() {
 
   return (
     <>
-      <canvas ref={canvasRef} className="tm-world" aria-hidden />
-      <div ref={sayRef} className="tm-say" role="status" aria-live="polite" />
+      {/* one labelled image; his chatter is decoration and is not announced */}
+      <canvas ref={canvasRef} className="sq-world" role="img" aria-label={label} />
+      <div ref={sayRef} className="sq-say" aria-hidden data-tuck-ignore />
     </>
   );
 }

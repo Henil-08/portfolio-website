@@ -2,12 +2,11 @@
 
 // Squared: Tuck's identity on paper. The book is a stack of real stock on a chipboard desk:
 // squared paper, card, a sticker sheet, paint chips, a typed spec. Tuck is loose on top of all of
-// it (Tuck.tsx), and every heading, strip and card edge is something he can stand on.
+// it (components/squared/tuck), and every heading, strip and card edge is something he can stand on.
+// Every part shown here is the real one from components/squared.
 import { useState } from "react";
-import { CutMark, Defs, PathMark, PixelMark, StampMark } from "./Mark";
-import { CURL, HOLLOW, HOOD, trace } from "./grid";
-import { Commands, Log, Tape } from "./Parts";
-import Tuck from "./Tuck";
+import { Button, CURL, CutMark, HOLLOW, HOOD, Paper, PathMark, PixelMark, StampMark, Sticker, Tape, Tuck, trace } from "@/components/squared";
+import { Commands, Log } from "./Parts";
 import { CharacterSheet, ColourSheet, TypeSheet } from "./SheetsA";
 import { MotionSheet, PartsSheet, SurfaceSheet } from "./SheetsB";
 import Templates from "./Templates";
@@ -29,7 +28,6 @@ const TABS = [
 export default function Book({ now }: { now: number }) {
   return (
     <main className="tm-desk">
-      <Defs />
       <Tuck />
 
       <nav className="tm-tabs" aria-label="Sections">
@@ -54,7 +52,7 @@ export default function Book({ now }: { now: number }) {
       <MotionSheet />
       <PartsSheet now={now} />
 
-      <section id="templates" className="tm-sheet tm-sheet-chip tm-sec">
+      <Paper as="section" id="templates" stock="chip" tilt={0.3} className="tm-sheet tm-sec">
         <header className="tm-head">
           <h2 className="tm-h2" data-ledge="Templates">
             At true size, shrunk to fit.
@@ -62,12 +60,12 @@ export default function Book({ now }: { now: number }) {
           <p className="tm-lede">Built at real pixel sizes. Same paper, same rules, same one sticker.</p>
         </header>
         <Templates />
-      </section>
+      </Paper>
 
       <Spec />
 
       <footer className="tm-end">
-        <StampMark size={64} ink="var(--tm-patina-deep)" />
+        <StampMark size={64} ink="patina-deep" />
         <p>
           Squared, an option for Henil Gajjar&apos;s identity. Tuck stays. The paper is new.
         </p>
@@ -81,7 +79,7 @@ export default function Book({ now }: { now: number }) {
 function Cover() {
   return (
     <section id="idea" className="tm-cover">
-      <div className="tm-cover-sheet tm-squared">
+      <Paper stock="squared" height="lifted" className="tm-cover-sheet">
         <Tape kind="clear" className="tm-cover-tape-a" />
         <Tape kind="washi" className="tm-cover-tape-b" />
         <div className="tm-cover-mark">
@@ -98,14 +96,14 @@ function Cover() {
             My work is putting exact things in messy places. Pipelines over 20M records. Models inside a chip test. So here, a pixel creature lives on real paper.
           </p>
           <p className="tm-cover-say">
-            <span>Drag me by the hood. Or don&apos;t.</span>
+            <Sticker>Drag me by the hood. Or don&apos;t.</Sticker>
           </p>
           <div className="tm-cover-tools">
             <Commands />
             <Log />
           </div>
         </div>
-      </div>
+      </Paper>
     </section>
   );
 }
@@ -127,7 +125,7 @@ function MarkSheet() {
   const [run, setRun] = useState(0);
   const [craft, setCraft] = useState<"pixel" | "cut" | "print">("pixel");
   return (
-    <section id="mark" className="tm-sheet tm-sheet-squared tm-sec">
+    <Paper as="section" id="mark" stock="squared" tilt={0.2} className="tm-sheet tm-sec">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="The mark">
           The mark is his hood.
@@ -159,7 +157,7 @@ function MarkSheet() {
             ))}
           </div>
           <div className="tm-craft-stage" data-craft={craft}>
-            {craft === "pixel" ? <PixelMark size={200} /> : craft === "cut" ? <CutMark size={220} /> : <StampMark size={220} ink="var(--tm-rhod)" />}
+            {craft === "pixel" ? <PixelMark size={200} /> : craft === "cut" ? <CutMark size={220} /> : <StampMark size={220} ink="rhodamine" />}
             <p>
               {craft === "pixel"
                 ? "On screens. One rect per cell, crisp edges, never smoothed."
@@ -250,15 +248,15 @@ function MarkSheet() {
           <i>Chipboard</i>
         </span>
         <span className="tm-gr tm-gr-iron">
-          <PixelMark size={72} blink={false} paint={{ F: "#161D33" }} />
+          <PixelMark size={72} blink={false} />
           <i>Iron: the face is the ground</i>
         </span>
         <span className="tm-gr tm-gr-patina">
-          <PixelMark size={72} blink={false} paint={{ H: "#FFFDF8", S: "#FFFDF8", T: "#FFFDF8", F: "#0B807A", E: "#FFFDF8" }} />
+          <PixelMark size={72} blink={false} colourway="patina" />
           <i>Patina: one colour, sticker white</i>
         </span>
         <span className="tm-gr tm-gr-rhod">
-          <PixelMark size={72} blink={false} paint={{ H: "#161D33", S: "#161D33", T: "#161D33", F: "#E5336B", E: "#161D33" }} />
+          <PixelMark size={72} blink={false} colourway="rhodamine" />
           <i>Rhodamine: one colour, iron</i>
         </span>
       </div>
@@ -276,9 +274,9 @@ function MarkSheet() {
               <li>The pixels lift off and the cut pieces settle as paper.</li>
               <li>He blinks. Every 4 seconds after that.</li>
             </ol>
-            <button type="button" className="tm-btn tm-btn-line" onClick={() => setRun((r) => r + 1)}>
-              <span>Play it again</span>
-            </button>
+            <Button kind="line" onClick={() => setRun((r) => r + 1)}>
+              Play it again
+            </Button>
           </div>
         </div>
         <div>
@@ -308,10 +306,10 @@ function MarkSheet() {
             <span className="tm-dont-art">
               {d.k === "outline" ? (
                 <svg viewBox="-1 -1 18 18" width={88} height={88} aria-hidden>
-                  <path d={OUTLINE} fill="none" stroke="var(--tm-patina)" strokeWidth={0.4} />
+                  <path d={OUTLINE} fill="none" stroke="var(--sq-patina)" strokeWidth={0.4} />
                 </svg>
               ) : d.k === "face" ? (
-                <PixelMark size={88} blink={false} paint={{ F: "#E5336B" }} />
+                <PixelMark size={88} blink={false} paint={{ F: "var(--sq-rhod)" }} />
               ) : (
                 <PathMark size={96} />
               )}
@@ -320,6 +318,6 @@ function MarkSheet() {
           </figure>
         ))}
       </div>
-    </section>
+    </Paper>
   );
 }

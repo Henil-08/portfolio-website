@@ -1,10 +1,8 @@
 "use client";
 
 // Tuck's sticker sheet, the paint chips, the type specimen.
-import Sprite from "./Sprite";
-import { DEEP, DOES, INKS, LINES, NEVER, NIGHT, TRAITS, contrast } from "./data";
-import { ANIM, VIEWS, type Cell } from "./sprites";
-import { PixelNum, Tape } from "./Parts";
+import { ANIM, Paper, PixelNumber, Sprite, Sticker, TUCK_NIGHT, Tape, VIEWS, contrast, type Cell } from "@/components/squared";
+import { DEEP, DOES, INKS, LINES, NEVER, NIGHT, TRAITS } from "./data";
 
 /* ------------------------------------------------------------ props for the little stages */
 
@@ -65,11 +63,11 @@ const MOVES: [string, string][] = [
 ];
 
 const HEAD_CROP = 12;
-const NIGHT_TUCK = { w: "#3CC2B4", s: "#23948A", r: "#FF6B93", d: "#D8456F", m: "#D8456F" };
+const NIGHT_TUCK = TUCK_NIGHT;
 
 export function CharacterSheet() {
   return (
-    <section id="tuck" className="tm-sec tm-stickers">
+    <Paper as="section" id="tuck" stock="sticker" tilt={-0.35} className="tm-sec tm-stickers">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="Tuck">
           Tuck, now on paper.
@@ -147,9 +145,9 @@ export function CharacterSheet() {
         <div className="tm-lines">
           <h3>What he says</h3>
           {LINES.map((l, i) => (
-            <p key={l} className="tm-line" style={{ rotate: `${[-1, 0.8, -0.4, 1.2, -1.4, 0.5][i]}deg` }}>
+            <Sticker key={l} as="p" className="tm-line" tilt={[-1, 0.8, -0.4, 1.2, -1.4, 0.5][i]}>
               {l}
-            </p>
+            </Sticker>
           ))}
           <p className="tm-small">Pixel type, a few words, deadpan. He reacts; he doesn&apos;t explain.</p>
         </div>
@@ -167,7 +165,7 @@ export function CharacterSheet() {
           </figure>
         ))}
       </div>
-    </section>
+    </Paper>
   );
 }
 
@@ -177,7 +175,7 @@ export function ColourSheet() {
   const card = "#F2EDE1";
   const iron = "#161D33";
   return (
-    <section id="colour" className="tm-sheet tm-sheet-chip tm-sec">
+    <Paper as="section" id="colour" stock="chip" tilt={0.3} className="tm-sheet tm-sec">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="Colour">
           Three inks on card.
@@ -244,7 +242,7 @@ export function ColourSheet() {
         </div>
         <p className="tm-small">Roughly what a page should look like from across the room. If rhodamine is more than a sliver, something is shouting.</p>
       </div>
-    </section>
+    </Paper>
   );
 }
 
@@ -263,7 +261,7 @@ const SCALE = [
 
 export function TypeSheet() {
   return (
-    <section id="type" className="tm-sheet tm-sheet-lined tm-sec">
+    <Paper as="section" id="type" stock="lined" sheet className="tm-sheet tm-sec">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="Type">
           Printed, and not yet printed.
@@ -293,7 +291,7 @@ export function TypeSheet() {
             abcdefghijklmnopqrstuvwxyz 0123456789
           </p>
           <div className="tm-spec-num">
-            <PixelNum value="44.9%" cell={7} />
+            <PixelNumber value="44.9%" cell={7} />
             <span className="tm-spec-arrow">becomes</span>
             <span className="tm-spec-ink">44.9%</span>
           </div>
@@ -318,6 +316,6 @@ export function TypeSheet() {
         <li>Pixelify never below 15px, never italic, never for more than one line.</li>
         <li>Italic Alegreya is the pencil: notes, captions, asides. Never a heading.</li>
       </ul>
-    </section>
+    </Paper>
   );
 }

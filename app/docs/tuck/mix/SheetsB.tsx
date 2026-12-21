@@ -2,9 +2,8 @@
 
 // Surfaces and textures, motion, and the components.
 import { useState } from "react";
-import { Ask, Btn, Card, CopyEmail, PunchNum, Press, SiteNav, Tape, Tip, ToastSample } from "./Parts";
-import Sprite from "./Sprite";
-import Timeline from "./Timeline";
+import { Button, Paper, PunchNumber, Sprite, Tape, TextLink, Timeline, Tooltip } from "@/components/squared";
+import { Ask, Card, CopyEmail, Press, SiteNav, ToastSample } from "./Parts";
 import { WORK } from "./data";
 
 /* ------------------------------------------------------------ surface */
@@ -32,7 +31,7 @@ const SURFACES = [
 
 export function SurfaceSheet() {
   return (
-    <section id="surface" className="tm-sheet tm-sheet-card tm-sec">
+    <Paper as="section" id="surface" stock="card" tilt={-0.25} className="tm-sheet tm-sec">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="Surface">
           Everything is a piece of paper.
@@ -105,7 +104,7 @@ export function SurfaceSheet() {
         <span className="tm-ht tm-ht-lift">Lifted: hover, a sticker</span>
         <span className="tm-ht tm-ht-held">Held: being dragged</span>
       </div>
-    </section>
+    </Paper>
   );
 }
 
@@ -115,18 +114,18 @@ const TOKENS = [
   ["frame", "steps(1), 10 fps", "Tuck and anything made of pixels. Whole frames, whole pixels."],
   ["lay", "320ms cubic-bezier(.3, 1.5, .5, 1)", "Paper put down. A small overshoot, then flat."],
   ["lift", "180ms cubic-bezier(.2, .8, .2, 1)", "Paper picked up. The shadow grows and softens."],
-  ["press", "90ms in, 260ms out", "Buttons. Pushed into the card, then back."],
-  ["punch", "600ms cubic-bezier(.5, 0, .9, .6), 0 to 260ms stagger", "Pixels falling out as chads. Gravity in, no bounce."],
-  ["ink", "420ms ease-out", "The printed version spreading into the paper."],
-  ["dry", "7s linear", "Footprints, from wet iron to gone."],
-  ["blink", "120ms, every 4s", "The mark and Tuck. Never in sync."],
+  ["press-in", "90ms in, 260ms out", "Buttons. Pushed into the card, then back."],
+  ["punch-time", "600ms cubic-bezier(.5, 0, .9, .6), 0 to 260ms stagger", "Pixels falling out as chads. Gravity in, no bounce."],
+  ["ink-time", "420ms ease-out", "The printed version spreading into the paper."],
+  ["dry-time", "7s linear", "Footprints, from wet iron to gone."],
+  ["blink-time", "120ms, every 4s", "The mark and Tuck. Never in sync."],
 ];
 
 export function MotionSheet() {
   const [punch, setPunch] = useState(0);
   const [held, setHeld] = useState(false);
   return (
-    <section id="motion" className="tm-sheet tm-sheet-squared tm-sec">
+    <Paper as="section" id="motion" stock="squared" sheet className="tm-sheet tm-sec">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="Motion">
           Pixels move in steps. Paper moves in arcs.
@@ -137,18 +136,27 @@ export function MotionSheet() {
       <div className="tm-demos">
         <figure className="tm-demo">
           <div className="tm-demo-stage" key={punch}>
-            <PunchNum value="+40%" cell={9} />
+            <PunchNumber value="+40%" cell={9} />
           </div>
           <figcaption>
             <b>Punch.</b>{" "}A number shows up as pixels; once it&apos;s on screen and true, its cells drop out like chads and the print is underneath.
           </figcaption>
-          <Btn kind="line" onClick={() => setPunch((p) => p + 1)}>
+          <Button kind="line" onClick={() => setPunch((p) => p + 1)}>
             Again
-          </Btn>
+          </Button>
         </figure>
         <figure className="tm-demo">
           <div className="tm-demo-stage">
-            <button type="button" className={`tm-slip ${held ? "tm-slip-held" : ""}`} onPointerDown={() => setHeld(true)} onPointerUp={() => setHeld(false)} onPointerLeave={() => setHeld(false)}>
+            <button
+              type="button"
+              className={`tm-slip ${held ? "tm-slip-held" : ""}`}
+              onPointerDown={() => setHeld(true)}
+              onPointerUp={() => setHeld(false)}
+              onPointerLeave={() => setHeld(false)}
+              onKeyDown={(e) => (e.key === " " || e.key === "Enter") && !e.repeat && setHeld(true)}
+              onKeyUp={() => setHeld(false)}
+              onBlur={() => setHeld(false)}
+            >
               Hold me
             </button>
           </div>
@@ -158,7 +166,7 @@ export function MotionSheet() {
         </figure>
         <figure className="tm-demo">
           <div className="tm-demo-stage">
-            <Btn>Press this</Btn>
+            <Button>Press this</Button>
           </div>
           <figcaption>
             <b>Press.</b> The button goes into the card. Rhodamine is only ever on the one thing to press.
@@ -191,7 +199,7 @@ export function MotionSheet() {
           {TOKENS.map(([n, v, u]) => (
             <tr key={n}>
               <td>
-                <code>--tm-{n}</code>
+                <code>--sq-{n}</code>
               </td>
               <td>{v}</td>
               <td>{u}</td>
@@ -200,7 +208,7 @@ export function MotionSheet() {
         </tbody>
       </table>
       <p className="tm-small">With reduced motion: Tuck sits on the title and stays, numbers arrive printed, nothing lifts or falls. Shadows stay; they aren&apos;t motion.</p>
-    </section>
+    </Paper>
   );
 }
 
@@ -208,7 +216,7 @@ export function MotionSheet() {
 
 export function PartsSheet({ now }: { now: number }) {
   return (
-    <section id="parts" className="tm-sheet tm-sheet-card tm-sec">
+    <Paper as="section" id="parts" stock="card" tilt={-0.25} className="tm-sheet tm-sec">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="Parts">
           Parts, cut and printed.
@@ -220,12 +228,10 @@ export function PartsSheet({ now }: { now: number }) {
         <div className="tm-part">
           <h3 className="tm-h4">Buttons</h3>
           <div className="tm-btns">
-            <Btn ledge="the press button">Press</Btn>
-            <Btn kind="plain">Plain</Btn>
-            <Btn kind="line">Line</Btn>
-            <a className="tm-link" href="#parts">
-              A link, underlined in pixels
-            </a>
+            <Button ledge="the press button">Press</Button>
+            <Button kind="plain">Plain</Button>
+            <Button kind="line">Line</Button>
+            <TextLink href="#parts">A link, underlined in pixels</TextLink>
           </div>
         </div>
         <div className="tm-part">
@@ -260,7 +266,7 @@ export function PartsSheet({ now }: { now: number }) {
             <ToastSample />
           </div>
           <p className="tm-tipdemo">
-            Verilog Coder raised <Tip term="pass@1">The share of problems solved on the first try.</Tip> from 17.3% to 44.9%, and Freemoji got <Tip term="+40%">Faster inference, from GPU-accelerated serving and Int8 quantization.</Tip> on inference speed.
+            Verilog Coder raised <Tooltip term="pass@1">The share of problems solved on the first try.</Tooltip> from 17.3% to 44.9%, and Freemoji got <Tooltip term="+40%">Faster inference, from GPU-accelerated serving and Int8 quantization.</Tooltip> on inference speed.
           </p>
         </div>
       </div>
@@ -269,6 +275,6 @@ export function PartsSheet({ now }: { now: number }) {
         Timeline
       </h3>
       <Timeline now={now} />
-    </section>
+    </Paper>
   );
 }

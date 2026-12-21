@@ -4,17 +4,10 @@
 // Key: k iron (outline, face) · w patina cloak · s patina shade · r rhodamine scarf · d scarf
 // shade · e eye · y paper (tassel, pages) · m book cover · n iron · "_" erases a cell.
 
-export const PAL: Record<string, string> = {
-  k: "#161D33", // iron: outline, the face
-  w: "#0B807A", // patina: the cloak
-  s: "#075C58", // patina, shaded
-  r: "#E5336B", // rhodamine: the scarf
-  d: "#AE1F4E", // rhodamine, shaded
-  e: "#FBF8F1", // the eyes
-  y: "#F2EDE1", // card: the tassel, pages
-  m: "#AE1F4E", // book covers
-  n: "#161D33", // iron
-};
+import { TUCK_INK } from "../tokens";
+
+/** Sprite key -> ink (tokens.ts TUCK_INK). */
+export const PAL: Record<string, string> = { ...TUCK_INK };
 
 export type Cell = { x: number; y: number; k: string };
 export type Frame = { cells: Cell[]; eye: [number, number] | null; expr?: string };

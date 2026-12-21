@@ -1,6 +1,6 @@
 "use client";
 
-// Small live canvases of Tuck for the book: model sheet, faces, moves, UI states, templates.
+// Small live canvases of Tuck: model sheets, faces, moves, UI states, templates.
 // One shared clock drives them all and a canvas only draws while it is on screen. By default he
 // is drawn as a sticker (white die-cut edge); the CSS gives every sprite canvas its paper shadow.
 import { useEffect, useRef } from "react";
@@ -34,6 +34,10 @@ export type SpriteProps = {
   label?: string;
 };
 
+/**
+ * One small canvas of Tuck, at a whole-number scale. Plays an animation, a list of steps, or holds
+ * a single frame. Still under reduced motion.
+ */
 export default function Sprite({
   anim = "idle", expr, steps, frame, scale = 4, w = 26, h = 28, ox = 2, oy = 5, flip = false, mono, paint, sticker = true, crop, props, over, blink = true, className, label,
 }: SpriteProps) {
@@ -88,7 +92,7 @@ export default function Sprite({
     };
   }, [anim, expr, steps, frame, scale, w, h, ox, oy, flip, mono, paint, sticker, crop, props, over, blink]);
 
-  return <canvas ref={ref} className={`tm-sprite ${className ?? ""}`} style={{ width: w * scale, height: h * scale }} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} />;
+  return <canvas ref={ref} className={`sq-sprite ${className ?? ""}`} style={{ width: w * scale, height: h * scale }} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} />;
 }
 
 export const fpsOf = (a: string) => ANIM[a]?.fps ?? 0;

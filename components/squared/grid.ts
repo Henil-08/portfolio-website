@@ -3,6 +3,8 @@
 // T tassel (rhodamine). The same cells give the pixel mark, the cut-paper mark (each colour is
 // one piece of paper, traced as a single outline) and the printed stamp.
 
+import { INK } from "./tokens";
+
 export type Grid = string[];
 
 export const HOOD: Grid = [
@@ -66,14 +68,16 @@ export const HOLLOW: Grid = [
   "................",
 ];
 
-export const INK: Record<string, string> = {
-  H: "var(--tm-patina)",
-  F: "var(--tm-iron)",
-  E: "var(--tm-sticker)",
-  S: "var(--tm-rhod)",
-  T: "var(--tm-rhod)",
+/** Cell key -> CSS ink, for marks drawn inside `.sq`. */
+export const MARK_INK: Record<string, string> = {
+  H: "var(--sq-patina)",
+  F: "var(--sq-iron)",
+  E: "var(--sq-sticker)",
+  S: "var(--sq-rhod)",
+  T: "var(--sq-rhod)",
 };
-export const HEX: Record<string, string> = { H: "#0B807A", F: "#161D33", E: "#FBF8F1", S: "#E5336B", T: "#E5336B" };
+/** Cell key -> hex, for marks drawn outside CSS (canvas, exported files). */
+export const MARK_HEX: Record<string, string> = { H: INK.patina, F: INK.iron, E: INK.sticker, S: INK.rhod, T: INK.rhod };
 
 export type Px = { x: number; y: number; k: string };
 export const cellsOf = (g: Grid): Px[] => g.flatMap((r, y) => [...r].flatMap((k, x) => (k === "." ? [] : [{ x, y, k }])));
