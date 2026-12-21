@@ -1,44 +1,26 @@
-import Experience from "@/components/Experience";
-import { profile, story } from "@/content/profile";
-import { experience } from "@/content/experience";
-import { projects } from "@/content/projects";
+import type { Metadata } from "next";
+import { Mark, SquaredRoot } from "@/components/squared";
+import { profile } from "@/content/profile";
 
+export const metadata: Metadata = {
+  title: "Henil Gajjar",
+  robots: { index: false, follow: true },
+};
+
+// A holding page while the site is rebuilt from scratch in Squared (docs/ROADMAP.md).
 export default function Home() {
   return (
-    <>
-      <Experience />
-      {/* Plain text for search engines and screen readers. The world itself is canvas. */}
-      <div className="sr-only">
-        <h1>
-          {profile.name}, {profile.role} at {profile.company}
-        </h1>
-        <p>{profile.oneLiner}</p>
-        {story.map((s) => (
-          <section key={s.lap}>
-            <h2>{s.title}</h2>
-            {s.body.map((p) => (
-              <p key={p.slice(0, 16)}>{p}</p>
-            ))}
-          </section>
-        ))}
-        <h2>Experience</h2>
-        <ul>
-          {experience.map((r) => (
-            <li key={r.company + r.title}>
-              {r.title}, {r.company}, {r.dates}
-            </li>
-          ))}
-        </ul>
-        <h2>Projects</h2>
-        <ul>
-          {projects.map((p) => (
-            <li key={p.slug}>
-              {p.name}: {p.tagline}
-            </li>
-          ))}
-        </ul>
-        <a href="/resume">Resume</a> <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      </div>
-    </>
+    <SquaredRoot>
+      <main style={{ minHeight: "100svh", display: "grid", placeItems: "center", padding: 24, background: "var(--sq-card)", color: "var(--sq-iron)" }}>
+        <div style={{ display: "grid", justifyItems: "start", gap: 24, maxWidth: 520 }}>
+          <Mark variant="pixel" size={96} title="Henil Gajjar" />
+          <h1 style={{ fontFamily: "var(--sq-print)", fontWeight: 800, fontSize: 44, lineHeight: 1.05, margin: 0 }}>{profile.name}</h1>
+          <p style={{ fontFamily: "var(--sq-print)", fontSize: 20, lineHeight: 1.5, margin: 0 }}>
+            I&apos;m rebuilding this site from scratch. Until it&apos;s up, the fastest way to reach me is{" "}
+            <a href={`mailto:${profile.email}`} style={{ color: "var(--sq-rhod-deep)" }}>{profile.email}</a>.
+          </p>
+        </div>
+      </main>
+    </SquaredRoot>
   );
 }

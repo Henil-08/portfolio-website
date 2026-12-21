@@ -29,23 +29,9 @@ mkdir -p ~/portfolio
 Create `~/portfolio/.env` on the VM (see `.env.example` in the repo root):
 
 ```bash
-GROQ_API_KEY=gsk_...
-GROQ_MODEL=openai/gpt-oss-120b
-RADIO_DAILY_CAP=800
 NEXT_PUBLIC_SITE_URL=https://yourdomain.com
 DOMAIN=yourdomain.com      # or :80 if you have no domain yet
 ```
-
-### Licensed assets
-
-The Racero font isn't in the public repo. Copy it from your machine to the VM once:
-
-```bash
-ssh ubuntu@<VM_IP> "mkdir -p ~/portfolio/assets"
-scp public/fonts/racero.otf ubuntu@<VM_IP>:~/portfolio/assets/racero.otf
-```
-
-`docker-compose.yml` mounts it into the container. Without it the site still works with a fallback font.
 
 ## 3. Domain (optional but recommended)
 

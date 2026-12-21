@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { Lockup } from "@/components/brand/mark";
+import { Lockup } from "./mark";
 import { profile } from "@/content/profile";
 import { BASE } from "./engine";
 

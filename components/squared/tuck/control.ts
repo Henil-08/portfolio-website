@@ -1,3 +1,5 @@
+"use client";
+
 // How the page talks to Tuck, and how Tuck talks back. There is only ever one Tuck on a page, so
 // commands go over a window event and anything can drive him without a ref: a button, a form, the
 // timeline. He answers with a log line per thing he does, and a position feed.
