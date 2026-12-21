@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { monthNow } from "@/components/squared/timeline-data";
 import Hero from "@/components/site/Hero";
+import Loader from "@/components/site/Loader";
+import { LOADER_SCRIPT } from "@/components/site/loader-script";
+import Story from "@/components/site/Story";
 import Projects from "@/components/site/Projects";
 import Experience from "@/components/site/Experience";
 import ResearchSection from "@/components/site/ResearchSection";
@@ -22,7 +25,10 @@ export default async function Home() {
   const research = await getResearch();
   return (
     <div className="home">
-      <Hero id="top" links={links} total={research.total} />
+      <Loader />
+      <script dangerouslySetInnerHTML={{ __html: LOADER_SCRIPT }} />
+      <Hero id="top" links={links} />
+      <Story id="story" />
       <Projects id="projects" deepLinks next={{ href: links.experience, label: "Next: Experience" }} />
       <Experience id="experience" now={monthNow()} next={{ href: links.research, label: "Next: Research" }} />
       <ResearchSection id="research" research={research} next={{ href: links.contact, label: "Next: Contact" }} />
