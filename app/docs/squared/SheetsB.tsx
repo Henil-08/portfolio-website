@@ -4,7 +4,10 @@
 import { useState } from "react";
 import { Button, Paper, PunchNumber, Sprite, Tape, TextLink, Timeline, Tooltip } from "@/components/squared";
 import { Ask, Card, CopyEmail, Folio, Press, SiteNav, ToastSample } from "./Parts";
-import { WORK } from "./data";
+import { WORK, project } from "./data";
+
+const SOLAR = project("solar-vehicle");
+const FREEMOJI = project("freemoji");
 
 /* ------------------------------------------------------------ surface */
 
@@ -269,7 +272,7 @@ export function PartsSheet({ now }: { now: number }) {
             <ToastSample />
           </div>
           <p className="tm-tipdemo">
-            Verilog Coder raised <Tooltip term="pass@1">The share of problems solved on the first try.</Tooltip> from 17.3% to 44.9%, and Freemoji got <Tooltip term="+40%">Faster inference, from GPU-accelerated serving and Int8 quantization.</Tooltip> on inference speed.
+            My solar car reached an <Tooltip term="mAP">Mean average precision: how well it finds and labels the cones, from 0 to 1.</Tooltip> of {SOLAR.specs.find(([k]) => k === "mAP")![1]}, and Freemoji got <Tooltip term={FREEMOJI.headline!.value}>Faster inference, from GPU-accelerated serving and Int8 quantization.</Tooltip> on {FREEMOJI.headline!.label}.
           </p>
         </div>
       </div>

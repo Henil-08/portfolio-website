@@ -11,7 +11,7 @@ This file is the source of truth for the identity. If the book and this file dis
 
 ## 1. The idea
 
-> My work is putting exact things in messy places. Pipelines over 20M records. Models inside a chip test. So here, a pixel creature lives on real paper.
+> My work is putting exact things in messy places. Pipelines over 20M+ records. Models inside a chip test. So here, a pixel creature lives on real paper.
 
 Squared is a pixel creature living on real paper. Anything live or digital is drawn in pixels: Tuck, numbers before they're checked, states that are still happening. Anything settled is paper and print: cut, taped, stamped, pressed.
 
@@ -58,9 +58,9 @@ The show is the moment one becomes the other. A number arrives as a 3 × 5 pixel
 | Write | Not |
 | --- | --- |
 | SQL updates and validation, 50h to 11h. | Massively faster migrations. |
-| pass@1 from 17.3% to 44.9%. | Way better at Verilog. |
+| 7 of 10 injected faults detected. | Catches most bugs. |
 | 180ms p95 TTFT. | Blazing-fast responses. |
-| Mentored 400+ students. | Passionate about teaching. |
+| Mentored 3+ ML/AI interns. | Passionate about mentoring. |
 | Waters brought me back full time in January 2026. | Excited to announce my next chapter! |
 | Nothing here yet. I looked twice. (Tuck) | Oops! Nothing to see here! |
 
@@ -304,11 +304,12 @@ The codes are kept in one list (`app/docs/squared/data.ts`), which the book's sh
 | Button, press | Rhodamine card, iron Alegreya 700 at 19px, 2px iron edge below. Pressed: moves 2px into the card and the edge disappears. One per view. |
 | Button, plain | Sticker stock, iron outline, laid shadow. |
 | Button, line | Text with a pixel underline. |
-| Nav | Index tabs. The current tab is in front, in the sheet's stock. |
+| Nav | Index tabs: the pixel mark as the home tab, then one tab per built page. The current tab is in front, in the sheet's stock, with `aria-current`. |
 | Project card | Lined index card with a ring hole. The number is a punch figure (pixels, then print). Label in italic, name in Alegreya 700, tags in one plain line. |
 | Ask / contact | One line on lined paper with a press button. Tuck thinks while you type. Sending opens mail to the real address. |
 | Toast | Receipt slip from the bottom edge, torn top, 2.6s. |
 | Tooltip | A small taped sticker note above the term. Opens on hover and on focus. |
+| Research list | One row per paper, newest first. The citation count sits in front of the paper, printed. "Under review" and "Patent pending" are pixel stickers, because they're still happening. The total is a punch number, counted by OpenAlex and refreshed daily, with a link to Google Scholar (its numbers differ). |
 | Timeline | See below. |
 
 ## 11. Timeline
@@ -317,7 +318,7 @@ Trace's career timeline, on squared paper:
 
 - One square per month, with a heavy line on each January and years along the top.
 - The story's chapters are index tabs: Ahmedabad, Hyperlab, Boston, Waters.
-- Each role or degree is a strip of tape cut to its months: patina for jobs, chipboard for leading and teaching, white label for degrees. A rhodamine pin marks now.
+- Each role or degree is a strip of tape cut to its months: patina for jobs, white label for degrees. A rhodamine pin marks now.
 - Clicking a strip opens its details below.
 - The long "So far" strip is a ledge. "Walk it with Tuck" sends him end to end, leaving footprints and reading each chapter as he passes.
 - Data comes from `content/experience.ts` and `content/profile.ts`.
@@ -331,31 +332,33 @@ Trace's career timeline, on squared paper:
 | Social avatar | Round crop of the square icon |
 | Home | The giant cut mark with Tuck on its head, the idea line, Tuck's controls (S01) |
 | Project page | Squared sheet: punch number, what I did, specs, stack, links (S03) |
+| Research | Papers newest first, patents, and the live citation count (S08) |
 | Link preview (OG) | 1200 × 630 card with mark, line, one punch number |
 | LinkedIn banner | 1584 × 396; keeps the left third clear for the profile photo |
 | Talk slide | 1920 × 1080 squared sheet, one punch number per slide |
 | Résumé header | Secondary lockup, role, contact line: email only, never the phone (S07) |
 
-The site's own screens (S01 to S07) are in the next section. The off-site templates (LinkedIn banner, link preview, talk slide) are drawn at true ratio in the book's Templates section. The finished files are in `public/brand/squared/`.
+The site's own screens (S01 to S08) are in the next section. The off-site templates (LinkedIn banner, link preview, talk slide) are drawn at true ratio in the book's Templates section. The finished files are in `public/brand/squared/`.
 
 ## 13. Screens
 
 The portfolio, screen by screen. These are the blueprints the real pages are built from (`docs/ROADMAP.md`). The book shows each one live in its Portfolio section, in a frame with its code, a note and a Replay.
 
 - Built only from `components/squared` parts, with real content from `content/*.ts`.
-- Every page sits on the chipboard desk under the index tabs: Work, About, Ask, with the pixel mark as the home tab.
+- Every page sits on the chipboard desk under the index tabs: Work, Research, About, Ask, with the pixel mark as the home tab. A tab appears once its page is built.
 - Each frame is a CSS container, so a screen lays itself out for the width it's given. The same code shows the desktop layout in a wide frame and the phone layout on a phone. Below 760px, columns stack.
 - One rhodamine action per screen.
 
 | Code | Screen | Path | What's on it |
 | --- | --- | --- | --- |
 | S01 | Home | `/` | The giant cut mark with Tuck sitting on its head. A line with my name, role and city. The headline from `profile.oneLiner`. The idea line. One press button into the work, and Tuck's controls as line buttons (call, wave, nap). |
-| S02 | Work | `/work` | The picked projects as lined index cards with punch numbers (the number, then what it counts, in italic). Then everything else in `content/projects.ts` as a plain list: name, one line, the number with its label. |
-| S03 | Project page | `/work/[slug]` | One squared sheet: a breadcrumb back to Work, the punch number with its label, the name and one line, "What I did" (the project's points), and a side sheet with the specs table (every figure with its unit), the stack and the links. Tuck knocks on the number. |
-| S04 | About | `/about` | One line about how I work (from `profile.story`), the five numbers from `profile.stats` as punch numbers, and the full timeline with "Walk it with Tuck". |
-| S05 | Ask | `/ask` | One line on lined paper with a press button; Send opens mail to `profile.email`. Under it, "Copy my email" (receipt toast) and line links to GitHub, LinkedIn, Google Scholar, Hugging Face, Medium and the résumé. |
+| S02 | Work | `/work` | The projects that have a headline number, as lined index cards with punch numbers (the number, then what it counts, in italic). Then the rest of `content/projects.ts` as a plain list: name and one line, plus the number with its label when there is one. |
+| S03 | Project page | `/work/[slug]` | One squared sheet: a breadcrumb back to Work, the punch number with its label (when the project has one), the name and one line, "What I did" (the project's points), and a side sheet with the specs table (every figure with its unit), the stack (its tags) and the links, if any. Tuck knocks on the number. |
+| S04 | About | `/about` | One line from me, the headline numbers from `stats` in `content/profile.ts` as punch numbers, and the full timeline with "Walk it with Tuck". |
+| S05 | Ask | `/ask` | One line on lined paper with a press button; Send opens mail to `profile.email`. Under it, "Copy my email" (receipt toast) and line links to the profiles in `profile.links`: GitHub, LinkedIn and Google Scholar. |
 | S06 | 404 | any unknown path | Tuck by a blank signpost ("I walked the whole page. Not here."), a heading from me, the way back as a press button, and the work as a plain one. |
 | S07 | Résumé header | the résumé, A4 | The secondary lockup, my role and company with the city, and one contact line: email only, never the phone. |
+| S08 | Research | `/research` | A heading and one line from me. The citation total as a punch number, with "Counted by OpenAlex, refreshed daily" and a link to Google Scholar. The papers from `content/publications.ts`, newest first: venue and date (no date if there isn't one), the title, the full venue, the authors with my name in bold, the DOI and the paper's own count. "Under review" is shown as such. Then the patents. One press button: email me about a paper. If OpenAlex can't be reached, the papers show without counts; a number is never typed in. |
 
 ## 14. Accessibility
 
@@ -371,7 +374,7 @@ The portfolio, screen by screen. These are the blueprints the real pages are bui
 
 ## 15. Implementation
 
-Everything below is in `components/squared/` and imported from `@/components/squared`. The book at `/docs/squared` uses only these parts. Its source is `app/docs/squared/`; the old `/docs/tuck/mix` URL redirects there.
+Everything below is in `components/squared/` and imported from `@/components/squared`. The book at `/docs/squared` uses only these parts. Its source is `app/docs/squared/`.
 
 ### Setup
 
@@ -396,19 +399,19 @@ import { SquaredRoot } from "@/components/squared";
 | `PunchNumber.tsx` | `PunchNumber`, `PixelNumber` |
 | `Timeline.tsx`, `timeline-data.ts` | The timeline and its date helpers (`monthNow`, `spans`, `chapters`) |
 | `Paper`, `Tape`, `Sticker`, `Tabs`, `Button`, `Field`, `Toast`, `Tooltip`, `ProjectCard` | Surface and UI primitives |
-| `tuck/` | `Tuck.tsx` (engine), `control.ts` (command bus, log, position feed), `sprites.ts`, `draw.ts`, `Sprite.tsx` |
+| `tuck/` | `Tuck.tsx` (engine), `control.ts` (command bus, log, position feed), `sprites.ts`, `draw.ts`, `Sprite.tsx`, `states.ts` (the UI states and their props: signpost, torn sheet, box) |
 
 ### The book
 
 | File | What's in it |
 | --- | --- |
-| `layout.tsx`, `page.tsx` | The route: `SquaredRoot` plus `book.css`; the page passes `monthNow()` down |
+| `layout.tsx`, `page.tsx` | The route: the book's desk plus `book.css` (the root layout already brings `SquaredRoot`); the page passes `monthNow()` and the research data (with live citations) down |
 | `Book.tsx` | The tabs, the cover (01), the mark sheet (02), the templates and the footer |
 | `SheetsA.tsx` | Tuck (03), Colour (04), Type (05) |
 | `Voice.tsx` | Voice and rules (06) |
 | `SheetsB.tsx` | Surface (07), Motion (08), Parts (10) |
 | `Interactions.tsx` | The coded catalogue, I01 to I16 (09) |
-| `Screens.tsx` | The portfolio, S01 to S07 (11) |
+| `Screens.tsx` | The portfolio, S01 to S08 (11). S08 renders the real research list from `components/site/Research.tsx` |
 | `Templates.tsx` | Banner, link preview, talk slide at true size (12) |
 | `Spec.tsx`, `doc.ts` | This spec, typeset (13) |
 | `Parts.tsx` | Small live demos shared by the sheets (the press, the ask slip, the email toast, Tuck's commands) and `Folio`, the section number |
@@ -426,13 +429,15 @@ Section numbers come from the order of `SECTIONS`, so moving a section renumbers
 
 ### Assets
 
-`node scripts/brand/squared-assets.mjs` regenerates `public/brand/squared/` (41 files, about half a second) from the real grid, tokens and sprites. The files are listed in that folder's `README.md`: mark SVGs (pixel, one-colour, cut, stamp), mark PNGs 16–1024, `favicon.ico`, app icons on card and iron, round avatar, `og.png`, `linkedin-banner.png`, and the Tuck sprite sheet with its JSON. Cover text is outlined from fonts vendored in `scripts/brand/fonts/` (OFL).
+`node scripts/brand/squared-assets.mjs` regenerates `public/brand/squared/` (41 files, about half a second) from the real grid, tokens and sprites. The files are listed in that folder's `README.md`: mark SVGs (pixel, one-colour, cut, stamp), mark PNGs 16–1024, `favicon.ico`, app icons on card and iron, round avatar, `og.png`, `linkedin-banner.png`, and the Tuck sprite sheet with its JSON. Cover text (name, role, company, city and the one-liner) is read from `content/profile.ts` and outlined from fonts vendored in `scripts/brand/fonts/` (OFL). The script also copies the favicon and two icons into `app/` for Next's metadata file conventions.
 
 Known gaps: the stamp SVGs are clean (the wear is a CSS mask on the site), and the cover grain renders slightly fainter than in Chrome.
 
-### Not yet
+### The site
 
-The old 3D site is gone (commit 5860ed4) and `/` is a holding page. The real pages are built from the screens above, in the order in `docs/ROADMAP.md`. The root layout still carries IBM Plex for the archived option pages under `/docs`, and the favicon and metadata are applied in the roadmap's foundation step.
+The real site is built on the same parts. The root layout (`app/layout.tsx`) makes `<body>` the `SquaredRoot`, so every page is in the `.sq` scope with Alegreya and Pixelify Sans, and `app/globals.css` holds only a reset. The site's chrome is in `components/site/`: the index-tab nav, the footer, the skip link and the one Tuck. `/docs/*` gets none of the chrome; the book brings its own tabs and its own Tuck, so he never appears twice.
+
+The favicon, icons and OG image come from `public/brand/squared/` (the asset script also writes `app/favicon.ico`, `app/icon.png` and `app/apple-icon.png`). Real pages are indexable; `/docs/*` is not. The pages are built in the order in `docs/ROADMAP.md`.
 
 ## 16. How we got here
 

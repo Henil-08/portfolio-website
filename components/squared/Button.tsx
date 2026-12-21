@@ -1,4 +1,9 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
+
+/** Links inside the site go through Next's Link (client navigation, so Tuck stays where he is);
+ * anything else (mailto:, other sites, #anchors) is a plain anchor. */
+const internal = (href: string) => href.startsWith("/") && !href.startsWith("//");
 
 export type ButtonProps = {
   children: ReactNode;
@@ -18,12 +23,14 @@ export type ButtonProps = {
 /** A button pressed into the card: it goes in 3px on press and comes back with a small overshoot. */
 export function Button({ children, kind = "press", onClick, href, type = "button", disabled, ledge, className = "", "aria-label": label }: ButtonProps) {
   const cls = `sq-btn sq-btn-${kind} ${className}`;
-  if (href)
+  if (href) {
+    const A = internal(href) ? Link : "a";
     return (
-      <a className={cls} href={href} data-ledge={ledge} aria-label={label}>
+      <A className={cls} href={href} data-ledge={ledge} aria-label={label}>
         <span>{children}</span>
-      </a>
+      </A>
     );
+  }
   return (
     <button type={type} className={cls} onClick={onClick} disabled={disabled} data-ledge={ledge} aria-label={label}>
       <span>{children}</span>
@@ -33,9 +40,12 @@ export function Button({ children, kind = "press", onClick, href, type = "button
 
 /** An inline link, underlined in pixels. */
 export function TextLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
+  const A = internal(href) ? Link : "a";
   return (
-    <a className={`sq-link ${className}`} href={href}>
+    <A className={`sq-link ${className}`} href={href}>
       {children}
-    </a>
+    </A>
   );
 }
+
+export { internal as isInternalHref };

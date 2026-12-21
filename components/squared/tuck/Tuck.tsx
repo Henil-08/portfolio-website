@@ -700,8 +700,11 @@ export default function Tuck({ ledgeSelector = "[data-ledge]", ledges: extraLedg
       if (st.support?.kind === "floor") st.y = floorY();
       if (st.support?.kind === "ledge") {
         const L = ledgeOf(st.support.el);
-        if (!L) fall();
-        else {
+        // his ledge is gone (a new page): he falls, or under reduced motion he is simply on the new one
+        if (!L) {
+          if (still) spawn();
+          else fall();
+        } else {
           st.y = L.t;
           if (st.x < L.l - 2 * s || st.x > L.r + 2 * s) fall(0, 0);
         }

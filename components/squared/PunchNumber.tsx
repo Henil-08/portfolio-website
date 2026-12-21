@@ -14,7 +14,7 @@ const hash = (n: number) => {
 };
 
 export type PixelNumberProps = {
-  /** digits and % / . + < s h → only (the pixel face's glyphs) */
+  /** digits and % / . + < s h K → only (the pixel face's glyphs) */
   value: string;
   /** px per pixel cell, a whole number */
   cell?: number;

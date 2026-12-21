@@ -1,0 +1,141 @@
+/* The research list (components/site/Research.tsx). Lays itself out for the width it's given
+   (a container), so the book's blueprint frame and the real page share it. Every look comes from
+   the Squared tokens; nothing new. */
+
+.sq .rs-total {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  max-width: 30ch;
+}
+
+.sq .rs-total-num {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.sq .rs-total-num .sq-punch-ink {
+  font-size: 64px;
+}
+
+.sq .rs-total-label {
+  font-style: italic;
+  font-size: 19px;
+  color: var(--sq-ink-2);
+}
+
+.sq .rs-total-note {
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--sq-ink-2);
+}
+
+.sq .rs-list {
+  container: rs / inline-size;
+  display: grid;
+  border-top: 2px solid var(--sq-ink);
+}
+
+.sq .rs-row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 8px 24px;
+  padding: 20px 0 22px;
+  border-bottom: 1px solid rgba(var(--sq-shade), 0.14);
+}
+
+.sq .rs-side {
+  padding-top: 2px;
+}
+
+.sq .rs-cites {
+  display: grid;
+  line-height: 1;
+}
+
+.sq .rs-cites b {
+  font-weight: 900;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+}
+
+.sq .rs-cites i {
+  font-size: 15px;
+  color: var(--sq-ink-2);
+  margin-top: 4px;
+}
+
+.sq .rs-cites-none i {
+  margin-top: 0;
+}
+
+.sq .rs-body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sq .rs-meta {
+  font-size: 17px;
+  color: var(--sq-ink-2);
+}
+
+.sq .rs-meta b {
+  font-weight: 700;
+  color: var(--sq-accent-text);
+}
+
+.sq .rs-title {
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.25;
+  max-width: 44ch;
+}
+
+.sq .rs-venue {
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--sq-ink-2);
+}
+
+.sq .rs-authors {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.sq .rs-authors b {
+  font-weight: 700;
+}
+
+.sq .rs-link {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  margin-top: 2px;
+}
+
+@container rs (max-width: 560px) {
+  .sq .rs-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sq .rs-side:empty {
+    display: none;
+  }
+  .sq .rs-cites {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .sq .rs-cites b {
+    font-size: 28px;
+  }
+  .sq .rs-cites i {
+    margin: 0;
+  }
+  .sq .rs-title {
+    font-size: 20px;
+  }
+}

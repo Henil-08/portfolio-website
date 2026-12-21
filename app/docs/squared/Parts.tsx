@@ -4,7 +4,7 @@
 // arrives as pixels; anything settled is printed. A few give Tuck a job: the press, the ask slip.
 import { useRef, useState } from "react";
 import { Button, Field, PixelMark, PixelNumber, ProjectCard, Tabs, Toast, logTuck, tuck, useToast, useTuckLog } from "@/components/squared";
-import { EMAIL, WORK, num, type SectionId } from "./data";
+import { EMAIL, NUMBERED, WORK, num, type SectionId } from "./data";
 
 /** The section number, printed in front of a sheet's heading. Numbers come from SECTIONS. */
 export function Folio({ id }: { id: SectionId }) {
@@ -28,7 +28,9 @@ export function Card({ w, tilt = 0 }: { w: (typeof WORK)[number]; tilt?: number 
 
 /* ------------------------------------------------------------ the press */
 
-const PRESS = WORK.filter((w) => w.id !== "appsage");
+// every project that has a number to press
+const PRESS = NUMBERED;
+const COUNT = ["None", "One", "Both", "All three", "All four", "All five", "All six"];
 
 /** Loose pixel numbers on a plank. Click one: Tuck carries it to its project and presses it. */
 export function Press() {
@@ -83,7 +85,7 @@ export function Press() {
         </span>
       </div>
       <div className="tm-press-foot">
-        <p>{done.length === PRESS.length ? "All four printed. He'd like that noted." : busy ? "He's on it." : "Click a number. He carries it to the work it came from and presses it into print."}</p>
+        <p>{done.length === PRESS.length ? `${COUNT[PRESS.length] ?? "All"} printed. He'd like that noted.` : busy ? "He's on it." : "Click a number. He carries it to the work it came from and presses it into print."}</p>
         {done.length > 0 ? (
           <Button kind="line" onClick={reset}>
             Put them back

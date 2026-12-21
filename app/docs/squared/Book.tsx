@@ -14,9 +14,10 @@ import VoiceSheet from "./Voice";
 import { CharacterSheet, ColourSheet, TypeSheet } from "./SheetsA";
 import { MotionSheet, PartsSheet, SurfaceSheet } from "./SheetsB";
 import Templates from "./Templates";
+import type { Research } from "@/components/site/Research";
 import Spec from "./Spec";
 
-export default function Book({ now }: { now: number }) {
+export default function Book({ now, research }: { now: number; research: Research }) {
   return (
     <main className="tm-desk">
       <Tuck />
@@ -44,7 +45,7 @@ export default function Book({ now }: { now: number }) {
       <MotionSheet />
       <Interactions now={now} />
       <PartsSheet now={now} />
-      <Screens now={now} />
+      <Screens now={now} research={research} />
 
       <Paper as="section" id="templates" stock="chip" tilt={0.3} className="tm-sheet tm-sec">
         <header className="tm-head">
@@ -91,7 +92,7 @@ function Cover() {
             Squared<span className="tm-dot" aria-hidden />
           </h1>
           <p className="tm-cover-idea">
-            My work is putting exact things in messy places. Pipelines over 20M records. Models inside a chip test. So here, a pixel creature lives on real paper.
+            My work is putting exact things in messy places. Pipelines over 20M+ records. Models inside a chip test. So here, a pixel creature lives on real paper.
           </p>
           <p className="tm-cover-say">
             <Sticker>Drag me by the hood. Or don&apos;t.</Sticker>

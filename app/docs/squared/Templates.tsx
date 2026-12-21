@@ -5,6 +5,11 @@
 // to fit the page, so what you see is the true ratio and the true layout, just smaller.
 import { useEffect, useRef, type ReactNode } from "react";
 import { CutMark, PixelMark, Sprite } from "@/components/squared";
+import { profile } from "@/content/profile";
+
+// role, company and city, from content/profile.ts (the same lines scripts/brand/squared-assets.mjs draws)
+const COMPANY = profile.company.replace(" Corporation", "");
+const CITY = profile.location.split(",")[0];
 
 function Board({ w, h, name, note, children, tone = "card" }: { w: number; h: number; name: string; note?: string; children: ReactNode; tone?: "card" | "iron" | "chip" | "squared" }) {
   const box = useRef<HTMLDivElement>(null);
@@ -45,8 +50,10 @@ export default function Templates() {
       <Board w={1584} h={396} name="LinkedIn banner" note="the photo covers the bottom left" tone="chip">
         <div className="tm-t-li">
           <div className="tm-t-li-sheet">
-            <p className="tm-t-li-role">AI/ML Software Engineer at Waters</p>
-            <p className="tm-t-li-sub">Agents, fine-tuning, and the production parts that make them hold up. Boston.</p>
+            <p className="tm-t-li-role">
+              {profile.role} at {COMPANY}
+            </p>
+            <p className="tm-t-li-sub">Agents and the production parts that make them hold up. {CITY}.</p>
           </div>
           <div className="tm-t-li-strip" />
           <div className="tm-t-li-tuck">
@@ -61,9 +68,11 @@ export default function Templates() {
         <div className="tm-t-og">
           <CutMark size={330} />
           <div>
-            <h2>Henil Gajjar</h2>
-            <p>I build AI that works in the real world.</p>
-            <p className="tm-t-og-url">AI/ML Software Engineer · Waters · Boston</p>
+            <h2>{profile.name}</h2>
+            <p>{profile.oneLiner}</p>
+            <p className="tm-t-og-url">
+              {profile.role} · {COMPANY} · {CITY}
+            </p>
           </div>
         </div>
       </Board>
@@ -82,7 +91,7 @@ export default function Templates() {
           </div>
           <div className="tm-t-slide-foot">
             <PixelMark size={56} blink={false} colourway="night" />
-            <span>Henil Gajjar</span>
+            <span>{profile.name}</span>
           </div>
         </div>
       </Board>

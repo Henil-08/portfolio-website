@@ -1,33 +1,9 @@
 "use client";
 
 // Tuck's sticker sheet, the paint chips, the type specimen.
-import { ANIM, Paper, PixelNumber, Sprite, Sticker, TUCK_NIGHT, Tape, VIEWS, contrast, type Cell } from "@/components/squared";
-import { DEEP, DOES, INKS, LINES, NEVER, NIGHT, TRAITS } from "./data";
+import { ANIM, Paper, PixelNumber, Sprite, Sticker, TUCK_NIGHT, TUCK_STATES as STAGES, Tape, VIEWS, contrast } from "@/components/squared";
+import { DEEP, DOES, INKS, LINES, NEVER, NIGHT, TRAITS, project } from "./data";
 import { Folio } from "./Parts";
-
-/* ------------------------------------------------------------ props for the little stages */
-
-const line = (): Cell[] => Array.from({ length: 32 }, (_, i) => ({ x: i - 3, y: 20, k: "k" }));
-const grid = (rows: string[], dx: number, dy: number): Cell[] => rows.flatMap((r, y) => [...r].flatMap((k, x) => (k === "." ? [] : [{ x: x + dx, y: y + dy, k }])));
-const GROUND = (): Cell[] => line();
-const BOX = (): Cell[] => grid(["kk.......kk", ".kk.....kk.", "..kkkkkkk..", "..kyyyyyk..", "..kyyyyyk..", "..kyyyyyk..", "..kyyyyyk..", "..kkkkkkk.."], 16, 12).concat(line());
-const SIGN = (): Cell[] => grid(["kkkkkkkkk", "kyyyyyyyk", "kyrrryyyk", "kkkkkkkkk", "...kkk...", "...kyk...", "...kyk...", "...kyk...", "...kyk...", "...kyk...", "...kyk..."], 18, 9).concat(line());
-const TORN = (): Cell[] => grid(["kkkkk.......", "kyyyyk..kkk.", "kyyyyyk.kyk.", "kyyyyyykkyyk", "kkkkkkkkkkkk"], 16, 15).concat(line());
-const DOTS = (t: number): Cell[] => {
-  const off = Math.floor(t * 10) % 5;
-  return Array.from({ length: 8 }, (_, i) => ({ x: i * 5 - off - 1, y: 22, k: "k" })).concat(line());
-};
-const CHIP = (): Cell[] => grid(["kkkkkkkk", "kyyyyyyk", "kyrryrrk", "kyyyyyyk", "kkkkkkkk"], 7, -7);
-const CHADS = (t: number): Cell[] => Array.from({ length: 12 }, (_, i) => ({ x: ((i * 7 + 2) % 26) - 2, y: Math.floor((t * 12 + i * 9) % 30) - 8, k: ["r", "w", "y", "k"][i % 4] }));
-
-export const STAGES = [
-  { id: "hello", name: "Hello", say: "Morning.", steps: [{ anim: "wave", expr: "happy", dur: 2.4 }, { anim: "idle", dur: 1.6 }], props: GROUND },
-  { id: "loading", name: "Loading", say: "Fetching. Don't watch.", steps: [{ anim: "carry", dur: 4 }], props: DOTS, over: CHIP },
-  { id: "empty", name: "Empty", say: "Nothing here yet. I looked twice.", steps: [{ anim: "knock", dur: 1.4 }, { anim: "idle", expr: "down", dur: 1.4 }, { anim: "idle", expr: "flat", dur: 1.8 }], props: BOX },
-  { id: "error", name: "Error", say: "Something tore. Not me.", steps: [{ anim: "idle", expr: "back", dur: 1.2 }, { anim: "idle", expr: "flat", dur: 2.4 }, { anim: "idle", expr: "blink", dur: 0.15 }, { anim: "idle", expr: "flat", dur: 1 }], props: TORN },
-  { id: "success", name: "Success", say: "Pressed. Done.", steps: [{ anim: "celebrate", dur: 2 }, { anim: "idle", expr: "happy", dur: 1.2 }], props: GROUND, over: CHADS },
-  { id: "lost", name: "404", say: "I walked the whole page. Not here.", steps: [{ anim: "idle", expr: "back", dur: 1 }, { anim: "idle", expr: "right", dur: 1 }, { anim: "idle", expr: "up", dur: 1.2 }, { anim: "idle", expr: "flat", dur: 1.6 }], props: SIGN },
-];
 
 const FACES: [string, string][] = [
   ["calm", "Listening"],
@@ -64,6 +40,8 @@ const MOVES: [string, string][] = [
 ];
 
 const HEAD_CROP = 12;
+// the type sheet's number: the solar car's navigation accuracy, from content/projects.ts
+const SPECIMEN = project("solar-vehicle").headline!.value;
 const NIGHT_TUCK = TUCK_NIGHT;
 
 export function CharacterSheet() {
@@ -295,9 +273,9 @@ export function TypeSheet() {
             abcdefghijklmnopqrstuvwxyz 0123456789
           </p>
           <div className="tm-spec-num">
-            <PixelNumber value="44.9%" cell={7} />
+            <PixelNumber value={SPECIMEN} cell={7} />
             <span className="tm-spec-arrow">becomes</span>
-            <span className="tm-spec-ink">44.9%</span>
+            <span className="tm-spec-ink">{SPECIMEN}</span>
           </div>
         </div>
       </div>

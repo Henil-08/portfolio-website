@@ -1,7 +1,7 @@
-// The career, as months. Facts come from content/experience.ts and content/profile.ts (the story's
+// The career, as months. Facts come from content/experience.ts and content/profile.ts (the
 // chapters); nothing here is typed by hand. A month is year * 12 + month index (Jan = 0).
 import { education, experience } from "@/content/experience";
-import { story } from "@/content/profile";
+import { chapters as CHAPTERS } from "@/content/profile";
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const parseMonth = (s: string): number | null => {
@@ -36,7 +36,7 @@ export type Chapter = { lap: number; place: string; years: string; title: string
 export function spans(): Span[] {
   const roles: Span[] = experience.map((r, i) => {
     const [start, end] = parseRange(r.dates);
-    return { id: `r${i}`, kind: r.kind === "Team lead" || r.kind === "Research" || r.kind === "Teaching" ? "lead" : "role", org: r.company, title: r.title, start, end, points: r.points.slice(0, 2) };
+    return { id: `r${i}`, kind: "role", org: r.company, title: r.title, start, end, points: r.points.slice(0, 2) };
   });
   const edu: Span[] = education.map((e, i) => {
     const [start, end] = parseRange(e.dates);
@@ -46,7 +46,7 @@ export function spans(): Span[] {
 }
 
 export function chapters(now: number): Chapter[] {
-  return story.map((c) => {
+  return CHAPTERS.map((c) => {
     const ys = c.years.match(/\d{4}/g) ?? [];
     const start = Number(ys[0]) * 12;
     const end = /now/i.test(c.years) ? now : ys[1] ? Number(ys[1]) * 12 + 11 : start + 11;

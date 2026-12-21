@@ -30,6 +30,8 @@ export type SpriteProps = {
   props?: (t: number) => Cell[];
   over?: (t: number) => Cell[];
   blink?: boolean;
+  /** draw Tuck himself. Off draws only `props` and `over`: a scene he can walk into. Default on. */
+  figure?: boolean;
   className?: string;
   label?: string;
 };
@@ -39,7 +41,7 @@ export type SpriteProps = {
  * a single frame. Still under reduced motion.
  */
 export default function Sprite({
-  anim = "idle", expr, steps, frame, scale = 4, w = 26, h = 28, ox = 2, oy = 5, flip = false, mono, paint, sticker = true, crop, props, over, blink = true, className, label,
+  anim = "idle", expr, steps, frame, scale = 4, w = 26, h = 28, ox = 2, oy = 5, flip = false, mono, paint, sticker = true, crop, props, over, blink = true, figure = true, className, label,
 }: SpriteProps) {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -79,18 +81,18 @@ export default function Sprite({
       if (frame?.expr && !e) e = frame.expr;
       if (props) cells(ctx, props(t), ox * scale, oy * scale, scale, { paint, mono });
       const list = (crop != null ? { ...f, cells: f.cells.filter((q) => q.y <= crop) } : f) as Frame;
-      tuck(ctx, list, (ox + dx) * scale, oy * scale, scale, { flip: fl, expr: e, mono, paint, sticker });
+      if (figure) tuck(ctx, list, (ox + dx) * scale, oy * scale, scale, { flip: fl, expr: e, mono, paint, sticker });
       if (over) cells(ctx, over(t), ox * scale, oy * scale, scale, { paint, mono });
     };
 
     paintAt(0);
-    if (still || (frame && !blink)) return () => io.disconnect();
+    if (still || (frame && !blink) || (!figure && !over)) return () => io.disconnect();
     const off = sub((t) => visible && paintAt(t));
     return () => {
       off();
       io.disconnect();
     };
-  }, [anim, expr, steps, frame, scale, w, h, ox, oy, flip, mono, paint, sticker, crop, props, over, blink]);
+  }, [anim, expr, steps, frame, scale, w, h, ox, oy, flip, mono, paint, sticker, crop, props, over, blink, figure]);
 
   return <canvas ref={ref} className={`sq-sprite ${className ?? ""}`} style={{ width: w * scale, height: h * scale }} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} />;
 }

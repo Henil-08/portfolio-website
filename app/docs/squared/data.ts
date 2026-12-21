@@ -1,17 +1,17 @@
 // The book's copy. Facts only, from content/*.ts. Henil's lines are plain first person; Tuck's are
 // his own. Timeline data lives with the Timeline in components/squared/timeline-data.ts.
 import { profile } from "@/content/profile";
+import { projects } from "@/content/projects";
 
 export const EMAIL = profile.email;
-export const ROLE = "AI/ML Software Engineer at Waters";
 
-export const WORK = [
-  { id: "verif", name: "AI in Verification", line: "Seven agents that plan, write and run chip tests.", value: "10/10", label: "planted bugs caught", tags: ["LangGraph", "UVM", "MCP"] },
-  { id: "verilog", name: "Verilog Coder", line: "Small models that write better Verilog than big ones.", value: "44.9%", label: "pass@1, up from 17.3%", tags: ["LoRA", "vLLM", "MLX"] },
-  { id: "freemoji", name: "Freemoji", line: "Apple's Genmoji, but for WhatsApp.", value: "+40%", label: "inference speed", tags: ["Flux.1", "LoRA"] },
-  { id: "waters", name: "Agents at Waters", line: "An agentic framework for a company-wide SAP migration.", value: "50h→11h", label: "SQL updates and validation", tags: ["LangGraph", "Claude", "MCP"] },
-  { id: "appsage", name: "AppSageAI 2.0", line: "A resume analyzer that keeps your data yours.", value: "<1s", label: "p99 TTFT at 600+ daily users", tags: ["Gemini", "RAG"] },
-];
+/** The projects as the book's cards show them, straight from content/projects.ts. A project with no
+ * headline number has no value or label, and its card goes without a punch number. */
+export const WORK = projects.map((p) => ({ id: p.slug, name: p.name, line: p.line, value: p.headline?.value, label: p.headline?.label, tags: p.tags }));
+/** The cards that do have a number. */
+export const NUMBERED = WORK.filter((w): w is (typeof WORK)[number] & { value: string; label: string } => !!w.value && !!w.label);
+/** A project by slug, for the specimens that quote one number. */
+export const project = (slug: string) => projects.find((p) => p.slug === slug)!;
 
 export const LINES = [
   "Oh. You scrolled.",
@@ -105,9 +105,9 @@ export const VOICES: [string, string, string][] = [
 /** Write this, not that. Every figure on the left is in content/*.ts. */
 export const SAY: [string, string][] = [
   ["SQL updates and validation, 50h to 11h.", "Massively faster migrations."],
-  ["pass@1 from 17.3% to 44.9%.", "Way better at Verilog."],
+  ["7 of 10 injected faults detected.", "Catches most bugs."],
   ["180ms p95 TTFT.", "Blazing-fast responses."],
-  ["Mentored 400+ students.", "Passionate about teaching."],
+  ["Mentored 3+ ML/AI interns.", "Passionate about mentoring."],
   ["Waters brought me back full time in January 2026.", "Excited to announce my next chapter!"],
   ["Nothing here yet. I looked twice.", "Oops! Nothing to see here!"],
 ];
@@ -168,10 +168,11 @@ export const ix = (code: string) => INTERACTIONS.find((i) => i.code === code)!;
 // The portfolio's screens: the blueprint the real pages are built from (docs/ROADMAP.md).
 export const SCREENS: { code: string; name: string; path: string; note: string }[] = [
   { code: "S01", name: "Home", path: "/", note: "The giant cut mark with Tuck on its head, the idea line, one way in to the work, and Tuck's controls." },
-  { code: "S02", name: "Work", path: "/work", note: "The picked projects as index cards with punch numbers, then everything else as a plain list." },
-  { code: "S03", name: "Project page", path: "/work/rtl-coverage-agents", note: "One squared sheet: the number, what I did, the specs with their units, the stack and the links." },
-  { code: "S04", name: "About", path: "/about", note: "One line about how I work, the numbers, and the timeline with \"walk it with Tuck\"." },
+  { code: "S02", name: "Work", path: "/work", note: "The projects with a number as index cards with punch numbers, then the rest as a plain list." },
+  { code: "S03", name: "Project page", path: `/work/${projects[0].slug}`, note: "One squared sheet: the number, what I did, the specs with their units, the stack and the links." },
+  { code: "S04", name: "About", path: "/about", note: "One line from me, the headline numbers, and the timeline with \"walk it with Tuck\"." },
   { code: "S05", name: "Ask", path: "/ask", note: "One line and a press button that opens mail to my address. The email can be copied; the links sit under it." },
   { code: "S06", name: "404", path: "/somewhere-old", note: "Tuck by a blank signpost, one line from each of us, and the way back." },
   { code: "S07", name: "Résumé header", path: "résumé, A4", note: "The secondary lockup, my role and one contact line. Email only, never the phone." },
+  { code: "S08", name: "Research", path: "/research", note: "Papers, newest first, with venue, date and authors, and \"under review\" said plainly. Then the patents, and the citation count, live from OpenAlex." },
 ];

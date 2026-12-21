@@ -14,6 +14,7 @@ export { HOOD, HOOD_BLINK, CURL, HOLLOW, MARK_INK, MARK_HEX, cellsOf, trace, pix
 export { default as Tuck, type TuckProps } from "./tuck/Tuck";
 export { default as Sprite, type SpriteProps, type Step, fpsOf, framesOf } from "./tuck/Sprite";
 export { tuck, useTuck, tellTuck, logTuck, onTuckLog, useTuckLog, useTuckPosition, subscribeTuckPosition, getTuckPosition, TUCK_CMD, TUCK_LOG, type TuckControls, type TuckCommand, type TuckAct, type TuckPosition } from "./tuck/control";
+export { TUCK_STATES, tuckState, GROUND, BOX, SIGN, TORN, type TuckState } from "./tuck/states";
 export { ANIM, VIEWS, EXPR, PAL, SHEET as TUCK_SHEET, renderCells, type Cell, type Frame } from "./tuck/sprites";
 export { AXIS, STICKER, cells as drawCells, edge as stickerEdge, tuck as drawTuck, frameAt, reduced, type Paint } from "./tuck/draw";
 

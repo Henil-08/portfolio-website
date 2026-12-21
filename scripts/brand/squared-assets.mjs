@@ -5,9 +5,11 @@
 //
 //   node scripts/brand/squared-assets.mjs
 //
-// Writes public/brand/squared/. Text on the covers is turned into outlines with the fonts in
-// scripts/brand/fonts (static Alegreya and Pixelify Sans, OFL), so the SVGs look the same anywhere.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// Writes public/brand/squared/, plus app/favicon.ico, app/icon.png and app/apple-icon.png (Next's
+// metadata file conventions). Cover text comes from content/profile.ts and is turned into outlines
+// with the fonts in scripts/brand/fonts (static Alegreya and Pixelify Sans, OFL), so the SVGs look
+// the same anywhere.
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire, registerHooks } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,6 +42,10 @@ const { INK } = await import(src("tokens.ts"));
 const { HOOD, MARK_HEX, cellsOf, trace } = await import(src("grid.ts"));
 const { ANIM, VIEWS, PAL, renderCells } = await import(src("tuck/sprites.ts"));
 const { edge, AXIS } = await import(src("tuck/draw.ts"));
+// the words on the covers: name, role, company, city and the one-liner, as on the site
+const { profile } = await import(join(ROOT, "content/profile.ts"));
+const COMPANY = profile.company.replace(" Corporation", "");
+const CITY = profile.location.split(",")[0];
 
 mkdirSync(OUT, { recursive: true });
 const written = [];
@@ -164,7 +170,7 @@ for (const s of [16, 32, 48, 64, 128, 192, 512, 1024]) save(`mark-${s}.png`, awa
     head.writeUInt32LE(offset, o + 12);
     offset += buf.length;
   });
-  save("favicon.ico", Buffer.concat([head, ...imgs.map(([, b]) => b)]), "favicon.ico with 16, 32 and 48 px PNG entries. Not wired into the site.");
+  save("favicon.ico", Buffer.concat([head, ...imgs.map(([, b]) => b)]), "favicon.ico with 16, 32 and 48 px PNG entries. Copied to app/favicon.ico.");
 }
 
 /* ------------------------------------------------------------------ app icons, avatar */
@@ -271,18 +277,18 @@ const SHADOW_DEFS = `<filter id="lifted" x="-20%" y="-20%" width="140%" height="
   const name = { f: FACE.black, size: 96, lh: 0.92, tracking: -0.03 };
   const line = { f: FACE.regular, size: 30, lh: 1.5, max: 18 * FACE.regular.charToGlyph("0").advanceWidth * (30 / FACE.regular.unitsPerEm) };
   const role = { f: FACE.italic, size: 22, lh: 1.5 };
-  const lineLines = wrap(line.f, "I build AI that works in the real world.", line.size, line.max);
+  const lineLines = wrap(line.f, profile.oneLiner, line.size, line.max);
   const total = name.size * name.lh + 20 + lineLines.length * line.size * line.lh + 20 + role.size * role.lh;
   const top = (H - total) / 2;
-  const a = block(name.f, ["Henil Gajjar"], { x, top, size: name.size, lh: name.lh, fill: INK.iron, tracking: name.tracking });
+  const a = block(name.f, [profile.name], { x, top, size: name.size, lh: name.lh, fill: INK.iron, tracking: name.tracking });
   const b = block(line.f, lineLines, { x, top: top + a.height + 20, size: line.size, lh: line.lh, fill: INK.iron });
-  const c = block(role.f, ["AI/ML Software Engineer · Waters · Boston"], { x, top: top + a.height + 20 + b.height + 20, size: role.size, lh: role.lh, fill: INK.iron70 });
+  const c = block(role.f, [`${profile.role} · ${COMPANY} · ${CITY}`], { x, top: top + a.height + 20 + b.height + 20, size: role.size, lh: role.lh, fill: INK.iron70 });
   const markU = 330 / 18;
   const svg = svgDoc(
     W,
     H,
     `${PIECE_DEFS}<rect width="${W}" height="${H}" fill="${INK.card}"/>${grid}<g transform="translate(${90 + markU} ${(H - 330) / 2 + markU}) scale(${markU})">${cutPieces({ grain: true })}</g>${a.svg}${b.svg}${c.svg}`,
-    { title: "Henil Gajjar. I build AI that works in the real world." },
+    { title: `${profile.name}. ${profile.oneLiner}` },
   );
   save("og.svg", svg, "Open Graph cover, 1200 × 630, squared paper. Text is outlined.");
   save("og.png", await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer(), "Open Graph cover, 1200 × 630 PNG.");
@@ -300,8 +306,10 @@ const SHADOW_DEFS = `<filter id="lifted" x="-20%" y="-20%" width="140%" height="
   const sy = 64;
   const sw = 640;
   const inner = sw - 72;
-  const roleLines = wrap(FACE.extrabold, "AI/ML Software Engineer at Waters", 44, inner);
-  const subLines = wrap(FACE.regular, "Agents, fine-tuning, and the production parts that make them hold up. Boston.", 22, inner);
+  // one line if it fits; otherwise break before "at", so the company doesn't sit alone
+  const roleLine = `${profile.role} at ${COMPANY}`;
+  const roleLines = widthOf(FACE.extrabold, roleLine, 44) <= inner ? [roleLine] : [profile.role, `at ${COMPANY}`];
+  const subLines = wrap(FACE.regular, `Agents and the production parts that make them hold up. ${CITY}.`, 22, inner);
   const r = block(FACE.extrabold, roleLines, { x: sx + 36, top: sy + 30, size: 44, lh: 1.05, fill: INK.iron });
   const s = block(FACE.regular, subLines, { x: sx + 36, top: sy + 30 + r.height + 10, size: 22, lh: 1.5, fill: INK.iron70 });
   const sh = 30 + r.height + 10 + s.height + 30;
@@ -322,7 +330,7 @@ const SHADOW_DEFS = `<filter id="lifted" x="-20%" y="-20%" width="140%" height="
     W,
     H,
     `<defs>${fibre}${SHADOW_DEFS}</defs>${PIECE_DEFS}<rect width="${W}" height="${H}" fill="${INK.chip}"/><rect width="${W}" height="${H}" fill="url(#chip)"/>${sheet}${strip}${prints}${tk}${mark}`,
-    { title: "Henil Gajjar, AI/ML Software Engineer at Waters" },
+    { title: `${profile.name}, ${profile.role} at ${COMPANY}` },
   );
   save("linkedin-banner.svg", svg, "LinkedIn banner, 1584 × 396, chipboard. The photo covers the bottom left, so that corner stays empty.");
   save("linkedin-banner.png", await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer(), "LinkedIn banner, 1584 × 396 PNG.");
@@ -388,7 +396,7 @@ const SHADOW_DEFS = `<filter id="lifted" x="-20%" y="-20%" width="140%" height="
     "",
     "Generated by `node scripts/brand/squared-assets.mjs` from the mark grid (`components/squared/grid.ts`), the inks (`components/squared/tokens.ts`) and Tuck's frames (`components/squared/tuck/sprites.ts`). Don't edit these by hand: change the source and run the script again.",
     "",
-    "None of these are wired into the live site yet (favicon, metadata and app manifest are untouched).",
+    "The site uses `favicon.ico`, `app-icon-card-192.png` and `app-icon-card-180.png` (copied into `app/` as favicon.ico, icon.png and apple-icon.png), `app-icon-card-512.png` in the web manifest, and `og.png` as the link preview.",
     "",
     "Rules that travel with the files: the mark is a mark, never a name. Pixel versions scale by whole pixels only (multiples of 16, nearest neighbour). Nothing below 16 px. Never recolour the face.",
     "",
@@ -401,4 +409,14 @@ const SHADOW_DEFS = `<filter id="lifted" x="-20%" y="-20%" width="140%" height="
   writeFileSync(join(OUT, "README.md"), lines.join("\n"));
 }
 
-console.log(`wrote ${written.length + 1} files to ${OUT.replace(`${ROOT}/`, "")}`);
+/* ------------------------------------------------------------------ the site's icons */
+
+// Next's metadata file conventions read these from app/: the favicon, the tab icon, the apple-touch icon
+for (const [from, to] of [
+  ["favicon.ico", "favicon.ico"],
+  ["app-icon-card-192.png", "icon.png"],
+  ["app-icon-card-180.png", "apple-icon.png"],
+])
+  copyFileSync(join(OUT, from), join(ROOT, "app", to));
+
+console.log(`wrote ${written.length + 1} files to ${OUT.replace(`${ROOT}/`, "")}, and 3 icons to app/`);

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { SquaredRoot } from "@/components/squared/SquaredRoot";
-// the book's own layout, after the system's CSS (SquaredRoot brings tokens.css and squared.css)
+// The book's own layout. The root layout already wraps every page in SquaredRoot (tokens.css,
+// squared.css, the fonts); this adds only the book's desk and book.css.
 import "./book.css";
 
 export const metadata: Metadata = {
-  title: "Squared · Henil Gajjar",
+  title: "Squared",
   robots: { index: false, follow: false },
 };
 
 export default function SquaredLayout({ children }: { children: React.ReactNode }) {
-  return <SquaredRoot className="tm-root">{children}</SquaredRoot>;
+  return <div className="tm-root">{children}</div>;
 }

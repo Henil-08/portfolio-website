@@ -5,15 +5,16 @@
 // so a screen lays itself out for the width it's given: desktop in a wide frame, phone in a phone.
 // The tabs inside the frames jump between the screens, the way the real nav will move between pages.
 import { useState, type ReactNode } from "react";
-import { Button, CutMark, Paper, PixelMark, PunchNumber, Sprite, Sticker, Tabs, TextLink, Timeline, tuck } from "@/components/squared";
-import { profile, stats, story } from "@/content/profile";
+import { Button, CutMark, Paper, PixelMark, PunchNumber, Sprite, Sticker, Tabs, TextLink, Timeline, tuck, tuckState } from "@/components/squared";
+import { CiteTotal, PaperList, PatentList, type Research } from "@/components/site/Research";
+import { profile, stats } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { Ask, Card, CopyEmail, Folio } from "./Parts";
-import { EMAIL, SCREENS, WORK } from "./data";
-import { STAGES } from "./SheetsA";
+import { EMAIL, NUMBERED, SCREENS, WORK } from "./data";
 
 const NAV = [
   { id: "work", label: "Work", href: "#s02" },
+  { id: "research", label: "Research", href: "#s08" },
   { id: "about", label: "About", href: "#s04" },
   { id: "ask", label: "Ask", href: "#s05" },
 ];
@@ -54,24 +55,19 @@ function Screen({ code, doc, children }: { code: string; doc?: boolean; children
   );
 }
 
-const firstSentence = (s: string) => s.slice(0, s.indexOf(". ") + 1);
 const company = profile.company.replace(" Corporation", "");
 const city = profile.location.split(",")[0];
 const PROJECT = projects[0];
-const REST = projects.filter((p) => !p.featured);
-const LOST = STAGES.find((s) => s.id === "lost")!;
-// "Most of what I do comes down to one idea. A model is only as good as the context and tools you give it."
-const IDEA = story[3].body[1].split(". ").slice(0, 2).join(". ") + ".";
+// the projects without a headline number go in the plain list under the cards
+const REST = WORK.filter((w) => !w.value);
+const LOST = tuckState("lost");
 const LINKS: [string, string][] = [
   ["GitHub", profile.links.github],
   ["LinkedIn", profile.links.linkedin],
   ["Google Scholar", profile.links.scholar],
-  ["Hugging Face", profile.links.huggingface],
-  ["Medium", profile.links.medium],
-  ["Résumé", profile.resume],
 ];
 
-export default function Screens({ now }: { now: number }) {
+export default function Screens({ now, research }: { now: number; research: Research }) {
   return (
     <Paper as="section" id="portfolio" stock="card" tilt={0.2} className="tm-sheet tm-sec">
       <header className="tm-head">
@@ -97,8 +93,8 @@ export default function Screens({ now }: { now: number }) {
                 <p className="tm-s-kick">
                   {profile.name} · {profile.role} at {company}, {city}
                 </p>
-                <h3 className="tm-s1-title">{firstSentence(profile.oneLiner)}</h3>
-                <p className="tm-s1-idea">My work is putting exact things in messy places. Pipelines over 20M records. Models inside a chip test.</p>
+                <h3 className="tm-s1-title">{profile.oneLiner}</h3>
+                <p className="tm-s1-idea">My work is putting exact things in messy places. Pipelines over 20M+ records. Models inside a chip test.</p>
                 <div className="tm-s-ctas">
                   <Button href="#s02">See the work</Button>
                 </div>
@@ -124,21 +120,23 @@ export default function Screens({ now }: { now: number }) {
           <Site current="work">
             <Paper stock="card" className="tm-s-sheet">
               <h3 className="tm-s-h">Work</h3>
-              <p className="tm-s-lede">Five things I&apos;ve built, each with the number it&apos;s measured by.</p>
+              <p className="tm-s-lede">Things I&apos;ve built, each with the number it&apos;s measured by.</p>
               <div className="tm-s2-cards">
-                {WORK.map((w, i) => (
+                {NUMBERED.map((w, i) => (
                   <Card key={w.id} w={w} tilt={[-0.6, 0.5, -0.3, 0.7, -0.4][i]} />
                 ))}
               </div>
               <h4 className="tm-s-h4">Everything else</h4>
               <ul className="tm-s2-list">
-                {REST.map((p) => (
-                  <li key={p.slug}>
-                    <b>{p.name}</b>
-                    <span>{p.tagline}</span>
-                    <span className="tm-s2-fig">
-                      {p.headline.value} <i>{p.headline.label}</i>
-                    </span>
+                {REST.map((w) => (
+                  <li key={w.id}>
+                    <b>{w.name}</b>
+                    <span>{w.line}</span>
+                    {w.value ? (
+                      <span className="tm-s2-fig">
+                        {w.value} <i>{w.label}</i>
+                      </span>
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -155,15 +153,19 @@ export default function Screens({ now }: { now: number }) {
               </p>
               <div className="tm-s3-grid">
                 <div>
-                  <div className="tm-s3-num">
-                    <PunchNumber value={PROJECT.headline.value} cell={12} />
-                    <span className="tm-s3-knock">
-                      <Sprite anim="knock" scale={3} w={26} h={24} oy={2} label="Tuck, knocking on the number" />
-                    </span>
-                  </div>
-                  <p className="tm-s3-label">{PROJECT.headline.label}</p>
+                  {PROJECT.headline ? (
+                    <>
+                      <div className="tm-s3-num">
+                        <PunchNumber value={PROJECT.headline.value} cell={12} />
+                        <span className="tm-s3-knock">
+                          <Sprite anim="knock" scale={3} w={26} h={24} oy={2} label="Tuck, knocking on the number" />
+                        </span>
+                      </div>
+                      <p className="tm-s3-label">{PROJECT.headline.label}</p>
+                    </>
+                  ) : null}
                   <h3 className="tm-s-h">{PROJECT.name}</h3>
-                  <p className="tm-s-lede">{PROJECT.tagline}.</p>
+                  <p className="tm-s-lede">{PROJECT.line}</p>
                   <h4 className="tm-s-h4">What I did</h4>
                   <ul className="tm-s3-points">
                     {PROJECT.points.map((p) => (
@@ -184,15 +186,19 @@ export default function Screens({ now }: { now: number }) {
                     </tbody>
                   </table>
                   <h4 className="tm-s-h4">Stack</h4>
-                  <p className="tm-s3-stack">{PROJECT.stack.join(" · ")}</p>
-                  <h4 className="tm-s-h4">Links</h4>
-                  <p className="tm-s-links">
-                    {PROJECT.links.map((l) => (
-                      <TextLink key={l.href} href={l.href}>
-                        {l.label}
-                      </TextLink>
-                    ))}
-                  </p>
+                  <p className="tm-s3-stack">{PROJECT.tags.join(" · ")}</p>
+                  {PROJECT.links.length ? (
+                    <>
+                      <h4 className="tm-s-h4">Links</h4>
+                      <p className="tm-s-links">
+                        {PROJECT.links.map((l) => (
+                          <TextLink key={l.href} href={l.href}>
+                            {l.label}
+                          </TextLink>
+                        ))}
+                      </p>
+                    </>
+                  ) : null}
                 </div>
               </div>
             </Paper>
@@ -204,7 +210,7 @@ export default function Screens({ now }: { now: number }) {
           <Site current="about">
             <Paper stock="card" className="tm-s-sheet">
               <h3 className="tm-s-h">About</h3>
-              <p className="tm-s-lede">{IDEA}</p>
+              <p className="tm-s-lede">Where I&apos;ve worked and studied, one square a month.</p>
               <ul className="tm-s-stats">
                 {stats.map((s) => (
                   <li key={s.label}>
@@ -281,6 +287,28 @@ export default function Screens({ now }: { now: number }) {
               </p>
             </div>
           </div>
+        </Screen>
+
+        {/* S08 research */}
+        <Screen code="S08">
+          <Site current="research">
+            <Paper stock="card" className="tm-s-sheet tm-s8">
+              <div className="tm-s8-head">
+                <div>
+                  <h3 className="tm-s-h">Papers and patents</h3>
+                  <p className="tm-s-lede">What I&apos;ve published, what&apos;s still under review, and my patents.</p>
+                </div>
+                <CiteTotal total={research.total} cell={8} />
+              </div>
+              <h4 className="tm-s-h4">Papers</h4>
+              <PaperList rows={research.rows} />
+              <h4 className="tm-s-h4">Patents</h4>
+              <PatentList />
+              <div className="tm-s-ctas tm-s8-cta">
+                <Button href={`mailto:${EMAIL}?subject=${encodeURIComponent("About your paper")}`}>Email me about a paper</Button>
+              </div>
+            </Paper>
+          </Site>
         </Screen>
       </div>
     </Paper>

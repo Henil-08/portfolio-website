@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { isInternalHref } from "./Button";
 
 export type Tab = { id: string; label: string; href?: string };
 
@@ -14,21 +16,30 @@ export type TabsProps = {
   home?: ReactNode;
   /** a link for the home slot */
   homeHref?: string;
+  /** the home page is the open one (the home slot gets aria-current) */
+  homeCurrent?: boolean;
+  /** accessible name for the home link, when the home slot has no text of its own */
+  homeLabel?: string;
   label?: string;
   /** name the home slot as a ledge Tuck can stand on */
   ledge?: string;
   className?: string;
 };
 
+/** Next's Link inside the site, a plain anchor for anything else. */
+function Anchor({ href, ...rest }: { href: string; className?: string; children: ReactNode; "aria-current"?: "page"; "aria-label"?: string; "data-ledge"?: string }) {
+  return isInternalHref(href) ? <Link href={href} {...rest} /> : <a href={href} {...rest} />;
+}
+
 /** Navigation as index tabs on the chipboard desk. Tabs with `href` are links; others are buttons. */
-export function Tabs({ tabs, current, onSelect, home, homeHref, label = "Main", ledge, className = "" }: TabsProps) {
+export function Tabs({ tabs, current, onSelect, home, homeHref, homeCurrent, homeLabel, label = "Main", ledge, className = "" }: TabsProps) {
   return (
     <nav className={`sq-tabs ${className}`} aria-label={label}>
       {home ? (
         homeHref ? (
-          <a className="sq-tabs-home" href={homeHref} data-ledge={ledge}>
+          <Anchor className="sq-tabs-home" href={homeHref} data-ledge={ledge} aria-current={homeCurrent ? "page" : undefined} aria-label={homeLabel}>
             {home}
-          </a>
+          </Anchor>
         ) : (
           <span className="sq-tabs-home" data-ledge={ledge}>
             {home}
@@ -39,9 +50,9 @@ export function Tabs({ tabs, current, onSelect, home, homeHref, label = "Main", 
         {tabs.map((t) => (
           <li key={t.id}>
             {t.href ? (
-              <a href={t.href} aria-current={current === t.id ? "page" : undefined}>
+              <Anchor href={t.href} aria-current={current === t.id ? "page" : undefined}>
                 {t.label}
-              </a>
+              </Anchor>
             ) : (
               <button type="button" aria-current={current === t.id ? "page" : undefined} onClick={() => onSelect?.(t.id)}>
                 {t.label}

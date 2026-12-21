@@ -228,10 +228,10 @@
 /* Every control answers to at least 44 × 44px, through an invisible extension, so the drawn size
    stays what the design says. */
 
-.sq :is(.sq-tabs-list button, .sq-tabs-home, .sq-link) {
+.sq :is(.sq-tabs-list button, .sq-tabs-list a, .sq-tabs-home, .sq-link) {
   position: relative;
 }
-.sq :is(.sq-btn, .sq-tabs-list button, .sq-tabs-home, .sq-link)::after {
+.sq :is(.sq-btn, .sq-tabs-list button, .sq-tabs-list a, .sq-tabs-home, .sq-link)::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -486,7 +486,9 @@
   min-width: 0;
 }
 
-.sq .sq-tabs-list button {
+.sq .sq-tabs-list :is(button, a) {
+  display: block;
+  text-decoration: none;
   padding: 9px 16px 8px;
   font-weight: 600;
   font-size: 17px;
@@ -497,11 +499,17 @@
   transition: translate 0.18s var(--sq-lift);
 }
 
-.sq .sq-tabs-list button:hover {
+.sq .sq-tabs-list :is(button, a):hover {
   translate: 0 0;
 }
 
-.sq .sq-tabs-list button[aria-current="page"] {
+/* the tab's bottom edge meets the sheet: draw the ring inside so all four sides show */
+.sq .sq-tabs-list :is(button, a):focus-visible {
+  translate: 0 0;
+  outline-offset: -3px;
+}
+
+.sq .sq-tabs-list :is(button, a)[aria-current="page"] {
   background: var(--sq-paper);
   translate: 0 3px;
   padding-bottom: 12px;
@@ -645,6 +653,11 @@
   font-size: 22px;
   line-height: 1.15;
   margin-top: 18px;
+}
+
+/* no number to punch: the name sits under the red rule instead */
+.sq .sq-card-plain h3 {
+  margin-top: 52px;
 }
 
 .sq .sq-card-line {
@@ -1088,7 +1101,7 @@
   .sq .sq-tabs {
     gap: 10px;
   }
-  .sq .sq-tabs-list button {
+  .sq .sq-tabs-list :is(button, a) {
     padding-inline: 10px;
     font-size: 16px;
   }

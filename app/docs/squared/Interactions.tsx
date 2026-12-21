@@ -6,7 +6,10 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { Button, CutMark, Paper, PixelMark, PunchNumber, Sprite, Sticker, Tabs, TextLink, Timeline, Tooltip, chapters, spans, tuck } from "@/components/squared";
 import { Ask, CopyEmail, Folio } from "./Parts";
-import { ix } from "./data";
+import { NUMBERED, ix } from "./data";
+
+// I05 punches the first project number in content/projects.ts
+const PUNCH = NUMBERED[0];
 
 /** One catalogue entry: the live thing on sticker stock, then its code, name and how it behaves. */
 function Panel({ code, wide, span2, stage = "", children }: { code: string; wide?: boolean; span2?: boolean; stage?: string; children: ReactNode }) {
@@ -63,6 +66,7 @@ export default function Interactions({ now }: { now: number }) {
           <Tabs
             tabs={[
               { id: "work", label: "Work" },
+              { id: "research", label: "Research" },
               { id: "about", label: "About" },
               { id: "ask", label: "Ask" },
             ]}
@@ -72,14 +76,14 @@ export default function Interactions({ now }: { now: number }) {
             label="Example tabs"
           />
           <div className="tm-ix-tabsheet" aria-live="polite">
-            {tab === "work" ? "Work is in front." : tab === "about" ? "About is in front." : "Ask is in front."}
+            {`${tab[0].toUpperCase()}${tab.slice(1)} is in front.`}
           </div>
         </Panel>
 
         <Panel code="I05">
           <div className="tm-ix-punch" key={punch}>
-            <PunchNumber value="10/10" cell={8} />
-            <p>planted bugs caught</p>
+            <PunchNumber value={PUNCH.value} cell={8} />
+            <p>{PUNCH.label}</p>
           </div>
           <Button kind="line" className="tm-ix-again" onClick={() => setPunch((p) => p + 1)}>
             Again

@@ -3086,6 +3086,18 @@
   text-align: right;
 }
 
+/* S08: the research list itself is components/site/research.css */
+.tm-root .tm-s8-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px 48px;
+  align-items: start;
+}
+
+.tm-root .tm-s8-cta {
+  margin-top: 40px;
+}
+
 /* a screen lays itself out for its frame, not the window */
 @container screen (max-width: 760px) {
   .tm-root .tm-s-sheet {
@@ -3110,7 +3122,8 @@
   }
   .tm-root .tm-s1,
   .tm-root .tm-s3-grid,
-  .tm-root .tm-s6 {
+  .tm-root .tm-s6,
+  .tm-root .tm-s8-head {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
