@@ -1,0 +1,923 @@
+/* The one page's sections: the hero (S01), the projects deck (S02), experience (S03), research
+   (S04) and contact (S05). Every look comes from components/squared; this file places things.
+   Each section lays itself out for the width of the nearest container (the site's main column,
+   or a frame in the book), never the window, so the book's blueprints are the real thing.
+   Spacing is counted in squares of the paper (24px). */
+
+.sq .home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* ------------------------------------------------------------ shared */
+
+.sq .sec {
+  position: relative;
+  padding: 64px 72px 48px;
+}
+
+.sq .sec-head {
+  display: grid;
+  justify-items: start;
+}
+
+/* as wide as its words, so Tuck stands on the heading, not on air beside it */
+.sq .sec-h {
+  width: fit-content;
+  max-width: 100%;
+  font-weight: 800;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.sq .sec-lede {
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--sq-ink-2);
+  max-width: 52ch;
+  margin-top: 14px;
+}
+
+.sq .sec-next {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+  font-size: 18px;
+}
+
+/* ------------------------------------------------------------ hero (S01) */
+
+/* Who (the name, the biggest type on the site), what (role), where (company and city, set apart
+   by space). Then two columns of about the same height, so no corner is left empty: the pitch with
+   the press button, and the index of what's below. */
+.sq .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "id id"
+    "pitch ix";
+  gap: 48px 72px;
+  padding: 112px 72px 64px;
+}
+
+.sq .hero-id {
+  grid-area: id;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.sq .hero-name {
+  width: fit-content;
+  max-width: 100%;
+  font-weight: 900;
+  font-size: clamp(50px, 12cqi, 152px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+
+.sq .hero-role {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: clamp(22px, 2.6cqi, 32px);
+  line-height: 1.15;
+}
+
+.sq .hero-where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 20px;
+  color: var(--sq-ink-2);
+}
+
+.sq .hero-pitch {
+  grid-area: pitch;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 18px;
+}
+
+.sq .hero-line {
+  font-style: italic;
+  font-size: clamp(26px, 3.5cqi, 42px);
+  line-height: 1.15;
+  max-width: 17em;
+}
+
+.sq .hero-idea {
+  font-size: 19px;
+  line-height: 1.5;
+  max-width: 42ch;
+  color: var(--sq-ink-2);
+}
+
+.sq .hero-pitch .site-ctas {
+  margin-top: 6px;
+}
+
+.sq .hero-ix {
+  grid-area: ix;
+  align-self: start;
+}
+
+.sq .hero-ix-h {
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.sq .hero-ix ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--sq-ink);
+}
+
+.sq .hero-ix li {
+  border-bottom: 1px solid rgba(var(--sq-shade), 0.14);
+}
+
+/* each row is one link: the whole row is the hit area, the section's name is underlined like every
+   link on the site, and hovering lifts the row onto a slip of sticker stock */
+.sq .hero-ix-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 58px;
+  padding: 8px 12px;
+  margin-inline: -12px;
+  color: var(--sq-ink);
+  text-decoration: none;
+  border-radius: var(--sq-r-button);
+  transition:
+    background-color var(--sq-lift-time) var(--sq-lift),
+    box-shadow var(--sq-lift-time) var(--sq-lift);
+}
+
+.sq .hero-ix-row:hover {
+  background-color: var(--sq-stock);
+  box-shadow: var(--sq-laid);
+}
+
+.sq .hero-ix-text {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  min-width: 0;
+}
+
+.sq .hero-ix-name {
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--sq-accent-text);
+  background: linear-gradient(90deg, var(--sq-accent-text) 50%, transparent 50%) 0 100% / 4px 2px repeat-x;
+  padding-bottom: 2px;
+}
+
+.sq .hero-ix-row:hover .hero-ix-name {
+  background-image: linear-gradient(var(--sq-accent-text), var(--sq-accent-text));
+}
+
+.sq .hero-ix-hint {
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--sq-ink-2);
+  overflow-wrap: anywhere;
+}
+
+.sq .hero-ix-count {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.sq .hero-ix-count .sq-punch {
+  height: 25px;
+}
+
+.sq .hero-ix-count .sq-punch-ink {
+  font-size: 34px;
+}
+
+.sq .hero-ix-unit {
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--sq-ink-2);
+  min-width: 6ch;
+}
+
+/* ------------------------------------------------------------ projects deck (S02) */
+
+/* the anchors for /#<slug>: at the top of the section, so the heading shows with the deck */
+.sq .dk-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.sq .dk-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The tabs are dividers down the left of the stage; the open one is in front, in the sheet's stock,
+   joined to it. */
+.sq .dk {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  align-items: start;
+  margin-top: 36px;
+}
+
+.sq .dk-tabs {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 6px;
+  padding-top: 20px;
+}
+
+.sq .dk-tab {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 11px 16px 11px 14px;
+  font-family: var(--sq-print);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--sq-ink);
+  background: var(--sq-card-shade);
+  border: 0;
+  border-radius: var(--sq-r-tab) 0 0 var(--sq-r-tab);
+  box-shadow: -2px 1px 5px -2px rgba(var(--sq-shade), 0.25);
+  translate: 8px 0;
+  cursor: pointer;
+  transition: translate var(--sq-lift-time) var(--sq-lift);
+}
+
+.sq .dk-tab:hover {
+  translate: 2px 0;
+}
+
+.sq .dk-tab:focus-visible {
+  outline-offset: -3px;
+}
+
+.sq .dk-tab[aria-selected="true"] {
+  background: var(--sq-stock);
+  translate: 0 0;
+  font-weight: 700;
+  box-shadow: -3px 2px 6px -3px rgba(var(--sq-shade), 0.3);
+}
+
+/* a cell per tab: open outline until you've seen it, patina once you have, iron for the open one */
+.sq .dk-tab-cell {
+  width: 10px;
+  height: 10px;
+  margin-top: 0.3em;
+  box-shadow: inset 0 0 0 1.5px var(--sq-ink-2);
+}
+
+.sq .dk-tab[data-seen] .dk-tab-cell {
+  background: var(--sq-accent);
+  box-shadow: none;
+}
+
+.sq .dk-tab[aria-selected="true"] .dk-tab-cell {
+  background: var(--sq-ink);
+}
+
+.sq .dk-main {
+  min-width: 0;
+}
+
+/* the stage: every sheet sits in the same cell, so the stage is as tall as the tallest and nothing
+   below it moves when you flip. Two sheets of the pile peek out underneath. */
+.sq .dk-stage {
+  position: relative;
+  display: grid;
+  touch-action: pan-y;
+}
+
+.sq .dk-stage::before,
+.sq .dk-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sq-stock) var(--sq-grain);
+  background-size: 200px;
+  box-shadow: var(--sq-laid);
+}
+
+.sq .dk-stage::before {
+  rotate: 1.1deg;
+  translate: 6px 4px;
+}
+
+.sq .dk-stage::after {
+  rotate: -0.6deg;
+  translate: -3px 6px;
+}
+
+.sq .dk-sheet {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px 44px 36px;
+  background: var(--sq-stock) var(--sq-grain);
+  background-size: 200px;
+  box-shadow: var(--sq-lifted);
+  visibility: hidden;
+}
+
+.sq .dk-sheet[data-on] {
+  z-index: 2;
+  visibility: visible;
+}
+
+/* a flip: the open sheet slides off under the pile while the next one is laid on top (200ms) */
+.sq .dk-sheet[data-flip^="out"] {
+  visibility: visible;
+  animation: dk-out-next 200ms var(--sq-lift) both;
+}
+
+.sq .dk-sheet[data-flip="out-prev"] {
+  animation-name: dk-out-prev;
+}
+
+.sq .dk-sheet[data-flip="in-next"] {
+  animation: dk-in-next 200ms var(--sq-lay) both;
+}
+
+.sq .dk-sheet[data-flip="in-prev"] {
+  animation: dk-in-prev 200ms var(--sq-lay) both;
+}
+
+@keyframes dk-in-next {
+  from {
+    translate: 64px 8px;
+    rotate: 1.8deg;
+  }
+}
+
+@keyframes dk-in-prev {
+  from {
+    translate: -64px 8px;
+    rotate: -1.8deg;
+  }
+}
+
+@keyframes dk-out-next {
+  to {
+    translate: -36px 12px;
+    rotate: -2deg;
+  }
+}
+
+@keyframes dk-out-prev {
+  to {
+    translate: 36px 12px;
+    rotate: 2deg;
+  }
+}
+
+.sq .dk-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  width: 100%;
+  min-height: 35px;
+}
+
+.sq .dk-num {
+  display: grid;
+  gap: 8px;
+}
+
+.sq .dk-num .sq-punch {
+  height: 35px;
+}
+
+.sq .dk-num .sq-punch-ink {
+  font-size: 50px;
+}
+
+.sq .dk-num-label {
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--sq-ink-2);
+}
+
+.sq .dk-count {
+  font-style: italic;
+  font-size: 16px;
+  color: var(--sq-ink-2);
+  white-space: nowrap;
+}
+
+/* the name is the largest type on the sheet */
+.sq .dk-name {
+  margin-top: 20px;
+  max-width: 20em;
+  font-weight: 800;
+  font-size: clamp(28px, 3.4cqi, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.sq .dk-line {
+  margin-top: 10px;
+  max-width: 46ch;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--sq-ink-2);
+}
+
+.sq .dk-stack {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--sq-accent-text);
+}
+
+.sq .dk-more {
+  margin-top: 22px;
+}
+
+.sq .dk-story {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 28px 40px;
+  width: 100%;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 2px solid var(--sq-ink);
+  animation: dk-lay 180ms var(--sq-lay) both;
+}
+
+.sq .dk-story[hidden] {
+  display: none;
+}
+
+@keyframes dk-lay {
+  from {
+    translate: 0 -8px;
+  }
+}
+
+.sq .dk-h {
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.sq .dk-side .dk-h:not(:first-child) {
+  margin-top: 22px;
+}
+
+.sq .dk-points {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.sq .dk-points li,
+.sq .exp-points li {
+  position: relative;
+  padding-left: 22px;
+}
+
+/* a single patina cell for a bullet: a pixel, so it sits whole */
+.sq .dk-points li::before,
+.sq .exp-points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  background: var(--sq-accent);
+}
+
+.sq .dk-specs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.sq .dk-specs th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--sq-ink-2);
+  padding: 7px 12px 7px 0;
+  border-bottom: 1px solid rgba(var(--sq-shade), 0.14);
+}
+
+.sq .dk-specs td {
+  text-align: right;
+  font-weight: 800;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(var(--sq-shade), 0.14);
+}
+
+.sq .dk-links {
+  font-size: 17px;
+  gap: 6px 24px;
+}
+
+.sq .dk-write {
+  margin-top: 18px;
+}
+
+.sq .dk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-top: 22px;
+}
+
+.sq .dk-hint {
+  font-style: italic;
+  font-size: 16px;
+  color: var(--sq-ink-2);
+  text-align: center;
+}
+
+.sq .dk-hint kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 1px 5px;
+  font-family: var(--sq-print);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--sq-ink);
+  background: var(--sq-stock);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--sq-shade), 0.35),
+    0 1px 0 rgba(var(--sq-shade), 0.35);
+}
+
+/* ------------------------------------------------------------ experience (S03) */
+
+.sq .exp .sq-tl {
+  margin-top: 32px;
+}
+
+/* the roles below carry the detail, so the slip stays one line until a strip is picked */
+.sq .exp .sq-tl-slip {
+  min-height: 0;
+}
+
+.sq .exp-tabs {
+  display: flex;
+  gap: 2px;
+  margin-top: 40px;
+}
+
+.sq .exp-tabs button {
+  min-height: 44px;
+  padding: 9px 18px 8px;
+  font-family: var(--sq-print);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--sq-ink);
+  background: var(--sq-card-shade);
+  border: 0;
+  border-radius: var(--sq-r-tab) var(--sq-r-tab) 0 0;
+  box-shadow: 0 -2px 5px -2px rgba(var(--sq-shade), 0.2);
+  translate: 0 4px;
+  cursor: pointer;
+  transition: translate var(--sq-lift-time) var(--sq-lift);
+}
+
+.sq .exp-tabs button:hover {
+  translate: 0 0;
+}
+
+.sq .exp-tabs button:focus-visible {
+  outline-offset: -3px;
+}
+
+.sq .exp-tabs button[aria-selected="true"] {
+  position: relative;
+  z-index: 1;
+  background: var(--sq-stock);
+  font-weight: 700;
+  translate: 0 0;
+}
+
+.sq .exp-pane {
+  position: relative;
+  padding: 28px 32px 32px;
+  background: var(--sq-stock) var(--sq-grain);
+  background-size: 200px;
+  box-shadow: var(--sq-laid);
+}
+
+.sq .exp-roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sq .exp-role {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+
+.sq .exp-co {
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.sq .exp-title {
+  font-size: 18px;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.sq .exp-when {
+  margin-top: 4px;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--sq-ink-2);
+}
+
+.sq .exp-points {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.sq .exp-more {
+  margin-top: 4px;
+}
+
+.sq .exp-courses {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--sq-accent-text);
+}
+
+.sq .exp-skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin: 0;
+}
+
+.sq .exp-skills dt {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.sq .exp-skills dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--sq-accent-text);
+}
+
+/* ------------------------------------------------------------ research (S04) */
+
+.sq .rsx-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 32px 56px;
+  align-items: start;
+}
+
+.sq .rsx-side {
+  display: grid;
+  gap: 32px;
+}
+
+.sq .rsx-h {
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.sq .rsx-h:not(:first-child) {
+  margin-top: 36px;
+}
+
+.sq .rsx-more {
+  margin-top: 20px;
+}
+
+/* ------------------------------------------------------------ contact (S05) */
+
+/* lined paper has its margin rule 48px in: everything starts right of it */
+.sq .ct-mail {
+  margin-top: 28px;
+  font-weight: 800;
+  font-size: clamp(22px, 4.2cqi, 50px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.sq .ct-mail .sq-link {
+  background-size: 6px 3px;
+  padding-bottom: 4px;
+}
+
+.sq .ct-ctas {
+  margin-top: 28px;
+}
+
+.sq .ct-links {
+  margin-top: 24px;
+  gap: 8px 28px;
+  font-size: 19px;
+}
+
+/* ------------------------------------------------------------ narrower */
+
+@container (max-width: 1060px) {
+  .sq .hero {
+    gap: 40px 48px;
+    padding: 104px 48px 56px;
+  }
+  .sq .sec {
+    padding-inline: 48px;
+  }
+  .sq .dk {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .sq .exp-skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 860px) {
+  .sq .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "id" "pitch" "ix";
+  }
+  .sq .rsx-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* the tabs go across the top of the stage and scroll sideways by themselves if they need to */
+  .sq .dk {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 28px;
+  }
+  .sq .dk-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 6px 0 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sq .dk-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .sq .dk-tab {
+    flex: none;
+    width: auto;
+    max-width: 210px;
+    padding: 10px 12px 12px;
+    font-size: 15px;
+    border-radius: var(--sq-r-tab) var(--sq-r-tab) 0 0;
+    box-shadow: 0 -2px 5px -2px rgba(var(--sq-shade), 0.2);
+    translate: 0 6px;
+  }
+  .sq .dk-tab:hover {
+    translate: 0 2px;
+  }
+  .sq .dk-tab[aria-selected="true"] {
+    translate: 0 0;
+    box-shadow: 0 -3px 6px -3px rgba(var(--sq-shade), 0.3);
+  }
+  /* one line per tab, so all five read as a row of chips; the full name is on the sheet */
+  .sq .dk-tab-name {
+    display: block;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@container (max-width: 760px) {
+  .sq .home {
+    gap: 16px;
+  }
+  .sq .hero {
+    gap: 32px;
+    padding: 80px 20px 40px;
+  }
+  .sq .sec {
+    padding: 44px 20px 40px;
+  }
+  .sq .sec-h {
+    font-size: 40px;
+  }
+  .sq .sec-lede {
+    font-size: 18px;
+  }
+  .sq .hero-where,
+  .sq .hero-idea {
+    font-size: 18px;
+  }
+  .sq .dk-sheet {
+    padding: 24px 20px 28px;
+  }
+  .sq .dk-num .sq-punch-ink {
+    font-size: 40px;
+  }
+  .sq .dk-line {
+    font-size: 18px;
+  }
+  .sq .dk-story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sq .dk-hint {
+    order: -1;
+    width: 100%;
+  }
+  .sq .exp-tabs button {
+    padding-inline: 14px;
+    font-size: 16px;
+  }
+  .sq .exp-pane {
+    padding: 22px 16px 24px;
+  }
+  .sq .exp-roles,
+  .sq .exp-skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sq .sec-next {
+    margin-top: 32px;
+  }
+  /* lined paper: clear of the margin rule */
+  .sq .ct {
+    padding-left: 64px;
+  }
+}
+
+/* the hint speaks to the input you have: keys on a pointer device, swipe and tap on touch */
+.sq .dk-hint-touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .sq .dk-hint-keys {
+    display: none;
+  }
+  .sq .dk-hint-touch {
+    display: inline;
+  }
+}

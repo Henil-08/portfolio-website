@@ -1,30 +1,34 @@
 "use client";
 
-// The portfolio, screen by screen (S01…): the blueprint the real pages are built from. Every screen
-// uses only components/squared parts and real content from content/*.ts. Each frame is a container,
-// so a screen lays itself out for the width it's given: desktop in a wide frame, phone in a phone.
-// The tabs inside the frames jump between the screens, the way the real nav will move between pages.
+// The portfolio, screen by screen (S01…). The site is one page, so S01 to S05 are its sections, and
+// each frame renders the real section from components/site with the real content: the blueprint and
+// the page can't drift. Each frame is a container, so a section lays itself out for the width it's
+// given: desktop in a wide frame, phone in a phone. The tabs and the "Next" links inside the frames
+// jump between the frames, the way they move down the real page. S06 (404) and S07 (résumé header)
+// are drawn here.
 import { useState, type ReactNode } from "react";
-import { Button, Paper, PixelMark, ProjectCard, PunchNumber, Sprite, Sticker, Tabs, TextLink, Timeline, tuck, tuckState } from "@/components/squared";
-import { CiteTotal, PaperList, PatentList, type Research } from "@/components/site/Research";
-import { profile, stats } from "@/content/profile";
-import { projects } from "@/content/projects";
-import { Ask, CopyEmail, Folio } from "./Parts";
-import { EMAIL, NUMBERED, SCREENS, WORK } from "./data";
+import { Button, Paper, PixelMark, Sprite, Sticker, Tabs, tuckState } from "@/components/squared";
+import Hero from "@/components/site/Hero";
+import Projects from "@/components/site/Projects";
+import Experience from "@/components/site/Experience";
+import ResearchSection from "@/components/site/ResearchSection";
+import Contact from "@/components/site/Contact";
+import { SECTIONS, type SectionLinks } from "@/components/site/nav";
+import type { Research } from "@/components/site/Research";
+import { profile } from "@/content/profile";
+import { Folio } from "./Parts";
+import { EMAIL, SCREENS } from "./data";
 
-const NAV = [
-  { id: "work", label: "Work", href: "#s02" },
-  { id: "research", label: "Research", href: "#s08" },
-  { id: "about", label: "About", href: "#s04" },
-  { id: "ask", label: "Ask", href: "#s05" },
-];
+// inside the book, each section's link is its frame
+const LINKS: SectionLinks = { top: "#s01", projects: "#s02", experience: "#s03", research: "#s04", contact: "#s05" };
+const NAV = SECTIONS.map((s) => ({ id: s.id, label: s.label, href: LINKS[s.id] }));
 
-/** The site chrome every page shares: the desk and the index tabs. */
+/** The site chrome: the desk and the index tabs, with the section you're reading in front. */
 function Site({ current, children }: { current: string; children: ReactNode }) {
   return (
     <div className="tm-site">
-      <Tabs tabs={NAV} current={current} home={<PixelMark size={32} blink={false} title="Home" />} homeHref="#s01" label="Site navigation (example)" />
-      {children}
+      <Tabs tabs={NAV} current={current} currentAs="location" home={<PixelMark size={32} blink={false} title="Back to the top" />} homeHref={LINKS.top} homeCurrent={current === "top"} label="Site navigation (example)" />
+      <div className="tm-s-real">{children}</div>
     </div>
   );
 }
@@ -55,16 +59,7 @@ function Screen({ code, doc, children }: { code: string; doc?: boolean; children
   );
 }
 
-const PROJECT = projects[0];
-const NEXT = projects[1];
-// the projects without a headline number go in the plain list under the cards
-const REST = WORK.filter((w) => !w.value);
 const LOST = tuckState("lost");
-const LINKS: [string, string][] = [
-  ["GitHub", profile.links.github],
-  ["LinkedIn", profile.links.linkedin],
-  ["Google Scholar", profile.links.scholar],
-];
 
 export default function Screens({ now, research }: { now: number; research: Research }) {
   return (
@@ -74,193 +69,37 @@ export default function Screens({ now, research }: { now: number; research: Rese
           <Folio id="portfolio" />
           The portfolio, screen by screen.
         </h2>
-        <p className="tm-lede">The real site, built only from the parts above, with the real content. Each screen is the blueprint for its page.</p>
+        <p className="tm-lede">The real site is one page. Each frame below is one of its sections, rendered from the same code, with the real content.</p>
       </header>
 
       <div className="tm-scrs">
-        {/* S01 home */}
         <Screen code="S01">
-          <Site current="">
-            <Paper stock="squared" className="tm-s-sheet tm-s1">
-              <div className="tm-s1-id">
-                <h3 className="tm-s1-name">
-                  {profile.name}
-                  <span className="tm-s1-tuck">
-                    <Sprite anim="sit" scale={3} w={26} h={26} oy={2} label="Tuck, sitting on my name" />
-                  </span>
-                </h3>
-                <p className="tm-s1-role">{profile.role}</p>
-                <ul className="tm-s1-meta">
-                  <li>{profile.company}</li>
-                  <li>{profile.location}</li>
-                </ul>
-              </div>
-              <div className="tm-s1-pitch">
-                <p className="tm-s1-line">{profile.oneLiner}</p>
-                <p className="tm-s1-idea">My work is putting exact things in messy places. Pipelines over 20M+ records. Models inside a chip test.</p>
-                <div className="tm-s-ctas">
-                  <Button href="#s02">See my work</Button>
-                </div>
-              </div>
-              <ul className="tm-s1-proof">
-                {stats.slice(0, 3).map((x) => (
-                  <li key={x.label}>
-                    <PunchNumber value={x.value} cell={6} />
-                    <span>{x.label}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="tm-s1-ctl">
-                <span>Tuck:</span>
-                <Button kind="line" onClick={() => tuck.call()}>
-                  Call him
-                </Button>
-                <Button kind="line" onClick={tuck.wave}>
-                  Wave
-                </Button>
-                <Button kind="line" onClick={tuck.nap}>
-                  Nap
-                </Button>
-              </p>
-            </Paper>
+          <Site current="top">
+            <Hero links={LINKS} total={research.total} level={3} spawn={false} />
           </Site>
         </Screen>
 
-        {/* S02 work index */}
         <Screen code="S02">
-          <Site current="work">
-            <Paper stock="card" className="tm-s-sheet">
-              <h3 className="tm-s-h">Work</h3>
-              <p className="tm-s-lede">Things I&apos;ve built. Each card leads with the number I measured it by.</p>
-              <div className="tm-s2-cards">
-                {NUMBERED.map((w, i) => (
-                  <ProjectCard key={w.id} name={w.name} line={w.line} value={w.value} label={w.label} tags={w.tags} href="#s03" tilt={[-0.6, 0.5, -0.3, 0.7, -0.4][i]} />
-                ))}
-              </div>
-              <h4 className="tm-s-h4">Everything else</h4>
-              <ul className="tm-s2-list">
-                {REST.map((w) => (
-                  <li key={w.id}>
-                    <TextLink href="#s03">{w.name}</TextLink>
-                    <span>{w.line}</span>
-                  </li>
-                ))}
-              </ul>
-            </Paper>
+          <Site current="projects">
+            <Projects level={3} next={{ href: LINKS.experience, label: "Next: Experience" }} />
           </Site>
         </Screen>
 
-        {/* S03 project page */}
         <Screen code="S03">
-          <Site current="work">
-            <Paper stock="squared" className="tm-s-sheet tm-s3">
-              <p className="tm-s-crumb">
-                <TextLink href="#s02">Back to Work</TextLink>
-              </p>
-              {PROJECT.headline ? (
-                <>
-                  <div className="tm-s3-num">
-                    <PunchNumber value={PROJECT.headline.value} cell={9} />
-                    <span className="tm-s3-knock">
-                      <Sprite anim="knock" scale={3} w={26} h={24} oy={2} label="Tuck, knocking on the number" />
-                    </span>
-                  </div>
-                  <p className="tm-s3-label">{PROJECT.headline.label}</p>
-                </>
-              ) : null}
-              <h3 className="tm-s-h tm-s3-name">{PROJECT.name}</h3>
-              <p className="tm-s-lede">{PROJECT.line}</p>
-              <div className="tm-s3-grid">
-                <div>
-                  <h4 className="tm-s-h4 tm-s3-first">What I did</h4>
-                  <ul className="tm-s3-points">
-                    {PROJECT.points.map((p) => (
-                      <li key={p}>{p}.</li>
-                    ))}
-                  </ul>
-                  <div className="tm-s-ctas tm-s3-cta">
-                    <Button href={`mailto:${EMAIL}?subject=${encodeURIComponent(PROJECT.name)}`}>Write to me about this</Button>
-                  </div>
-                </div>
-                <div className="tm-s3-side">
-                  <h4 className="tm-s-h4">Specs</h4>
-                  <table className="tm-s3-specs">
-                    <tbody>
-                      {PROJECT.specs?.map(([k, v]) => (
-                        <tr key={k}>
-                          <th scope="row">{k}</th>
-                          <td>{v}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  <h4 className="tm-s-h4">Stack</h4>
-                  <ul className="sq-tags tm-s3-stack">
-                    {PROJECT.tags.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                  {PROJECT.links.length ? (
-                    <>
-                      <h4 className="tm-s-h4">Links</h4>
-                      <p className="tm-s-links">
-                        {PROJECT.links.map((l) => (
-                          <TextLink key={l.href} href={l.href}>
-                            {l.label}
-                          </TextLink>
-                        ))}
-                      </p>
-                    </>
-                  ) : null}
-                </div>
-              </div>
-              {NEXT ? (
-                <p className="tm-s3-pager">
-                  <span>Next project</span>
-                  <TextLink href="#s03">{NEXT.name}</TextLink>
-                </p>
-              ) : null}
-            </Paper>
+          <Site current="experience">
+            <Experience now={now} level={3} next={{ href: LINKS.research, label: "Next: Research" }} />
           </Site>
         </Screen>
 
-        {/* S04 about */}
         <Screen code="S04">
-          <Site current="about">
-            <Paper stock="card" className="tm-s-sheet">
-              <h3 className="tm-s-h">About</h3>
-              <p className="tm-s-lede">Where I&apos;ve worked and studied, one square a month.</p>
-              <ul className="tm-s-stats">
-                {stats.map((s) => (
-                  <li key={s.label}>
-                    <PunchNumber value={s.value} cell={6} />
-                    <span>{s.label}</span>
-                  </li>
-                ))}
-              </ul>
-              <Timeline now={now} />
-            </Paper>
+          <Site current="research">
+            <ResearchSection research={research} level={3} next={{ href: LINKS.contact, label: "Next: Contact" }} />
           </Site>
         </Screen>
 
-        {/* S05 ask */}
         <Screen code="S05">
-          <Site current="ask">
-            <Paper stock="card" className="tm-s-sheet tm-s5">
-              <h3 className="tm-s-h">Ask</h3>
-              <p className="tm-s-lede">Write one line. Send opens your mail app with it, addressed to me.</p>
-              <Ask />
-              <div className="tm-s5-else">
-                <CopyEmail />
-                <p className="tm-s-links">
-                  {LINKS.map(([l, h]) => (
-                    <TextLink key={l} href={h}>
-                      {l}
-                    </TextLink>
-                  ))}
-                </p>
-              </div>
-            </Paper>
+          <Site current="contact">
+            <Contact level={3} top={LINKS.top} />
           </Site>
         </Screen>
 
@@ -276,11 +115,11 @@ export default function Screens({ now, research }: { now: number; research: Rese
                   {LOST.say}
                 </Sticker>
                 <h3 className="tm-s-h">Nothing at this address.</h3>
-                <p className="tm-s-lede">The link may be old. Everything I&apos;ve built is still on the work page.</p>
+                <p className="tm-s-lede">The link may be old. Everything I&apos;ve built is on the start page now.</p>
                 <div className="tm-s-ctas">
-                  <Button href="#s01">Back to the start</Button>
-                  <Button kind="plain" href="#s02">
-                    See my work
+                  <Button href={LINKS.top}>Back to the start</Button>
+                  <Button kind="plain" href={LINKS.projects}>
+                    See my projects
                   </Button>
                 </div>
               </div>
@@ -308,28 +147,6 @@ export default function Screens({ now, research }: { now: number; research: Rese
               </p>
             </div>
           </div>
-        </Screen>
-
-        {/* S08 research */}
-        <Screen code="S08">
-          <Site current="research">
-            <Paper stock="card" className="tm-s-sheet tm-s8">
-              <div className="tm-s8-head">
-                <div>
-                  <h3 className="tm-s-h">Papers and patents</h3>
-                  <p className="tm-s-lede">What I&apos;ve published, what&apos;s still under review, and my patents.</p>
-                </div>
-                <CiteTotal total={research.total} cell={8} />
-              </div>
-              <h4 className="tm-s-h4">Papers</h4>
-              <PaperList rows={research.rows} />
-              <h4 className="tm-s-h4">Patents</h4>
-              <PatentList />
-              <div className="tm-s-ctas tm-s8-cta">
-                <Button href={`mailto:${EMAIL}?subject=${encodeURIComponent("About your paper")}`}>Email me about a paper</Button>
-              </div>
-            </Paper>
-          </Site>
         </Screen>
       </div>
     </Paper>

@@ -1,7 +1,7 @@
-/* The site's layout: the chipboard desk, the index tabs, one sheet per page, the footer.
-   Every look (paper, buttons, links, type steps) comes from components/squared; this file only
-   places things. A page's sheet is a container, so it lays itself out for its own width, the same
-   way the blueprints do in the book's frames. Below 760px, columns stack. */
+/* The site's frame: the chipboard desk, the index tabs (they stay at the top of the window), the
+   sheets, the footer, and the 404 and error pages. Every look (paper, buttons, links, type steps)
+   comes from components/squared; this file only places things. The sections of the one page are
+   laid out in home.css. */
 
 .sq .site {
   position: relative;
@@ -37,7 +37,6 @@
 
 /* ------------------------------------------------------------ tabs */
 
-.sq .site-top,
 .sq .site-main,
 .sq .site-foot {
   width: 100%;
@@ -46,22 +45,36 @@
   padding-inline: 24px;
 }
 
-.sq .site-top .sq-tabs {
-  background: none;
-  border-bottom: 0;
-  padding: 12px 24px 0;
+/* the desk strip with the tabs sticks to the top of the window, so every section is one click away */
+.sq .site-top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--sq-desk);
+  background-image: var(--sq-fibre);
+  background-size: 260px;
 }
 
-.sq .site-top .sq-tabs-home[aria-current="page"] {
+.sq .site-top .sq-tabs {
+  width: 100%;
+  max-width: calc(var(--sq-sheet) + 48px);
+  margin-inline: auto;
+  background: none;
+  border-bottom: 0;
+  padding: 10px 48px 0;
+}
+
+.sq .site-top .sq-tabs-home[aria-current] {
   box-shadow: var(--sq-lifted);
 }
 
-/* ------------------------------------------------------------ the sheet */
+/* ------------------------------------------------------------ sheets */
 
 .sq .site-main {
   container: page / inline-size;
   flex: 1;
-  padding-bottom: 48px;
+  padding-top: 12px;
+  padding-bottom: 32px;
 }
 
 .sq .site-main:focus {
@@ -73,12 +86,6 @@
   box-shadow: var(--sq-laid);
 }
 
-.sq .site-kick {
-  font-style: italic;
-  font-size: 19px;
-  color: var(--sq-ink-2);
-}
-
 /* as wide as its words, so Tuck stands on the heading, not on air beside it */
 .sq .site-h1 {
   width: fit-content;
@@ -87,13 +94,6 @@
   font-size: 64px;
   line-height: 1;
   letter-spacing: -0.015em;
-}
-
-.sq .site-h2 {
-  font-weight: 700;
-  font-size: 24px;
-  line-height: 1.25;
-  margin: 56px 0 16px;
 }
 
 .sq .site-lede {
@@ -109,394 +109,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-}
-
-/* ------------------------------------------------------------ home (S01) */
-
-/* One column, read top to bottom: who (the name), what (role), where (company and city, set apart
-   by space, not by separator characters), then the pitch and the proof. Spacing is on the 24px square. */
-.sq .home {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  grid-template-areas:
-    "id id"
-    "pitch proof"
-    "ctl ctl";
-  gap: 72px 72px;
-  padding: 120px 96px 72px;
-}
-
-.sq .home-id {
-  grid-area: id;
-}
-
-.sq .home-pitch {
-  grid-area: pitch;
-}
-
-.sq .home-proof {
-  grid-area: proof;
-}
-
-.sq .home .home-ctl {
-  grid-area: ctl;
-}
-
-.sq .home-id {
-  display: grid;
-  gap: 12px;
-  justify-items: start;
-}
-
-.sq .home-name {
-  width: fit-content;
-  font-weight: 900;
-  font-size: clamp(56px, 11vw, 156px);
-  line-height: 0.92;
-  letter-spacing: -0.025em;
-}
-
-.sq .home-role {
-  margin-top: 12px;
-  font-weight: 700;
-  font-size: clamp(24px, 2.6vw, 34px);
-  line-height: 1.15;
-}
-
-.sq .home-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 20px;
-  color: var(--sq-ink-2);
-}
-
-.sq .home-pitch {
-  display: grid;
-  align-content: start;
-  align-self: start;
-  gap: 20px;
-  justify-items: start;
-  max-width: 640px;
-}
-
-.sq .home-line {
-  font-size: clamp(26px, 2.8vw, 36px);
-  line-height: 1.2;
-  font-style: italic;
-}
-
-.sq .home-idea {
-  font-size: 20px;
-  line-height: 1.5;
-  max-width: 40ch;
-  color: var(--sq-ink-2);
-}
-
-.sq .home-pitch .site-ctas {
-  margin-top: 4px;
-}
-
-.sq .home-proof {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sq .home-proof-card {
-  display: grid;
-  gap: 12px;
-  align-content: start;
-  height: 100%;
-  padding: 24px;
-}
-
-.sq .home-proof-card .sq-punch {
-  height: 48px;
-}
-
-.sq .home-proof-card .sq-punch-ink {
-  font-size: 56px;
-}
-
-.sq .home-proof-label {
-  font-size: 17px;
-  line-height: 1.35;
-  color: var(--sq-ink-2);
-}
-
-.sq .home-ctl {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 18px;
-  font-style: italic;
-  font-size: 16px;
-  color: var(--sq-ink-2);
-}
-
-.sq .home-ctl .sq-btn-line {
-  font-style: normal;
-  font-size: 17px;
-}
-
-/* ------------------------------------------------------------ research (S08) */
-
-.sq .research-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 32px 56px;
-  align-items: start;
-}
-
-.sq .research-cta {
-  margin-top: 48px;
-}
-
-/* ------------------------------------------------------------ work (S02) */
-
-/* "Work" is a short word right under the tabs: the extra room on top is for Tuck to stand on it
-   without covering the tab labels */
-.sq .work {
-  padding-top: 108px;
-}
-
-/* Four cards read best two by two, like index cards on a desk. Below 760px they stack. */
-.sq .work-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-  margin: 48px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sq .work-cards > li {
-  display: grid;
-}
-
-/* cards in a row match heights; none is taller than its words need */
-.sq .work-cards .sq-card {
-  min-height: 0;
-  padding-bottom: 28px;
-}
-
-.sq .work-list {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 2px solid var(--sq-ink);
-}
-
-.sq .work-list li {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 6px 32px;
-  align-items: baseline;
-  padding: 18px 0 20px;
-  border-bottom: 1px solid rgba(var(--sq-shade), 0.14);
-}
-
-.sq .work-list-name {
-  justify-self: start;
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 1.3;
-}
-
-.sq .work-list-line {
-  font-size: 18px;
-  line-height: 1.45;
-  color: var(--sq-ink-2);
-}
-
-/* ------------------------------------------------------------ project page (S03) */
-
-.sq .project-back {
-  font-size: 17px;
-  margin-bottom: 48px;
-}
-
-.sq .project-head {
-  display: grid;
-  justify-items: start;
-}
-
-/* Tuck comes to knock on the number, so above it there's room for him (100px at his largest)
-   without covering the back link */
-.sq .project-num {
-  display: grid;
-  justify-items: start;
-  gap: 12px;
-  padding-top: 56px;
-  margin-bottom: 32px;
-}
-
-/* the ledge Tuck knocks on: exactly as wide as the number */
-.sq .project-punch {
-  display: inline-block;
-  line-height: 0;
-}
-
-.sq .project-punch .sq-punch {
-  height: 48px;
-}
-
-/* a step under the name, so the name stays the largest type on the sheet */
-.sq .project-punch .sq-punch-ink {
-  font-size: 56px;
-}
-
-.sq .project-num-label {
-  font-style: italic;
-  font-size: 19px;
-  line-height: 1.35;
-  color: var(--sq-ink-2);
-}
-
-.sq .project-name {
-  max-width: 18em;
-  text-wrap: balance;
-}
-
-/* Tuck's ledge is the name's first line; an inline box starts 0.19em above the line, so this puts
-   his feet where a one-line heading's would be */
-.sq .project-name > span {
-  --ledge-dy: 0.19;
-}
-
-.sq .project-line {
-  margin-top: 20px;
-}
-
-.sq .project-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
-  gap: 48px 72px;
-  align-items: start;
-  margin-top: 56px;
-}
-
-.sq .project-main .site-h2 {
-  margin-top: 0;
-}
-
-.sq .project-points {
-  display: grid;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 19px;
-  line-height: 1.5;
-  max-width: 60ch;
-}
-
-.sq .project-points li {
-  position: relative;
-  padding-left: 24px;
-}
-
-/* a single patina cell for a bullet: a pixel, so it sits whole */
-.sq .project-points li::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 0.6em;
-  width: 8px;
-  height: 8px;
-  background: var(--sq-accent);
-}
-
-.sq .project-cta {
-  margin-top: 40px;
-}
-
-.sq .project-side {
-  padding: 24px 28px 28px;
-  box-shadow: var(--sq-laid);
-}
-
-.sq .project-side-h {
-  font-weight: 700;
-  font-size: 22px;
-  line-height: 1.25;
-  margin: 32px 0 10px;
-}
-
-.sq .project-side-h:first-child {
-  margin-top: 0;
-}
-
-.sq .project-specs {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 17px;
-  line-height: 1.35;
-}
-
-.sq .project-specs th {
-  text-align: left;
-  font-weight: 400;
-  color: var(--sq-ink-2);
-  padding: 9px 16px 9px 0;
-  border-bottom: 1px solid rgba(var(--sq-shade), 0.14);
-}
-
-.sq .project-specs td {
-  text-align: right;
-  font-weight: 800;
-  padding: 9px 0;
-  border-bottom: 1px solid rgba(var(--sq-shade), 0.14);
-}
-
-.sq .project-stack {
-  font-size: 17px;
-  line-height: 1.5;
-  color: var(--sq-accent-text);
-}
-
-.sq .project-links {
-  font-size: 18px;
-  gap: 8px 24px;
-}
-
-/* the projects either side, by name; the next one sits on the right even when there's no previous */
-.sq .project-pager {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 48px;
-  margin-top: 72px;
-  padding-top: 24px;
-  border-top: 2px solid var(--sq-ink);
-}
-
-.sq .project-pager p {
-  display: grid;
-  gap: 6px;
-  justify-items: start;
-  font-size: 19px;
-  line-height: 1.35;
-}
-
-.sq .project-pager span {
-  font-style: italic;
-  font-size: 15px;
-  color: var(--sq-ink-2);
-}
-
-.sq .project-pager .project-pager-next {
-  grid-column: 2;
-  text-align: right;
-  justify-items: end;
 }
 
 /* ------------------------------------------------------------ 404 and errors (S06) */
@@ -545,27 +157,23 @@
   font-size: 17px;
 }
 
-.sq .site-foot-links {
+.sq .site-tuck {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 24px;
+  align-items: center;
+  gap: 4px 18px;
   margin-left: auto;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--sq-ink-2);
+}
+
+.sq .site-tuck .sq-btn-line {
+  font-style: normal;
+  font-size: 17px;
 }
 
 /* ------------------------------------------------------------ narrow */
-
-@container page (max-width: 1060px) {
-  .sq .home {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "id"
-      "pitch"
-      "proof"
-      "ctl";
-    gap: 56px;
-    padding: 96px 48px 64px;
-  }
-}
 
 @container page (max-width: 760px) {
   .sq .site-sheet {
@@ -577,73 +185,48 @@
   .sq .site-lede {
     font-size: 18px;
   }
-  .sq .site-h2 {
-    margin-top: 44px;
-  }
-  .sq .research-head,
   .sq .lost {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
-  .sq .work-cards,
-  .sq .work-list li,
-  .sq .project-grid,
-  .sq .project-pager {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .sq .work {
-    padding-top: 80px;
-  }
-  .sq .work-cards {
-    gap: 24px;
-    margin-top: 36px;
-  }
-  .sq .project-back {
-    margin-bottom: 32px;
-  }
-  .sq .project-punch .sq-punch-ink {
-    font-size: 40px;
-  }
-  .sq .project-num {
-    margin-bottom: 24px;
-  }
-  .sq .project-grid {
-    margin-top: 44px;
-  }
-  .sq .project-points {
-    font-size: 18px;
-  }
-  .sq .project-side {
-    padding: 20px 18px 22px;
-  }
-  .sq .project-pager {
-    margin-top: 56px;
-  }
-  .sq .project-pager .project-pager-next {
-    grid-column: auto;
-    text-align: left;
-    justify-items: start;
-  }
-  .sq .home {
-    gap: 48px;
-    padding: 72px 24px 48px;
-  }
-  .sq .home-meta,
-  .sq .home-idea {
-    font-size: 18px;
-  }
 }
 
 @media (max-width: 760px) {
-  .sq .site-top,
+  html {
+    scroll-padding-top: 60px;
+  }
   .sq .site-main,
   .sq .site-foot {
     padding-inline: 10px;
   }
   .sq .site-top .sq-tabs {
+    gap: 8px;
     padding: 8px 10px 0;
   }
-  .sq .site-foot-links {
+  .sq .site-tuck {
     margin-left: 0;
+  }
+}
+
+/* five tabs on a phone: tighter, and if they still don't fit, the strip scrolls sideways by itself
+   (never the page) */
+@media (max-width: 520px) {
+  .sq .site-top .sq-tabs-home {
+    width: 44px;
+  }
+  .sq .site-top .sq-tabs-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-top: 6px;
+    margin-top: -6px;
+  }
+  .sq .site-top .sq-tabs-list::-webkit-scrollbar {
+    display: none;
+  }
+  .sq .site-top .sq-tabs-list :is(a, button) {
+    padding-inline: 9px;
+    font-size: 15px;
+    white-space: nowrap;
   }
 }

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Button, Paper, Sticker, tuckState } from "@/components/squared";
 import Scene from "@/components/site/Scene";
 
-// 404 (S06 in the book): Tuck by a blank signpost, his line, a heading from me, and the way back.
+// 404 (S06 in the book): Tuck by a blank signpost, his line, a heading from me, and the way back:
+// the start as the press button, the projects as a plain one.
 export const metadata: Metadata = { title: { absolute: "Not here" } };
 
 export default function NotFound() {
@@ -18,11 +19,11 @@ export default function NotFound() {
         <h1 className="site-h1" data-ledge="Nothing at this address">
           Nothing at this address.
         </h1>
-        <p className="site-lede">The link may be old, or the page isn&apos;t built yet.</p>
+        <p className="site-lede">The link may be old. Everything I&apos;ve built is on the start page now.</p>
         <div className="site-ctas">
           <Button href="/">Back to the start</Button>
-          <Button kind="plain" href="/work">
-            See my work
+          <Button kind="plain" href="/#projects">
+            See my projects
           </Button>
         </div>
       </div>

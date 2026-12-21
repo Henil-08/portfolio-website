@@ -228,7 +228,7 @@ Every interaction has a code. The book's Interactions section shows each one liv
 | I01 | Press button | The one rhodamine thing in a view. Pressed, it sinks into the card and its edge disappears; let go and it comes back with a small overshoot. |
 | I02 | Plain button | Sticker stock with an iron outline. Hover lifts it a pixel, pressing lays it flat. These two ask Tuck to do things. |
 | I03 | Line link | Text with a pixel underline: dashes at rest, solid on hover. The line button tightens its dashes instead. |
-| I04 | Index tabs | The nav. Hover pulls a tab up; the open page is the tab in front, in the same stock as the sheet. |
+| I04 | Index tabs | The nav. Hover pulls a tab up; the section you're reading is the tab in front, in the same stock as the sheet. |
 | I05 | Punch number | Arrives as a 3 × 5 pixel figure. Once it's fully on screen, the cells fall out like chads and the print is underneath. |
 | I06 | Sticker, lift and drop | Hover lifts it, holding lifts it higher and tilts it, letting go lays it down on the nearest square. Space picks it up, arrows move it. |
 | I07 | Footprints | Tuck's boots print in iron. Each print is wet for a moment, then dries into the paper over 7 seconds. |
@@ -311,11 +311,12 @@ The codes are kept in one list (`app/docs/squared/data.ts`), which the book's sh
 | Button, press | Rhodamine card, iron Alegreya 700 at 19px, 2px iron edge below. Pressed: moves 2px into the card and the edge disappears. One per view. |
 | Button, plain | Sticker stock, iron outline, laid shadow. |
 | Button, line | Text with a pixel underline. |
-| Nav | Index tabs: the pixel mark as the home tab, then one tab per built page. The current tab is in front, in the sheet's stock, with `aria-current`. |
+| Nav | Index tabs on a desk strip that stays at the top of the window: the pixel mark (back to the top), then one tab per section of the page. The section you're reading is the tab in front, in the sheet's stock, with `aria-current="location"`. |
 | Project card | Lined index card with a ring hole. The number is a punch figure (pixels, then print). Label in italic, name in Alegreya 700, tags in one plain line. Given an `href`, the name is the link and the whole card is its hit area; the focus ring goes round the card. |
 | Ask / contact | One line on lined paper with a press button. Tuck thinks while you type. Sending opens mail to the real address. |
 | Toast | Receipt slip from the bottom edge, torn top, 2.6s. |
 | Tooltip | A small taped sticker note above the term. Opens on hover and on focus. |
+| Projects deck | One compact stage with one project sheet on it at a time and the rest of the pile peeking out underneath. Tabs down the side (across the top below 860px) name every project and mark the ones you've seen. Flip with the tabs, Previous and Next, the arrow keys or a swipe; a flip is 200ms of paper (the sheet slides off under the pile, the next is laid on top), no flip under reduced motion. "Read the story" opens the rest in place and stays open as you flip. |
 | Research list | One row per paper, newest first. The citation count sits in front of the paper, printed. "Under review" and "Patent pending" are pixel stickers, because they're still happening. The total is a punch number, counted by OpenAlex and refreshed daily, with a link to Google Scholar (its numbers differ). |
 | Timeline | See below. |
 
@@ -337,35 +338,35 @@ Trace's career timeline, on squared paper:
 | Site favicon / tab | Pixel mark, patina on card, 16/32/48 |
 | App icon / apple-touch | Square mark on card (light) or on iron (dark), 180/192/512 |
 | Social avatar | Round crop of the square icon |
-| Home | My name as the headline with Tuck on it, then the pitch and three numbers (S01) |
-| Project page | Squared sheet: punch number, what I did, specs, stack, links (S03) |
-| Research | Papers newest first, patents, and the live citation count (S08) |
+| Home | The whole site on one page: my name with Tuck on it and what's below (S01), then projects, experience, research and contact (S02 to S05) |
 | Link preview (OG) | 1200 × 630 card with mark, line, one punch number |
 | LinkedIn banner | 1584 × 396; keeps the left third clear for the profile photo |
 | Talk slide | 1920 × 1080 squared sheet, one punch number per slide |
 | Résumé header | Secondary lockup, role, contact line: email only, never the phone (S07) |
 
-The site's own screens (S01 to S08) are in the next section. The off-site templates (LinkedIn banner, link preview, talk slide) are drawn at true ratio in the book's Templates section. The finished files are in `public/brand/squared/`.
+The site's own screens (S01 to S07) are in the next section. The off-site templates (LinkedIn banner, link preview, talk slide) are drawn at true ratio in the book's Templates section. The finished files are in `public/brand/squared/`.
 
 ## 13. Screens
 
-The portfolio, screen by screen. These are the blueprints the real pages are built from (`docs/ROADMAP.md`). The book shows each one live in its Portfolio section, in a frame with its code, a note and a Replay.
+The portfolio, screen by screen. The site is one page: S01 to S05 are its sections, top to bottom, and the book renders each frame from the real section in `components/site/`, so the blueprint and the page can't drift. S06 and S07 are the 404 and the résumé header. The build order is in `docs/ROADMAP.md`.
 
 - Built only from `components/squared` parts, with real content from `content/*.ts`.
-- Every page sits on the chipboard desk under the index tabs: Work, Research, About, Ask, with the pixel mark as the home tab. A tab appears once its page is built.
-- Each frame is a CSS container, so a screen lays itself out for the width it's given. The same code shows the desktop layout in a wide frame and the phone layout on a phone. Below 760px, columns stack.
-- One rhodamine action per screen.
+- One page, five sheets on the chipboard desk, each with an anchor (`#top`, `#projects`, `#experience`, `#research`, `#contact`). The index tabs (Projects, Experience, Research, Contact, with the pixel mark as "back to the top") stay at the top of the window; the tab in front follows the section you're reading. Each section ends with a quiet "Next" link to the one below. Jumps glide; under reduced motion they're instant. No scroll-jacking, no snapping.
+- Two layers everywhere: a skim layer a visitor in a hurry reads in seconds, and depth that opens in place, without leaving the page or losing their place.
+- The old addresses are permanent redirects: `/work` to `/#projects`, `/work/<slug>` to `/#<slug>` (which opens that project in the deck), `/research` to `/#research`.
+- Each section lays itself out for the width of its container (the page's main column, or a frame in the book), never the window. The same code shows the desktop layout in a wide frame and the phone layout on a phone. Below 760px, columns stack.
+- One rhodamine action per view.
+- The page is rebuilt at most once a day, for the live citation counts and the timeline's "now".
 
-| Code | Screen | Path | What's on it |
+| Code | Screen | Where | What's on it |
 | --- | --- | --- | --- |
-| S01 | Home | `/` | My name is the headline (Alegreya 900, the largest type on the site) and Tuck stands on it. Under it, the role, then company and city as separate items set apart by space. Then two columns: the pitch (`profile.oneLiner` in italic, the idea line, one press button) and three numbers from `profile.stats` on sticker cards. Tuck's controls as line buttons (call, wave, nap). No giant mark here: the mark lives in the nav. |
-| S02 | Work | `/work` | A heading and one line from me. The projects that have a headline number, as lined index cards with punch numbers (the number, then what it counts, in italic), two to a row, in the order of `content/projects.ts`. The name is the card's link and the whole card is its hit area. Then the projects without a number as a plain list: the name as a link to its page, and its one line. No press button. |
-| S03 | Project page | `/work/[slug]` | One squared sheet per project, built at build time: a "Back to Work" link, the punch number with its label (only when the project has one), the name (the largest type on the sheet) and its one line. Then two columns: "What I did" (the project's points) with one press button, "Write to me about this" (mail to `profile.email`, the project's name as the subject), and a side sheet with the specs table (every figure with its unit, as written), the stack (its tags) and the links, if any. At the bottom, the previous and next projects by name. Tuck knocks on the number; with no number, he stands on the name. Below 760px the side sheet goes under the main column. |
-| S04 | About | `/about` | One line from me, the headline numbers from `stats` in `content/profile.ts` as punch numbers, and the full timeline with "Walk it with Tuck". |
-| S05 | Ask | `/ask` | One line on lined paper with a press button; Send opens mail to `profile.email`. Under it, "Copy my email" (receipt toast) and line links to the profiles in `profile.links`: GitHub, LinkedIn and Google Scholar. |
-| S06 | 404 | any unknown path | Tuck by a blank signpost ("I walked the whole page. Not here."), a heading from me, the way back as a press button, and the work as a plain one. |
+| S01 | Home | `/` (`#top`) | My name is the headline (Alegreya 900, the largest type on the site) and Tuck stands on it. Under it, the role, then company and city as separate items set apart by space. Then two columns of about the same height: the pitch (`profile.oneLiner` in italic, the idea line, the press button "See my projects") and "What's below", one link row per section: its name underlined, a one-line hint, and a real count that punches into print once seen (projects, roles, papers; the research hint carries the live citation total, the contact row the email). No stat cards, no giant mark. |
+| S02 | Projects | `/#projects` | A heading and one line from me, then the deck: one sheet at a time on a compact stage. Each sheet's skim layer is the punch number and its label (only when the project has one), the name (the largest type on the sheet), the one line, the stack and "1 of 5". "Read the story" (a plain button) opens what I did, the specs table (every figure with its unit, as written), the links if any, and a line button "Write to me about this" (mail to `profile.email`, the project's name as the subject). Tabs with every project's name mark the ones you've seen; Previous and Next sit under the stage with the hint "5 projects. Use ← → or the tabs." The arrow keys flip while the deck is on screen; a sideways swipe flips on touch. `/#<slug>` opens that project, and flipping writes it to the address. On the first flip Tuck comes over to the top of the stage; after that he says a line now and then. |
+| S03 | Experience | `/#experience` | A heading and one line from me, the timeline with "Walk it with Tuck" (its press button), then three index tabs on a sticker sheet: Roles (default: company, title, place and dates as separate items, the first point, and "All of it" for the rest), Education (school, degree, place, dates, GPA, courses) and Skills (the groups from `content/skills.ts`, each as `.sq-tags`). |
+| S04 | Research | `/#research` | A heading and one line from me with the citation total beside it as a punch number ("Counted by OpenAlex, refreshed daily" and a link to Google Scholar). Every paper from `content/publications.ts`, newest first, one tight row each: its own count (or "Under review", or "Not cited yet"), venue and date, title. "Authors, links and my 2 patents" opens the full venues, authors with my name in bold, DOIs, and the patents. If OpenAlex can't be reached, the papers show without counts; a number is never typed in. |
+| S05 | Contact | `/#contact` | Where the page ends: a heading and one line from me, my email large (a link), the press button "Write to me" (opens mail), "Copy my email" (receipt toast), and line links to GitHub, LinkedIn and Google Scholar. "Back to the top" closes the page. When it comes into view Tuck drops onto the heading and waves. |
+| S06 | 404 | any unknown path | Tuck by a blank signpost ("I walked the whole page. Not here."), a heading from me, "Back to the start" as the press button and "See my projects" (`/#projects`) as a plain one. |
 | S07 | Résumé header | the résumé, A4 | The secondary lockup, my role and company with the city, and one contact line: email only, never the phone. |
-| S08 | Research | `/research` | A heading and one line from me. The citation total as a punch number, with "Counted by OpenAlex, refreshed daily" and a link to Google Scholar. The papers from `content/publications.ts`, newest first: venue and date (no date if there isn't one), the title, the full venue, the authors with my name in bold, the DOI and the paper's own count. "Under review" is shown as such. Then the patents. One press button: email me about a paper. If OpenAlex can't be reached, the papers show without counts; a number is never typed in. |
 
 ## 14. Accessibility
 
@@ -418,7 +419,7 @@ import { SquaredRoot } from "@/components/squared";
 | `Voice.tsx` | Voice and rules (06) |
 | `SheetsB.tsx` | Surface (07), Motion (08), Parts (10) |
 | `Interactions.tsx` | The coded catalogue, I01 to I16 (09) |
-| `Screens.tsx` | The portfolio, S01 to S08 (11). S08 renders the real research list from `components/site/Research.tsx` |
+| `Screens.tsx` | The portfolio, S01 to S07 (11). S01 to S05 render the real sections from `components/site/` (Hero, Projects, Experience, ResearchSection, Contact) |
 | `Templates.tsx` | Banner, link preview, talk slide at true size (12) |
 | `Spec.tsx`, `doc.ts` | This spec, typeset (13) |
 | `Parts.tsx` | Small live demos shared by the sheets (the press, the ask slip, the email toast, Tuck's commands) and `Folio`, the section number |
@@ -442,7 +443,7 @@ Known gaps: the stamp SVGs are clean (the wear is a CSS mask on the site), and t
 
 ### The site
 
-The real site is built on the same parts. The root layout (`app/layout.tsx`) makes `<body>` the `SquaredRoot`, so every page is in the `.sq` scope with Alegreya and Pixelify Sans, and `app/globals.css` holds only a reset. The site's chrome is in `components/site/`: the index-tab nav, the footer, the skip link and the one Tuck. `/docs/*` gets none of the chrome; the book brings its own tabs and its own Tuck, so he never appears twice.
+The real site is built on the same parts. The root layout (`app/layout.tsx`) makes `<body>` the `SquaredRoot`, so every page is in the `.sq` scope with Alegreya and Pixelify Sans, and `app/globals.css` holds only a reset. The site is one page (`app/page.tsx`), its five sections in `components/site/` (`Hero`, `Projects`, `Experience`, `ResearchSection`, `Contact`, laid out by `home.css`). The chrome is there too (`SiteShell`, `Footer`): the skip link, the index tabs that stay at the top and follow the section you're reading, the footer with Tuck's controls, and the one Tuck. The old pages redirect to their sections (`next.config.ts`). `/docs/*` gets none of the chrome; the book brings its own tabs and its own Tuck, so he never appears twice.
 
 The favicon, icons and OG image come from `public/brand/squared/` (the asset script also writes `app/favicon.ico`, `app/icon.png` and `app/apple-icon.png`). Real pages are indexable; `/docs/*` is not. The pages are built in the order in `docs/ROADMAP.md`.
 

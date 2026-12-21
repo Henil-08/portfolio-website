@@ -148,7 +148,7 @@ export const INTERACTIONS: { code: string; name: string; note: string }[] = [
   { code: "I01", name: "Press button", note: "The one rhodamine thing in a view. Pressed, it sinks into the card and its edge disappears; let go and it comes back with a small overshoot." },
   { code: "I02", name: "Plain button", note: "Sticker stock with an iron outline. Hover lifts it a pixel, pressing lays it flat. These two ask Tuck to do things." },
   { code: "I03", name: "Line link", note: "Text with a pixel underline: dashes at rest, solid on hover. The line button tightens its dashes instead." },
-  { code: "I04", name: "Index tabs", note: "The nav. Hover pulls a tab up; the open page is the tab in front, in the same stock as the sheet." },
+  { code: "I04", name: "Index tabs", note: "The nav. Hover pulls a tab up; the section you're reading is the tab in front, in the same stock as the sheet." },
   { code: "I05", name: "Punch number", note: "Arrives as a 3 × 5 pixel figure. Once it's fully on screen, the cells fall out like chads and the print is underneath." },
   { code: "I06", name: "Sticker, lift and drop", note: "Hover lifts it, holding lifts it higher and tilts it, letting go lays it down on the nearest square. Space picks it up, arrows move it." },
   { code: "I07", name: "Footprints", note: "Tuck's boots print in iron. Each print is wet for a moment, then dries into the paper over 7 seconds." },
@@ -166,14 +166,14 @@ export const ix = (code: string) => INTERACTIONS.find((i) => i.code === code)!;
 
 /* ------------------------------------------------------------ screens */
 
-// The portfolio's screens: the blueprint the real pages are built from (docs/ROADMAP.md).
+// The portfolio's screens. The site is one page: S01 to S05 are its sections, in order, and the book
+// renders each from the real component in components/site. S06 and S07 are the 404 and the résumé.
 export const SCREENS: { code: string; name: string; path: string; note: string }[] = [
-  { code: "S01", name: "Home", path: "/", note: "My name as the headline with Tuck sitting on it, role, company and city, the pitch, three numbers, one way in." },
-  { code: "S02", name: "Work", path: "/work", note: "The projects with a number as index cards with punch numbers, each card a link to its page. Then the rest as a plain list." },
-  { code: "S03", name: "Project page", path: `/work/${projects[0].slug}`, note: "One squared sheet: the number and the name, what I did, the specs with their units, the stack, the links, and the next project." },
-  { code: "S04", name: "About", path: "/about", note: "One line from me, the headline numbers, and the timeline with \"walk it with Tuck\"." },
-  { code: "S05", name: "Ask", path: "/ask", note: "One line and a press button that opens mail to my address. The email can be copied; the links sit under it." },
-  { code: "S06", name: "404", path: "/somewhere-old", note: "Tuck by a blank signpost, one line from each of us, and the way back." },
+  { code: "S01", name: "Home", path: "/", note: "The first view: my name as the headline with Tuck on it, role, company and city, the pitch with the one press button, and \"What's below\", every section as a link with a real count." },
+  { code: "S02", name: "Projects", path: "/#projects", note: "A deck on one stage, one sheet at a time: the number, the name, one line, the stack. Flip with the tabs, Previous and Next, the arrow keys or a swipe. \"Read the story\" opens the rest in place." },
+  { code: "S03", name: "Experience", path: "/#experience", note: "The timeline with \"walk it with Tuck\", then the roles on index tabs with education and skills. Each role shows its first point; \"All of it\" opens the rest." },
+  { code: "S04", name: "Research", path: "/#research", note: "The citation total, live from OpenAlex, beside every paper in one tight row. Authors, links and the patents open in place." },
+  { code: "S05", name: "Contact", path: "/#contact", note: "Where the page ends: my email large, a press button that opens mail, a copy control and my profiles." },
+  { code: "S06", name: "404", path: "/somewhere-old", note: "Tuck by a blank signpost, one line from each of us, and the way back to the start or the projects." },
   { code: "S07", name: "Résumé header", path: "résumé, A4", note: "The secondary lockup, my role and one contact line. Email only, never the phone." },
-  { code: "S08", name: "Research", path: "/research", note: "Papers, newest first, with venue, date and authors, and \"under review\" said plainly. Then the patents, and the citation count, live from OpenAlex." },
 ];

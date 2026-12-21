@@ -1,4 +1,4 @@
-// The research page's data, on the server: my papers from content/publications.ts, newest first,
+// The Research section's data, on the server: my papers from content/publications.ts, newest first,
 // each with its live citation count from OpenAlex (lib/citations.ts). If OpenAlex can't be reached,
 // every count is null and the total is null: the page shows the papers without numbers.
 import "server-only";

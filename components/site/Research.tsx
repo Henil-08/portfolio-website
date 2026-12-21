@@ -1,5 +1,5 @@
-// The research list (S08): papers, patents and the citation total. Shared by the real page
-// (/research) and its blueprint in the book, so the two can't drift. Data comes in as props from
+// The research list (S04): papers, patents and the citation total. Shared by the real page's
+// Research section and its blueprint in the book, so the two can't drift. Data comes in as props from
 // components/site/research-data.ts (server only); this file has no state and runs anywhere.
 // Settled things are printed. Things still happening (under review, patent pending) are pixels.
 import { PunchNumber, Sticker, TextLink } from "@/components/squared";
@@ -41,9 +41,11 @@ function Authors({ names }: { names: string[] }) {
   );
 }
 
-export function PaperList({ rows }: { rows: PaperRow[] }) {
+/** compact: the skim layer, one tight row per paper (count, venue, date, title); the full venue, the
+ * authors and the link are left for the full list. */
+export function PaperList({ rows, compact = false }: { rows: PaperRow[]; compact?: boolean }) {
   return (
-    <ol className="rs-list">
+    <ol className={`rs-list ${compact ? "rs-compact" : ""}`}>
       {rows.map((p) => (
         <li key={p.id} className="rs-row" data-ledge={p.venue}>
           <div className="rs-side">
@@ -65,9 +67,9 @@ export function PaperList({ rows }: { rows: PaperRow[] }) {
               {p.date ? <span>{p.date}</span> : null}
             </p>
             <h3 className="rs-title">{p.title}</h3>
-            {p.venueFull ? <p className="rs-venue">{p.venueFull}</p> : null}
-            {p.authors?.length ? <Authors names={p.authors} /> : null}
-            {p.doi || p.href ? (
+            {p.venueFull && !compact ? <p className="rs-venue">{p.venueFull}</p> : null}
+            {p.authors?.length && !compact ? <Authors names={p.authors} /> : null}
+            {(p.doi || p.href) && !compact ? (
               <p className="rs-link">
                 <TextLink href={p.doi ? `https://doi.org/${p.doi}` : p.href!}>{p.doi ? `DOI ${p.doi}` : "Read it"}</TextLink>
               </p>

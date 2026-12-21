@@ -4,7 +4,7 @@
 // or degree is a strip of tape laid across the months it took (dates from content/experience.ts).
 // The story chapters are index tabs on top. The long strip is the whole run so far: Tuck can walk
 // it end to end and read the chapters out as he passes them.
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { tuck } from "./tuck/control";
 import { chapters as storyChapters, fmtDuration, fmtMonth, spans as careerSpans, yearOf, type Chapter, type Span } from "./timeline-data";
 
@@ -35,6 +35,12 @@ export default function Timeline({ now, spans, chapters, month: M = 10, initial 
   const [open, setOpen] = useState<string | null>(initial);
   const [walking, setWalking] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const pane = useRef<HTMLDivElement>(null);
+  // on a narrow screen the paper scrolls sideways: start at the right-hand end, at now
+  useEffect(() => {
+    const p = pane.current;
+    if (p && p.scrollWidth > p.clientWidth) p.scrollLeft = p.scrollWidth;
+  }, []);
   const sel = all.find((s) => s.id === open) ?? null;
 
   const walk = () => {
@@ -56,7 +62,7 @@ export default function Timeline({ now, spans, chapters, month: M = 10, initial 
 
   return (
     <div className="sq-tl">
-      <div className="sq-tl-scroll">
+      <div className="sq-tl-scroll" ref={pane}>
         <div className="sq-tl-sheet" style={{ width: W * M, ["--m" as string]: `${M}px` } as CSSProperties}>
           <div className="sq-tl-years" aria-hidden>
             {years.map((y) => (

@@ -25,7 +25,7 @@ function Panel({ code, wide, span2, stage = "", children }: { code: string; wide
 }
 
 export default function Interactions({ now }: { now: number }) {
-  const [tab, setTab] = useState("work");
+  const [tab, setTab] = useState("projects");
   const [punch, setPunch] = useState(0);
   return (
     <Paper as="section" id="interactions" stock="squared" tilt={-0.2} className="tm-sheet tm-sec">
@@ -65,10 +65,10 @@ export default function Interactions({ now }: { now: number }) {
         <Panel code="I04" stage="tm-ix-stage-tabs">
           <Tabs
             tabs={[
-              { id: "work", label: "Work" },
+              { id: "projects", label: "Projects" },
+              { id: "experience", label: "Experience" },
               { id: "research", label: "Research" },
-              { id: "about", label: "About" },
-              { id: "ask", label: "Ask" },
+              { id: "contact", label: "Contact" },
             ]}
             current={tab}
             onSelect={setTab}

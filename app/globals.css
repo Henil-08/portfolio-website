@@ -4,6 +4,15 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   background: #d8cfbc; /* chipboard, the desk, for overscroll */
+  /* the index tabs stay at the top of the window; a jump to a section lands just under them */
+  scroll-padding-top: 72px;
+}
+
+/* jumps within the page glide; under reduced motion they're instant */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {

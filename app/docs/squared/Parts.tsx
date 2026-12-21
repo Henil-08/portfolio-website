@@ -3,7 +3,7 @@
 // The book's live demos, built from the system's parts (components/squared). Anything digital
 // arrives as pixels; anything settled is printed. A few give Tuck a job: the press, the ask slip.
 import { useRef, useState } from "react";
-import { Button, Field, PixelMark, PixelNumber, ProjectCard, Tabs, Toast, logTuck, tuck, useToast, useTuckLog } from "@/components/squared";
+import { Button, Field, PixelMark, PixelNumber, ProjectCard, Tabs, Toast, tuck, useTuckLog } from "@/components/squared";
 import { EMAIL, NUMBERED, WORK, num, type SectionId } from "./data";
 
 /** The section number, printed in front of a sheet's heading. Numbers come from SECTIONS. */
@@ -13,10 +13,10 @@ export function Folio({ id }: { id: SectionId }) {
 
 /* ------------------------------------------------------------ nav */
 
-const NAV = ["Work", "Timeline", "About", "Ask"].map((l) => ({ id: l, label: l }));
+const NAV = ["Projects", "Experience", "Research", "Contact"].map((l) => ({ id: l, label: l }));
 
 export function SiteNav() {
-  const [on, setOn] = useState("Work");
+  const [on, setOn] = useState("Projects");
   return <Tabs tabs={NAV} current={on} onSelect={setOn} home={<PixelMark size={32} blink={false} title="Home" />} label="Example navigation" ledge="the nav" />;
 }
 
@@ -114,26 +114,8 @@ export function Ask() {
 
 /* ------------------------------------------------------------ toast */
 
-export function CopyEmail() {
-  const [open, show] = useToast();
-  return (
-    <>
-      <Button
-        kind="plain"
-        onClick={() => {
-          navigator.clipboard?.writeText(EMAIL).catch(() => {});
-          show();
-          logTuck("Copied the email.");
-        }}
-      >
-        Copy my email
-      </Button>
-      <Toast open={open}>
-        <b>Copied.</b> {EMAIL}
-      </Toast>
-    </>
-  );
-}
+/** "Copy my email", the same control the site's Contact section uses. */
+export { default as CopyEmail } from "@/components/site/CopyEmail";
 
 export function ToastSample() {
   return (

@@ -509,7 +509,7 @@
   outline-offset: -3px;
 }
 
-.sq .sq-tabs-list :is(button, a)[aria-current="page"] {
+.sq .sq-tabs-list :is(button, a):is([aria-current="page"], [aria-current="location"]) {
   background: var(--sq-paper);
   translate: 0 3px;
   padding-bottom: 12px;

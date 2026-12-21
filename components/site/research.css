@@ -144,3 +144,17 @@
     font-size: 20px;
   }
 }
+
+/* the skim layer: tighter rows, the count and the title side by side */
+.sq .rs-compact .rs-row {
+  padding: 12px 0 14px;
+  gap: 4px 24px;
+}
+
+.sq .rs-compact .rs-cites b {
+  font-size: 30px;
+}
+
+.sq .rs-compact .rs-title {
+  font-size: 19px;
+}

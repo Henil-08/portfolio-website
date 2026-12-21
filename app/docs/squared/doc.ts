@@ -125,7 +125,8 @@ export const SPEC: Block[] = [
       "All of these are built once in components/squared (import from @/components/squared); this book renders them.",
       "Button, press: rhodamine card, iron Alegreya 700 at 19px, 2px iron edge below. Pressed: moves 2px into the card and the edge disappears. One per view.",
       "Button, plain: sticker stock, iron outline, laid shadow. Line: text with a pixel underline.",
-      "Nav: index tabs, the pixel mark as the home tab, then one tab per built page. The current tab is in front, shares the sheet's stock and carries aria-current.",
+      "Nav: index tabs on a desk strip that stays at the top of the window: the pixel mark (back to the top), then one tab per section of the page. The section you're reading is the tab in front, shares the sheet's stock and carries aria-current=\"location\".",
+      "Projects deck: one compact stage, one project sheet at a time, the pile peeking out underneath. Tabs name every project and mark the ones you've seen. Flip with the tabs, Previous and Next, the arrow keys or a swipe; a flip is 200ms of paper, none under reduced motion. \"Read the story\" opens the rest in place.",
       "Project card: lined index card with a ring hole, the number as a punch figure (pixels, then print), label in italic, name in Alegreya 700, tags in a plain line. Given a link, the name is the link and the whole card is its hit area.",
       "Ask: one line on lined paper, a press button, and Tuck thinking while you type. It opens mail to the real address.",
       "Toast: a receipt slip that slides up from the bottom edge with a torn top. 2.6s.",
@@ -136,7 +137,10 @@ export const SPEC: Block[] = [
   },
   {
     h: "Screens",
-    p: ["The portfolio's screens, built only from components/squared and content/*.ts. Each is the blueprint for its page (docs/ROADMAP.md). A screen lays itself out for the width of its frame, so the book shows desktop and phone from the same code."],
+    p: [
+      "The site is one page. S01 to S05 are its sections, top to bottom, each rendered in the book from the real component in components/site, so the blueprint and the page can't drift. S06 and S07 are the 404 and the résumé header. Every section has a skim layer a visitor in a hurry reads in seconds and opens its depth in place.",
+      "The index tabs stay at the top of the window and follow the section you're reading. The old addresses redirect: /work to /#projects, /work/<slug> to /#<slug>, /research to /#research. A screen lays itself out for the width of its frame, so the book shows desktop and phone from the same code.",
+    ],
     table: [["Code", "Screen", "What's on it"], ...SCREENS.map((s) => [s.code, `${s.name} (${s.path})`, s.note])],
   },
   {
