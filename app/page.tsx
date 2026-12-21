@@ -1,26 +1,33 @@
-import type { Metadata } from "next";
-import { Mark, SquaredRoot } from "@/components/squared";
+import { Button, CutMark, Paper } from "@/components/squared";
+import TuckControls from "@/components/site/TuckControls";
 import { profile } from "@/content/profile";
 
-export const metadata: Metadata = {
-  title: "Henil Gajjar",
-  robots: { index: false, follow: true },
-};
+// Home (S01 in the book): the giant cut mark with Tuck on its head, who I am in one line, the idea
+// line, and one way in. Work isn't built yet, so the press button goes to the research page.
+const company = profile.company.replace(" Corporation", "");
+const city = profile.location.split(",")[0];
 
-// A holding page while the site is rebuilt from scratch in Squared (docs/ROADMAP.md).
 export default function Home() {
   return (
-    <SquaredRoot>
-      <main style={{ minHeight: "100svh", display: "grid", placeItems: "center", padding: 24, background: "var(--sq-card)", color: "var(--sq-iron)" }}>
-        <div style={{ display: "grid", justifyItems: "start", gap: 24, maxWidth: 520 }}>
-          <Mark variant="pixel" size={96} title="Henil Gajjar" />
-          <h1 style={{ fontFamily: "var(--sq-print)", fontWeight: 800, fontSize: 44, lineHeight: 1.05, margin: 0 }}>{profile.name}</h1>
-          <p style={{ fontFamily: "var(--sq-print)", fontSize: 20, lineHeight: 1.5, margin: 0 }}>
-            I&apos;m rebuilding this site from scratch. Until it&apos;s up, the fastest way to reach me is{" "}
-            <a href={`mailto:${profile.email}`} style={{ color: "var(--sq-rhod-deep)" }}>{profile.email}</a>.
-          </p>
+    <Paper as="section" stock="squared" className="site-sheet home">
+      <div className="home-mark">
+        <CutMark size={360} title="The mark: Tuck's hood, cut from paper" />
+        {/* the top of the hood is a ledge: he lands on his own head */}
+        <span className="home-crown" data-ledge="his own head" data-spawn aria-hidden />
+      </div>
+      <div className="home-copy">
+        <p className="site-kick">
+          {profile.name} · {profile.role} at {company}, {city}
+        </p>
+        <h1 className="home-title" data-ledge="the headline">
+          {profile.oneLiner}
+        </h1>
+        <p className="home-idea">My work is putting exact things in messy places. Pipelines over 20M+ records. Models inside a chip test.</p>
+        <div className="site-ctas">
+          <Button href="/research">Read my research</Button>
         </div>
-      </main>
-    </SquaredRoot>
+        <TuckControls />
+      </div>
+    </Paper>
   );
 }

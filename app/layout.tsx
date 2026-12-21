@@ -1,30 +1,52 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { SquaredRoot } from "@/components/squared";
+import { INK } from "@/components/squared/tokens";
+import SiteShell from "@/components/site/SiteShell";
+import Footer from "@/components/site/Footer";
+import { profile } from "@/content/profile";
 import "./globals.css";
 
-// The new site is built from scratch in Squared (docs/identity/squared.md, docs/ROADMAP.md).
-// Plex stays here only for the archived option pages under /docs; Squared pages load their own fonts.
-const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex" });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono" });
-
+// Every page is in Squared (docs/identity/squared.md): <body> is the .sq root, with Alegreya and
+// Pixelify Sans and the system's CSS. The site's chrome and the one Tuck live in SiteShell; the
+// book under /docs/squared brings its own.
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const description = `${profile.oneLiner} ${profile.role} at ${profile.company}, ${profile.location}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Henil Gajjar",
-  description: "AI/ML software engineer in Boston.",
+  title: { template: `%s · ${profile.name}`, default: profile.name },
+  description,
+  applicationName: profile.name,
+  authors: [{ name: profile.name }],
+  openGraph: {
+    type: "website",
+    siteName: profile.name,
+    title: profile.name,
+    description,
+    url: "/",
+    images: [{ url: "/brand/squared/og.png", width: 1200, height: 630, alt: `${profile.name}. ${profile.oneLiner}` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: profile.name,
+    description,
+    images: [{ url: "/brand/squared/og.png", width: 1200, height: 630, alt: `${profile.name}. ${profile.oneLiner}` }],
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: INK.card,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${plex.variable} ${plexMono.variable}`} suppressHydrationWarning>
-      <body className="min-h-screen">{children}</body>
+    <html lang="en">
+      <SquaredRoot as="body">
+        <SiteShell footer={<Footer />}>{children}</SiteShell>
+      </SquaredRoot>
     </html>
   );
 }
