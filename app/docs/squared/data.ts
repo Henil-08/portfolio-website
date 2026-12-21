@@ -169,8 +169,8 @@ export const ix = (code: string) => INTERACTIONS.find((i) => i.code === code)!;
 // The portfolio's screens: the blueprint the real pages are built from (docs/ROADMAP.md).
 export const SCREENS: { code: string; name: string; path: string; note: string }[] = [
   { code: "S01", name: "Home", path: "/", note: "My name as the headline with Tuck sitting on it, role, company and city, the pitch, three numbers, one way in." },
-  { code: "S02", name: "Work", path: "/work", note: "The projects with a number as index cards with punch numbers, then the rest as a plain list." },
-  { code: "S03", name: "Project page", path: `/work/${projects[0].slug}`, note: "One squared sheet: the number, what I did, the specs with their units, the stack and the links." },
+  { code: "S02", name: "Work", path: "/work", note: "The projects with a number as index cards with punch numbers, each card a link to its page. Then the rest as a plain list." },
+  { code: "S03", name: "Project page", path: `/work/${projects[0].slug}`, note: "One squared sheet: the number and the name, what I did, the specs with their units, the stack, the links, and the next project." },
   { code: "S04", name: "About", path: "/about", note: "One line from me, the headline numbers, and the timeline with \"walk it with Tuck\"." },
   { code: "S05", name: "Ask", path: "/ask", note: "One line and a press button that opens mail to my address. The email can be copied; the links sit under it." },
   { code: "S06", name: "404", path: "/somewhere-old", note: "Tuck by a blank signpost, one line from each of us, and the way back." },

@@ -5,11 +5,11 @@
 // so a screen lays itself out for the width it's given: desktop in a wide frame, phone in a phone.
 // The tabs inside the frames jump between the screens, the way the real nav will move between pages.
 import { useState, type ReactNode } from "react";
-import { Button, Paper, PixelMark, PunchNumber, Sprite, Sticker, Tabs, TextLink, Timeline, tuck, tuckState } from "@/components/squared";
+import { Button, Paper, PixelMark, ProjectCard, PunchNumber, Sprite, Sticker, Tabs, TextLink, Timeline, tuck, tuckState } from "@/components/squared";
 import { CiteTotal, PaperList, PatentList, type Research } from "@/components/site/Research";
 import { profile, stats } from "@/content/profile";
 import { projects } from "@/content/projects";
-import { Ask, Card, CopyEmail, Folio } from "./Parts";
+import { Ask, CopyEmail, Folio } from "./Parts";
 import { EMAIL, NUMBERED, SCREENS, WORK } from "./data";
 
 const NAV = [
@@ -56,6 +56,7 @@ function Screen({ code, doc, children }: { code: string; doc?: boolean; children
 }
 
 const PROJECT = projects[0];
+const NEXT = projects[1];
 // the projects without a headline number go in the plain list under the cards
 const REST = WORK.filter((w) => !w.value);
 const LOST = tuckState("lost");
@@ -98,7 +99,7 @@ export default function Screens({ now, research }: { now: number; research: Rese
                 <p className="tm-s1-line">{profile.oneLiner}</p>
                 <p className="tm-s1-idea">My work is putting exact things in messy places. Pipelines over 20M+ records. Models inside a chip test.</p>
                 <div className="tm-s-ctas">
-                  <Button href="#s02">See the work</Button>
+                  <Button href="#s02">See my work</Button>
                 </div>
               </div>
               <ul className="tm-s1-proof">
@@ -130,23 +131,18 @@ export default function Screens({ now, research }: { now: number; research: Rese
           <Site current="work">
             <Paper stock="card" className="tm-s-sheet">
               <h3 className="tm-s-h">Work</h3>
-              <p className="tm-s-lede">Things I&apos;ve built, each with the number it&apos;s measured by.</p>
+              <p className="tm-s-lede">Things I&apos;ve built. Each card leads with the number I measured it by.</p>
               <div className="tm-s2-cards">
                 {NUMBERED.map((w, i) => (
-                  <Card key={w.id} w={w} tilt={[-0.6, 0.5, -0.3, 0.7, -0.4][i]} />
+                  <ProjectCard key={w.id} name={w.name} line={w.line} value={w.value} label={w.label} tags={w.tags} href="#s03" tilt={[-0.6, 0.5, -0.3, 0.7, -0.4][i]} />
                 ))}
               </div>
               <h4 className="tm-s-h4">Everything else</h4>
               <ul className="tm-s2-list">
                 {REST.map((w) => (
                   <li key={w.id}>
-                    <b>{w.name}</b>
+                    <TextLink href="#s03">{w.name}</TextLink>
                     <span>{w.line}</span>
-                    {w.value ? (
-                      <span className="tm-s2-fig">
-                        {w.value} <i>{w.label}</i>
-                      </span>
-                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -159,29 +155,32 @@ export default function Screens({ now, research }: { now: number; research: Rese
           <Site current="work">
             <Paper stock="squared" className="tm-s-sheet tm-s3">
               <p className="tm-s-crumb">
-                <TextLink href="#s02">Work</TextLink> / {PROJECT.name}
+                <TextLink href="#s02">Back to Work</TextLink>
               </p>
+              {PROJECT.headline ? (
+                <>
+                  <div className="tm-s3-num">
+                    <PunchNumber value={PROJECT.headline.value} cell={9} />
+                    <span className="tm-s3-knock">
+                      <Sprite anim="knock" scale={3} w={26} h={24} oy={2} label="Tuck, knocking on the number" />
+                    </span>
+                  </div>
+                  <p className="tm-s3-label">{PROJECT.headline.label}</p>
+                </>
+              ) : null}
+              <h3 className="tm-s-h tm-s3-name">{PROJECT.name}</h3>
+              <p className="tm-s-lede">{PROJECT.line}</p>
               <div className="tm-s3-grid">
                 <div>
-                  {PROJECT.headline ? (
-                    <>
-                      <div className="tm-s3-num">
-                        <PunchNumber value={PROJECT.headline.value} cell={12} />
-                        <span className="tm-s3-knock">
-                          <Sprite anim="knock" scale={3} w={26} h={24} oy={2} label="Tuck, knocking on the number" />
-                        </span>
-                      </div>
-                      <p className="tm-s3-label">{PROJECT.headline.label}</p>
-                    </>
-                  ) : null}
-                  <h3 className="tm-s-h">{PROJECT.name}</h3>
-                  <p className="tm-s-lede">{PROJECT.line}</p>
-                  <h4 className="tm-s-h4">What I did</h4>
+                  <h4 className="tm-s-h4 tm-s3-first">What I did</h4>
                   <ul className="tm-s3-points">
                     {PROJECT.points.map((p) => (
                       <li key={p}>{p}.</li>
                     ))}
                   </ul>
+                  <div className="tm-s-ctas tm-s3-cta">
+                    <Button href={`mailto:${EMAIL}?subject=${encodeURIComponent(PROJECT.name)}`}>Write to me about this</Button>
+                  </div>
                 </div>
                 <div className="tm-s3-side">
                   <h4 className="tm-s-h4">Specs</h4>
@@ -215,6 +214,12 @@ export default function Screens({ now, research }: { now: number; research: Rese
                   ) : null}
                 </div>
               </div>
+              {NEXT ? (
+                <p className="tm-s3-pager">
+                  <span>Next project</span>
+                  <TextLink href="#s03">{NEXT.name}</TextLink>
+                </p>
+              ) : null}
             </Paper>
           </Site>
         </Screen>
@@ -275,7 +280,7 @@ export default function Screens({ now, research }: { now: number; research: Rese
                 <div className="tm-s-ctas">
                   <Button href="#s01">Back to the start</Button>
                   <Button kind="plain" href="#s02">
-                    See the work
+                    See my work
                   </Button>
                 </div>
               </div>

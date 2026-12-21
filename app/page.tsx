@@ -4,7 +4,7 @@ import { profile, stats } from "@/content/profile";
 
 // Home (S01). My name is the headline and Tuck stands on it. Role, company and city are set apart
 // by layout and spacing, never by separator characters. Three numbers from the résumés back it up.
-// Work isn't built yet, so the one press button goes to the research page.
+// The one press button goes to the work; research is a tab away.
 const proof = stats.slice(0, 3);
 
 export default function Home() {
@@ -25,7 +25,7 @@ export default function Home() {
         <p className="home-line">{profile.oneLiner}</p>
         <p className="home-idea">My work is putting exact things in messy places. Pipelines over 20M+ records. Models inside a chip test.</p>
         <div className="site-ctas">
-          <Button href="/research">Read my research</Button>
+          <Button href="/work">See my work</Button>
         </div>
       </div>
 

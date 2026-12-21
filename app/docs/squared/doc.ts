@@ -126,7 +126,7 @@ export const SPEC: Block[] = [
       "Button, press: rhodamine card, iron Alegreya 700 at 19px, 2px iron edge below. Pressed: moves 2px into the card and the edge disappears. One per view.",
       "Button, plain: sticker stock, iron outline, laid shadow. Line: text with a pixel underline.",
       "Nav: index tabs, the pixel mark as the home tab, then one tab per built page. The current tab is in front, shares the sheet's stock and carries aria-current.",
-      "Project card: lined index card with a ring hole, the number as a punch figure (pixels, then print), label in italic, name in Alegreya 700, tags in a plain line.",
+      "Project card: lined index card with a ring hole, the number as a punch figure (pixels, then print), label in italic, name in Alegreya 700, tags in a plain line. Given a link, the name is the link and the whole card is its hit area.",
       "Ask: one line on lined paper, a press button, and Tuck thinking while you type. It opens mail to the real address.",
       "Toast: a receipt slip that slides up from the bottom edge with a torn top. 2.6s.",
       "Tooltip: a small sticker note, taped, above the term. Opens on hover and focus.",

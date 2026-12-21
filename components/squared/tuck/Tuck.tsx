@@ -87,12 +87,15 @@ export default function Tuck({ ledgeSelector = "[data-ledge]", ledges: extraLedg
       const els = new Set<Element>(root.querySelectorAll(opts.current.ledgeSelector));
       opts.current.extraLedges?.().forEach((e) => els.add(e));
       els.forEach((el) => {
-        const r = el.getBoundingClientRect();
+        const box = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        // an inline ledge (a heading's words, wrapped over lines) is its first line, so he stands on
+        // the letters and never on the air beside a shorter first line
+        const r = (cs.display === "inline" && el.getClientRects()[0]) || box;
         if (r.width < 40 || r.height < 2) return;
         // big pixel type sits lower than its box: stand on the letters, not the line box
-        const cs = getComputedStyle(el);
         const dy = (parseFloat(cs.getPropertyValue("--ledge-dy")) || 0) * parseFloat(cs.fontSize);
-        ledges.push({ el, name: (el as HTMLElement).dataset.ledge || "a ledge", l: r.left + scrollX, r: r.right + scrollX, t: r.top + scrollY + dy, b: r.bottom + scrollY });
+        ledges.push({ el, name: (el as HTMLElement).dataset.ledge || "a ledge", l: r.left + scrollX, r: r.right + scrollX, t: r.top + scrollY + dy, b: box.bottom + scrollY });
       });
       scanText();
     };

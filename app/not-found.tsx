@@ -21,8 +21,8 @@ export default function NotFound() {
         <p className="site-lede">The link may be old, or the page isn&apos;t built yet.</p>
         <div className="site-ctas">
           <Button href="/">Back to the start</Button>
-          <Button kind="plain" href="/research">
-            Read my research
+          <Button kind="plain" href="/work">
+            See my work
           </Button>
         </div>
       </div>

@@ -312,7 +312,7 @@ The codes are kept in one list (`app/docs/squared/data.ts`), which the book's sh
 | Button, plain | Sticker stock, iron outline, laid shadow. |
 | Button, line | Text with a pixel underline. |
 | Nav | Index tabs: the pixel mark as the home tab, then one tab per built page. The current tab is in front, in the sheet's stock, with `aria-current`. |
-| Project card | Lined index card with a ring hole. The number is a punch figure (pixels, then print). Label in italic, name in Alegreya 700, tags in one plain line. |
+| Project card | Lined index card with a ring hole. The number is a punch figure (pixels, then print). Label in italic, name in Alegreya 700, tags in one plain line. Given an `href`, the name is the link and the whole card is its hit area; the focus ring goes round the card. |
 | Ask / contact | One line on lined paper with a press button. Tuck thinks while you type. Sending opens mail to the real address. |
 | Toast | Receipt slip from the bottom edge, torn top, 2.6s. |
 | Tooltip | A small taped sticker note above the term. Opens on hover and on focus. |
@@ -359,8 +359,8 @@ The portfolio, screen by screen. These are the blueprints the real pages are bui
 | Code | Screen | Path | What's on it |
 | --- | --- | --- | --- |
 | S01 | Home | `/` | My name is the headline (Alegreya 900, the largest type on the site) and Tuck stands on it. Under it, the role, then company and city as separate items set apart by space. Then two columns: the pitch (`profile.oneLiner` in italic, the idea line, one press button) and three numbers from `profile.stats` on sticker cards. Tuck's controls as line buttons (call, wave, nap). No giant mark here: the mark lives in the nav. |
-| S02 | Work | `/work` | The projects that have a headline number, as lined index cards with punch numbers (the number, then what it counts, in italic). Then the rest of `content/projects.ts` as a plain list: name and one line, plus the number with its label when there is one. |
-| S03 | Project page | `/work/[slug]` | One squared sheet: a breadcrumb back to Work, the punch number with its label (when the project has one), the name and one line, "What I did" (the project's points), and a side sheet with the specs table (every figure with its unit), the stack (its tags) and the links, if any. Tuck knocks on the number. |
+| S02 | Work | `/work` | A heading and one line from me. The projects that have a headline number, as lined index cards with punch numbers (the number, then what it counts, in italic), two to a row, in the order of `content/projects.ts`. The name is the card's link and the whole card is its hit area. Then the projects without a number as a plain list: the name as a link to its page, and its one line. No press button. |
+| S03 | Project page | `/work/[slug]` | One squared sheet per project, built at build time: a "Back to Work" link, the punch number with its label (only when the project has one), the name (the largest type on the sheet) and its one line. Then two columns: "What I did" (the project's points) with one press button, "Write to me about this" (mail to `profile.email`, the project's name as the subject), and a side sheet with the specs table (every figure with its unit, as written), the stack (its tags) and the links, if any. At the bottom, the previous and next projects by name. Tuck knocks on the number; with no number, he stands on the name. Below 760px the side sheet goes under the main column. |
 | S04 | About | `/about` | One line from me, the headline numbers from `stats` in `content/profile.ts` as punch numbers, and the full timeline with "Walk it with Tuck". |
 | S05 | Ask | `/ask` | One line on lined paper with a press button; Send opens mail to `profile.email`. Under it, "Copy my email" (receipt toast) and line links to the profiles in `profile.links`: GitHub, LinkedIn and Google Scholar. |
 | S06 | 404 | any unknown path | Tuck by a blank signpost ("I walked the whole page. Not here."), a heading from me, the way back as a press button, and the work as a plain one. |
@@ -430,7 +430,7 @@ Section numbers come from the order of `SECTIONS`, so moving a section renumbers
 ### Main APIs
 
 - **Mark:** `<Mark variant="pixel" size={64} />`, `variant="cut" lift`, `variant="stamp" ink="iron" | "patina-deep" | "rhodamine"`. Pixel sizes round to whole cells; `blink` is on by default.
-- **Tuck:** `<Tuck ledgeSelector="[data-ledge]" />`. Mark ledges with `data-ledge`, his start with `data-spawn`, and anything he may ignore with `data-tuck-ignore`. Drive him with `useTuck()`, a `ref` or the `tuck` object: `call`, `wave`, `read`, `nap`, `cheer`, `knock`, `say`, `think`, `carry`, `tour`, `goto`. Read where he is with `useTuckPosition()`; listen to him with `useTuckLog()`. Commands travel on the window event `sq:tuck`.
+- **Tuck:** `<Tuck ledgeSelector="[data-ledge]" />`. Mark ledges with `data-ledge` (an inline ledge, such as a span inside a heading that wraps, is its first line), his start with `data-spawn`, and anything he may ignore with `data-tuck-ignore`. Drive him with `useTuck()`, a `ref` or the `tuck` object: `call`, `wave`, `read`, `nap`, `cheer`, `knock`, `say`, `think`, `carry`, `tour`, `goto`. Read where he is with `useTuckPosition()`; listen to him with `useTuckLog()`. Commands travel on the window event `sq:tuck`.
 - **PunchNumber:** `<PunchNumber value="20M+" />` punches once it's 90% visible. `<PixelNumber />` is the static form. Both are labelled images.
 - **Timeline:** `<Timeline now={monthNow()} />`. Strips are buttons with `aria-pressed`; "Walk it" calls `tuck.tour`.
 

@@ -648,7 +648,7 @@
   margin-top: 8px;
 }
 
-.sq .sq-card h3 {
+.sq .sq-card-name {
   font-weight: 700;
   font-size: 22px;
   line-height: 1.15;
@@ -656,8 +656,30 @@
 }
 
 /* no number to punch: the name sits under the red rule instead */
-.sq .sq-card-plain h3 {
+.sq .sq-card-plain .sq-card-name {
   margin-top: 52px;
+}
+
+/* a card that goes somewhere: the name is the link and its hit area covers the whole card, so the
+   focus ring goes round the card, not the words */
+.sq .sq-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sq .sq-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.sq .sq-card-link:focus-visible {
+  outline: none;
+}
+
+.sq .sq-card:has(.sq-card-link:focus-visible) {
+  outline: 3px solid var(--sq-focus);
+  outline-offset: 3px;
 }
 
 .sq .sq-card-line {

@@ -260,6 +260,245 @@
   margin-top: 48px;
 }
 
+/* ------------------------------------------------------------ work (S02) */
+
+/* "Work" is a short word right under the tabs: the extra room on top is for Tuck to stand on it
+   without covering the tab labels */
+.sq .work {
+  padding-top: 108px;
+}
+
+/* Four cards read best two by two, like index cards on a desk. Below 760px they stack. */
+.sq .work-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sq .work-cards > li {
+  display: grid;
+}
+
+/* cards in a row match heights; none is taller than its words need */
+.sq .work-cards .sq-card {
+  min-height: 0;
+  padding-bottom: 28px;
+}
+
+.sq .work-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--sq-ink);
+}
+
+.sq .work-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 6px 32px;
+  align-items: baseline;
+  padding: 18px 0 20px;
+  border-bottom: 1px solid rgba(var(--sq-shade), 0.14);
+}
+
+.sq .work-list-name {
+  justify-self: start;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.sq .work-list-line {
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--sq-ink-2);
+}
+
+/* ------------------------------------------------------------ project page (S03) */
+
+.sq .project-back {
+  font-size: 17px;
+  margin-bottom: 48px;
+}
+
+.sq .project-head {
+  display: grid;
+  justify-items: start;
+}
+
+/* Tuck comes to knock on the number, so above it there's room for him (100px at his largest)
+   without covering the back link */
+.sq .project-num {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding-top: 56px;
+  margin-bottom: 32px;
+}
+
+/* the ledge Tuck knocks on: exactly as wide as the number */
+.sq .project-punch {
+  display: inline-block;
+  line-height: 0;
+}
+
+.sq .project-punch .sq-punch {
+  height: 48px;
+}
+
+/* a step under the name, so the name stays the largest type on the sheet */
+.sq .project-punch .sq-punch-ink {
+  font-size: 56px;
+}
+
+.sq .project-num-label {
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--sq-ink-2);
+}
+
+.sq .project-name {
+  max-width: 18em;
+  text-wrap: balance;
+}
+
+/* Tuck's ledge is the name's first line; an inline box starts 0.19em above the line, so this puts
+   his feet where a one-line heading's would be */
+.sq .project-name > span {
+  --ledge-dy: 0.19;
+}
+
+.sq .project-line {
+  margin-top: 20px;
+}
+
+.sq .project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+  gap: 48px 72px;
+  align-items: start;
+  margin-top: 56px;
+}
+
+.sq .project-main .site-h2 {
+  margin-top: 0;
+}
+
+.sq .project-points {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 19px;
+  line-height: 1.5;
+  max-width: 60ch;
+}
+
+.sq .project-points li {
+  position: relative;
+  padding-left: 24px;
+}
+
+/* a single patina cell for a bullet: a pixel, so it sits whole */
+.sq .project-points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 8px;
+  height: 8px;
+  background: var(--sq-accent);
+}
+
+.sq .project-cta {
+  margin-top: 40px;
+}
+
+.sq .project-side {
+  padding: 24px 28px 28px;
+  box-shadow: var(--sq-laid);
+}
+
+.sq .project-side-h {
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 32px 0 10px;
+}
+
+.sq .project-side-h:first-child {
+  margin-top: 0;
+}
+
+.sq .project-specs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.sq .project-specs th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--sq-ink-2);
+  padding: 9px 16px 9px 0;
+  border-bottom: 1px solid rgba(var(--sq-shade), 0.14);
+}
+
+.sq .project-specs td {
+  text-align: right;
+  font-weight: 800;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(var(--sq-shade), 0.14);
+}
+
+.sq .project-stack {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--sq-accent-text);
+}
+
+.sq .project-links {
+  font-size: 18px;
+  gap: 8px 24px;
+}
+
+/* the projects either side, by name; the next one sits on the right even when there's no previous */
+.sq .project-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 48px;
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 2px solid var(--sq-ink);
+}
+
+.sq .project-pager p {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.sq .project-pager span {
+  font-style: italic;
+  font-size: 15px;
+  color: var(--sq-ink-2);
+}
+
+.sq .project-pager .project-pager-next {
+  grid-column: 2;
+  text-align: right;
+  justify-items: end;
+}
+
 /* ------------------------------------------------------------ 404 and errors (S06) */
 
 .sq .lost {
@@ -345,6 +584,45 @@
   .sq .lost {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
+  }
+  .sq .work-cards,
+  .sq .work-list li,
+  .sq .project-grid,
+  .sq .project-pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sq .work {
+    padding-top: 80px;
+  }
+  .sq .work-cards {
+    gap: 24px;
+    margin-top: 36px;
+  }
+  .sq .project-back {
+    margin-bottom: 32px;
+  }
+  .sq .project-punch .sq-punch-ink {
+    font-size: 40px;
+  }
+  .sq .project-num {
+    margin-bottom: 24px;
+  }
+  .sq .project-grid {
+    margin-top: 44px;
+  }
+  .sq .project-points {
+    font-size: 18px;
+  }
+  .sq .project-side {
+    padding: 20px 18px 22px;
+  }
+  .sq .project-pager {
+    margin-top: 56px;
+  }
+  .sq .project-pager .project-pager-next {
+    grid-column: auto;
+    text-align: left;
+    justify-items: start;
   }
   .sq .home {
     gap: 48px;
