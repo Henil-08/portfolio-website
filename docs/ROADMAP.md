@@ -15,10 +15,10 @@ Started 2026-12-21. The old 3D game site is gone (commit 5860ed4) and this site 
 - [x] (fe58fea) Brand assets in public/brand/squared/, from scripts/brand/squared-assets.mjs.
 - [x] (5860ed4) Old 3D site deleted: world, HUD, garage, Datasheet brand, /lab, /resume, the Groq APIs, MCP route, models, audio and three.js. `/` is a holding page.
 
-## 1. Identity site (in progress)
+## 1. Identity site
 
-- [ ] /docs/squared finalised as the permanent identity document. Its source moves into app/docs/squared/. It gets numbered sections, a coded micro-interactions catalogue (I01…) and the portfolio screens (S01…). The old Datasheet page is the model for its structure.
-- [ ] The spec and the page say the same thing.
+- [x] (cba9e2f) /docs/squared finalised as the permanent identity document. Its source moves into app/docs/squared/. It gets numbered sections, a coded micro-interactions catalogue (I01…) and the portfolio screens (S01…). The old Datasheet page is the model for its structure.
+- [x] (cba9e2f) The spec and the page say the same thing.
 
 ## 2. Foundation
 
