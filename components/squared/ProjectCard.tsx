@@ -24,7 +24,11 @@ export function ProjectCard({ name, line, value, label, tags, tilt = 0, ledge }:
       {value && label ? <p className="sq-card-label">{label}</p> : null}
       <h3>{name}</h3>
       <p className="sq-card-line">{line}</p>
-      <p className="sq-card-tags">{tags.join(" · ")}</p>
+      <ul className="sq-tags sq-card-tags">
+        {tags.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
     </article>
   );
 }

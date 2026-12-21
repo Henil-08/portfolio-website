@@ -5,7 +5,7 @@
 // so a screen lays itself out for the width it's given: desktop in a wide frame, phone in a phone.
 // The tabs inside the frames jump between the screens, the way the real nav will move between pages.
 import { useState, type ReactNode } from "react";
-import { Button, CutMark, Paper, PixelMark, PunchNumber, Sprite, Sticker, Tabs, TextLink, Timeline, tuck, tuckState } from "@/components/squared";
+import { Button, Paper, PixelMark, PunchNumber, Sprite, Sticker, Tabs, TextLink, Timeline, tuck, tuckState } from "@/components/squared";
 import { CiteTotal, PaperList, PatentList, type Research } from "@/components/site/Research";
 import { profile, stats } from "@/content/profile";
 import { projects } from "@/content/projects";
@@ -55,8 +55,6 @@ function Screen({ code, doc, children }: { code: string; doc?: boolean; children
   );
 }
 
-const company = profile.company.replace(" Corporation", "");
-const city = profile.location.split(",")[0];
 const PROJECT = projects[0];
 // the projects without a headline number go in the plain list under the cards
 const REST = WORK.filter((w) => !w.value);
@@ -83,34 +81,46 @@ export default function Screens({ now, research }: { now: number; research: Rese
         <Screen code="S01">
           <Site current="">
             <Paper stock="squared" className="tm-s-sheet tm-s1">
-              <div className="tm-s1-mark">
-                <CutMark size={360} title="The mark, cut from paper" />
-                <span className="tm-s1-tuck">
-                  <Sprite anim="sit" scale={3} w={26} h={26} oy={2} label="Tuck, sitting on top of the mark" />
-                </span>
+              <div className="tm-s1-id">
+                <h3 className="tm-s1-name">
+                  {profile.name}
+                  <span className="tm-s1-tuck">
+                    <Sprite anim="sit" scale={3} w={26} h={26} oy={2} label="Tuck, sitting on my name" />
+                  </span>
+                </h3>
+                <p className="tm-s1-role">{profile.role}</p>
+                <ul className="tm-s1-meta">
+                  <li>{profile.company}</li>
+                  <li>{profile.location}</li>
+                </ul>
               </div>
-              <div className="tm-s1-copy">
-                <p className="tm-s-kick">
-                  {profile.name} · {profile.role} at {company}, {city}
-                </p>
-                <h3 className="tm-s1-title">{profile.oneLiner}</h3>
+              <div className="tm-s1-pitch">
+                <p className="tm-s1-line">{profile.oneLiner}</p>
                 <p className="tm-s1-idea">My work is putting exact things in messy places. Pipelines over 20M+ records. Models inside a chip test.</p>
                 <div className="tm-s-ctas">
                   <Button href="#s02">See the work</Button>
                 </div>
-                <p className="tm-s1-ctl">
-                  <span>Tuck:</span>
-                  <Button kind="line" onClick={() => tuck.call()}>
-                    Call him
-                  </Button>
-                  <Button kind="line" onClick={tuck.wave}>
-                    Wave
-                  </Button>
-                  <Button kind="line" onClick={tuck.nap}>
-                    Nap
-                  </Button>
-                </p>
               </div>
+              <ul className="tm-s1-proof">
+                {stats.slice(0, 3).map((x) => (
+                  <li key={x.label}>
+                    <PunchNumber value={x.value} cell={6} />
+                    <span>{x.label}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="tm-s1-ctl">
+                <span>Tuck:</span>
+                <Button kind="line" onClick={() => tuck.call()}>
+                  Call him
+                </Button>
+                <Button kind="line" onClick={tuck.wave}>
+                  Wave
+                </Button>
+                <Button kind="line" onClick={tuck.nap}>
+                  Nap
+                </Button>
+              </p>
             </Paper>
           </Site>
         </Screen>
@@ -186,7 +196,11 @@ export default function Screens({ now, research }: { now: number; research: Rese
                     </tbody>
                   </table>
                   <h4 className="tm-s-h4">Stack</h4>
-                  <p className="tm-s3-stack">{PROJECT.tags.join(" · ")}</p>
+                  <ul className="sq-tags tm-s3-stack">
+                    {PROJECT.tags.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
                   {PROJECT.links.length ? (
                     <>
                       <h4 className="tm-s-h4">Links</h4>
@@ -277,9 +291,11 @@ export default function Screens({ now, research }: { now: number; research: Rese
               <b>{profile.name}</b>
             </span>
             <div className="tm-s7-meta">
-              <p>
-                {profile.role}, {profile.company} · {profile.location}
-              </p>
+              <p>{profile.role}</p>
+              <ul className="tm-s7-where">
+                <li>{profile.company}</li>
+                <li>{profile.location}</li>
+              </ul>
               <p>
                 <a className="sq-link" href={`mailto:${EMAIL}`}>
                   {EMAIL}

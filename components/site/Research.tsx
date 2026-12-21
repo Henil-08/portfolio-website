@@ -62,7 +62,7 @@ export function PaperList({ rows }: { rows: PaperRow[] }) {
           <div className="rs-body">
             <p className="rs-meta">
               <b>{p.venue}</b>
-              {p.date ? <span>, {p.date}</span> : null}
+              {p.date ? <span>{p.date}</span> : null}
             </p>
             <h3 className="rs-title">{p.title}</h3>
             {p.venueFull ? <p className="rs-venue">{p.venueFull}</p> : null}
@@ -87,8 +87,9 @@ export function PatentList() {
           <div className="rs-side">{p.status ? <Sticker tilt={1}>{p.status}</Sticker> : null}</div>
           <div className="rs-body">
             <p className="rs-meta">
-              <b>{p.office}</b>, {p.number}
-              {p.date ? <span>, {p.date}</span> : null}
+              <b>{p.office === "US" ? "US patent" : `${p.office} patent`}</b>
+              <span>{p.number}</span>
+              {p.date ? <span>{p.date}</span> : null}
             </p>
             <h3 className="rs-title">{p.title}</h3>
           </div>

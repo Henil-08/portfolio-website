@@ -39,7 +39,13 @@ The show is the moment one becomes the other. A number arrives as a 3 × 5 pixel
 
 - Pixelify Sans, one line, a few words. Deadpan. Never exclamation marks.
 - He has his own opinions and never speaks for Henil.
-- Canon lines: "Oh. You scrolled." · "Put me down. Politely." · "That number's real. I checked." · "I wasn't asleep." · "Mind the ink. It's wet." · "Nothing here yet. I looked twice."
+- Canon lines:
+  - "Oh. You scrolled."
+  - "Put me down. Politely."
+  - "That number's real. I checked."
+  - "I wasn't asleep."
+  - "Mind the ink. It's wet."
+  - "Nothing here yet. I looked twice."
 
 **The two voices side by side:**
 
@@ -80,6 +86,7 @@ Every screen is checked against these.
 | R08 | Nothing fades in from nothing | It's printed, laid down, stamped or punched. |
 | R09 | Sentence case | No letter-spaced capitals, no tiny mono labels. |
 | R10 | Reachable | 44px targets, a visible focus ring, and no sideways scroll at 390. |
+| R11 | Space, not separators | Items that sit together (role, company, city; a date and a duration; tags) are separate elements with a gap between them, using `.sq-split` or `.sq-tags`. Never a · or a | as a spacer. |
 
 - **Do:** put the number first, then what it counts. Say where it happened: Waters, Edlight, Hyperlab. Leave paper showing; most of a page is card. Use the deep tints for small coloured text. Let Tuck react and let Henil explain.
 - **Don't:** gradients, glow, glass or rounded blobs. Two pink things in one view. Availability, opinions or numbers Henil hasn't given. His photo or his phone number. Résumé facts turned into a theme.
@@ -105,7 +112,7 @@ The logo is a **mark**: Tuck's hood on a 16 × 16 grid, showing the curled tip, 
   - on patina, one-colour sticker white;
   - on rhodamine, one-colour iron.
 - **Secondary lockup:** the mark plus "Henil Gajjar" in Alegreya 800, with the name's cap height equal to the hood's height. Use it only where the name must be said (résumé, slide footer, email signature).
-- **Ticket device:** the mark with an H·G monogram on a perforated stamp. For stickers and print only, never as the logo.
+- **Ticket device:** the mark with an HG monogram on a perforated stamp. For stickers and print only, never as the logo.
 - **Motion:** cells stamp in row by row, top to bottom, 55ms a row. The pixels lift away and the cut pieces settle as paper. Then a blink every 4s.
 - **Don't:**
   - rotate, round off, stretch or outline it;
@@ -177,7 +184,7 @@ It is Tuck with everything else taken away, so the mark and the character are on
 ## 7. Layout and surfaces
 
 - **The square:** one square = 24px. The squared-paper grid is the layout grid.
-- **Spacing:** hair 4 · nib 8 · pinch 12 · square 24 · two 48 · three 72 · five 120.
+- **Spacing:** hair 4, nib 8, pinch 12, square 24, two 48, three 72, five 120.
 - **Sheets:** 49 squares (1176px) wide, 12 columns, one-square gutters. Sheets may overlap and tilt up to 2°; content inside a sheet stays square to it.
 - **Stocks:**
   - card (default);
@@ -237,7 +244,7 @@ Every interaction has a code. The book's Interactions section shows each one liv
 
 Two more moments belong to Tuck rather than to a part:
 
-- **Own head:** on the cover and on the home screen (S01), the top of the giant cut mark is a ledge he lands on. Its cells line up exactly with the squared paper.
+- **Own head:** on the book's cover, the top of the giant cut mark is a ledge he lands on. Its cells line up exactly with the squared paper. On the home screen (S01) he stands on my name instead.
 - **Sticker:** Tuck himself is a die-cut sticker with a one-cell white edge and a paper shadow. The shadow grows and softens when he's lifted or falling.
 
 The codes are kept in one list (`app/docs/squared/data.ts`), which the book's sheet and its typed spec both read.
@@ -330,7 +337,7 @@ Trace's career timeline, on squared paper:
 | Site favicon / tab | Pixel mark, patina on card, 16/32/48 |
 | App icon / apple-touch | Square mark on card (light) or on iron (dark), 180/192/512 |
 | Social avatar | Round crop of the square icon |
-| Home | The giant cut mark with Tuck on its head, the idea line, Tuck's controls (S01) |
+| Home | My name as the headline with Tuck on it, then the pitch and three numbers (S01) |
 | Project page | Squared sheet: punch number, what I did, specs, stack, links (S03) |
 | Research | Papers newest first, patents, and the live citation count (S08) |
 | Link preview (OG) | 1200 × 630 card with mark, line, one punch number |
@@ -351,7 +358,7 @@ The portfolio, screen by screen. These are the blueprints the real pages are bui
 
 | Code | Screen | Path | What's on it |
 | --- | --- | --- | --- |
-| S01 | Home | `/` | The giant cut mark with Tuck sitting on its head. A line with my name, role and city. The headline from `profile.oneLiner`. The idea line. One press button into the work, and Tuck's controls as line buttons (call, wave, nap). |
+| S01 | Home | `/` | My name is the headline (Alegreya 900, the largest type on the site) and Tuck stands on it. Under it, the role, then company and city as separate items set apart by space. Then two columns: the pitch (`profile.oneLiner` in italic, the idea line, one press button) and three numbers from `profile.stats` on sticker cards. Tuck's controls as line buttons (call, wave, nap). No giant mark here: the mark lives in the nav. |
 | S02 | Work | `/work` | The projects that have a headline number, as lined index cards with punch numbers (the number, then what it counts, in italic). Then the rest of `content/projects.ts` as a plain list: name and one line, plus the number with its label when there is one. |
 | S03 | Project page | `/work/[slug]` | One squared sheet: a breadcrumb back to Work, the punch number with its label (when the project has one), the name and one line, "What I did" (the project's points), and a side sheet with the specs table (every figure with its unit), the stack (its tags) and the links, if any. Tuck knocks on the number. |
 | S04 | About | `/about` | One line from me, the headline numbers from `stats` in `content/profile.ts` as punch numbers, and the full timeline with "Walk it with Tuck". |

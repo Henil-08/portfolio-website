@@ -99,7 +99,11 @@ export function CharacterSheet() {
               <Sprite anim={a} scale={4} w={28} h={30} ox={3} oy={6} label={`Tuck, ${n}`} />
             </span>
             <figcaption>
-              {n} <i>{ANIM[a].frames.length}f · {ANIM[a].fps}fps</i>
+              {n}{" "}
+              <i className="sq-split">
+                <span>{ANIM[a].frames.length}f</span>
+                <span>{ANIM[a].fps}fps</span>
+              </i>
             </figcaption>
           </figure>
         ))}
@@ -174,7 +178,7 @@ export function ColourSheet() {
             <figcaption>
               <p>{c.role}</p>
               <p className="tm-chip-ratio">
-                {c.hex === card ? `Iron on it ${contrast(iron, card)}:1` : c.hex === iron ? `Card on it ${contrast(card, iron)}:1` : `On card ${contrast(c.hex, card)}:1 · with iron ${contrast(c.hex, iron)}:1`}
+                {c.hex === card ? `Iron on it ${contrast(iron, card)}:1` : c.hex === iron ? `Card on it ${contrast(card, iron)}:1` : `On card ${contrast(c.hex, card)}:1, with iron ${contrast(c.hex, iron)}:1`}
               </p>
             </figcaption>
           </figure>
@@ -283,8 +287,14 @@ export function TypeSheet() {
       <div className="tm-scale">
         {SCALE.map((r) => (
           <div key={r.n} className="tm-scale-row">
-            <p className="tm-scale-meta">
-              <b>{r.n}</b> {r.size}/{Math.round(r.size * r.lh)} · {r.f === "print" ? "Alegreya" : "Pixelify"} {r.w}
+            <p className="tm-scale-meta sq-split">
+              <b>{r.n}</b>
+              <span>
+                {r.size}/{Math.round(r.size * r.lh)}
+              </span>
+              <span>
+                {r.f === "print" ? "Alegreya" : "Pixelify"} {r.w}
+              </span>
             </p>
             <p className={`tm-scale-s ${r.f === "pixel" ? "tm-px-text" : ""}`} style={{ fontSize: `min(${r.size}px, ${(r.size / 9).toFixed(1)}vw + 12px)`, lineHeight: r.lh, fontWeight: r.w, fontStyle: r.i ? "italic" : undefined }}>
               {r.s}

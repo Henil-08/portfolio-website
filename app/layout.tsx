@@ -14,7 +14,7 @@ const description = `${profile.oneLiner} ${profile.role} at ${profile.company}, 
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { template: `%s · ${profile.name}`, default: profile.name },
+  title: { template: `%s by ${profile.name}`, default: profile.name },
   description,
   applicationName: profile.name,
   authors: [{ name: profile.name }],

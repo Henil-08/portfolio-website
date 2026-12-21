@@ -665,6 +665,25 @@
   line-height: 1.4;
 }
 
+/* Short items that belong together on one line (a date and a duration, a size and a face) are
+   separate elements with a gap between them, never joined by separator characters. */
+.sq .sq-split {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9em;
+}
+
+/* A list of short labels (tags, places) is set apart by space, never by separator characters. */
+.sq .sq-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .sq .sq-card-tags {
   font-size: 14px;
   color: var(--sq-accent-text);

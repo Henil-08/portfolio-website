@@ -218,6 +218,22 @@ function setLine(f, text, x, baseline, size, tracking = 0) {
 }
 const widthOf = (f, text, size, tracking = 0) => setLine(f, text, 0, 0, size, tracking).width;
 
+/** Short items on one line, set apart by a gap (never by separator characters), like .sq-split. */
+function splitLine(f, items, { x, top, size, lh, fill, gap = 0.9 }) {
+  const asc = f.tables.hhea.ascender / f.unitsPerEm;
+  const desc = -f.tables.hhea.descender / f.unitsPerEm;
+  const L = size * lh;
+  const base = top + (L - (asc + desc) * size) / 2 + asc * size;
+  let pen = x;
+  let d = "";
+  for (const t of items) {
+    const r = setLine(f, t, pen, base, size);
+    d += r.d;
+    pen += r.width + gap * size;
+  }
+  return { svg: `<path fill="${fill}" d="${d}"/>`, height: L };
+}
+
 /** Words into lines no wider than `max`. */
 function wrap(f, text, size, max, tracking = 0) {
   const lines = [];
@@ -282,13 +298,13 @@ const SHADOW_DEFS = `<filter id="lifted" x="-20%" y="-20%" width="140%" height="
   const top = (H - total) / 2;
   const a = block(name.f, [profile.name], { x, top, size: name.size, lh: name.lh, fill: INK.iron, tracking: name.tracking });
   const b = block(line.f, lineLines, { x, top: top + a.height + 20, size: line.size, lh: line.lh, fill: INK.iron });
-  const c = block(role.f, [`${profile.role} · ${COMPANY} · ${CITY}`], { x, top: top + a.height + 20 + b.height + 20, size: role.size, lh: role.lh, fill: INK.iron70 });
+  const c = splitLine(role.f, [profile.role, COMPANY, CITY], { x, top: top + a.height + 20 + b.height + 20, size: role.size, lh: role.lh, fill: INK.iron70, gap: 1.8 });
   const markU = 330 / 18;
   const svg = svgDoc(
     W,
     H,
     `${PIECE_DEFS}<rect width="${W}" height="${H}" fill="${INK.card}"/>${grid}<g transform="translate(${90 + markU} ${(H - 330) / 2 + markU}) scale(${markU})">${cutPieces({ grain: true })}</g>${a.svg}${b.svg}${c.svg}`,
-    { title: `${profile.name}. ${profile.oneLiner}` },
+    { title: `${profile.name}: ${profile.oneLiner}` },
   );
   save("og.svg", svg, "Open Graph cover, 1200 × 630, squared paper. Text is outlined.");
   save("og.png", await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer(), "Open Graph cover, 1200 × 630 PNG.");

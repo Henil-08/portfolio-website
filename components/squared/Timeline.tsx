@@ -77,7 +77,10 @@ export default function Timeline({ now, spans, chapters, month: M = 10, initial 
             })}
           </div>
           <div className="sq-tl-root" ref={root} data-ledge="the whole run" style={{ left: px(first), width: px(now + 1) - px(first) }}>
-            <span>So far · {fmtDuration(first, now)}</span>
+            <span className="sq-split">
+              <span>So far</span>
+              <span>{fmtDuration(first, now)}</span>
+            </span>
           </div>
           <ol className="sq-tl-rows">
             {all.map((s, i) => (
@@ -94,8 +97,11 @@ export default function Timeline({ now, spans, chapters, month: M = 10, initial 
         <div className="sq-tl-slip" aria-live="polite">
           {sel ? (
             <>
-              <p className="sq-tl-slip-when">
-                {fmtMonth(sel.start)} to {sel.end === null ? "now" : fmtMonth(sel.end)} · {fmtDuration(sel.start, sel.end ?? now)}
+              <p className="sq-tl-slip-when sq-split">
+                <span>
+                  {fmtMonth(sel.start)} to {sel.end === null ? "now" : fmtMonth(sel.end)}
+                </span>
+                <span>{fmtDuration(sel.start, sel.end ?? now)}</span>
               </p>
               <h4>{sel.title}</h4>
               <p className="sq-tl-slip-org">{sel.org}</p>

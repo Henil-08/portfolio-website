@@ -198,7 +198,7 @@ function MarkSheet() {
           <span className="tm-ticket-wrap">
             <span className="tm-ticket">
               <PixelMark size={64} blink={false} />
-              <span className="tm-ticket-hg">H·G</span>
+              <span className="tm-ticket-hg">HG</span>
             </span>
           </span>
           <figcaption>

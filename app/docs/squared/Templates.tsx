@@ -28,9 +28,12 @@ function Board({ w, h, name, note, children, tone = "card" }: { w: number; h: nu
           {children}
         </div>
       </div>
-      <figcaption>
-        <b>{name}</b> {w} × {h}
-        {note ? <span> · {note}</span> : null}
+      <figcaption className="sq-split">
+        <b>{name}</b>
+        <span>
+          {w} × {h}
+        </span>
+        {note ? <span>{note}</span> : null}
       </figcaption>
     </figure>
   );
@@ -70,8 +73,10 @@ export default function Templates() {
           <div>
             <h2>{profile.name}</h2>
             <p>{profile.oneLiner}</p>
-            <p className="tm-t-og-url">
-              {profile.role} · {COMPANY} · {CITY}
+            <p className="tm-t-og-url sq-split">
+              <span>{profile.role}</span>
+              <span>{COMPANY}</span>
+              <span>{CITY}</span>
             </p>
           </div>
         </div>
@@ -79,7 +84,10 @@ export default function Templates() {
 
       <Board w={1920} h={1080} name="Talk slide" tone="iron">
         <div className="tm-t-slide">
-          <p className="tm-t-slide-kick">Agents at Waters · S/4HANA migration</p>
+          <p className="tm-t-slide-kick sq-split">
+            <span>Agents at Waters</span>
+            <span>S/4HANA migration</span>
+          </p>
           <div className="tm-t-slide-big">
             <span className="tm-t-slide-from">50h</span>
             <span className="tm-t-slide-arrow">→</span>

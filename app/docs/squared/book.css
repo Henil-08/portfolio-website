@@ -2815,56 +2815,119 @@
   color: var(--sq-iron-70);
 }
 
-/* S01 */
+/* S01: the name is the headline and Tuck sits on it. Company and city are set apart by space. */
 .tm-root .tm-s1 {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: center;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "id id"
+    "pitch proof"
+    "ctl ctl";
+  gap: 56px;
   padding-top: 96px;
 }
 
-.tm-root .tm-s1-mark {
+.tm-root .tm-s1-id {
+  grid-area: id;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.tm-root .tm-s1-name {
   position: relative;
-  width: min(100%, 360px);
-  justify-self: center;
+  width: fit-content;
+  font-weight: 900;
+  font-size: 104px;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
 }
 
-.tm-root .tm-s1-mark svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* he sits on the hood's flat top (left 22%, top 17% of the mark): clear of every word */
+/* he sits on the top of the last letters, clear of the words */
 .tm-root .tm-s1-tuck {
   position: absolute;
-  left: 24%;
-  bottom: calc(83.4% - 3px);
+  right: 0;
+  bottom: calc(100% - 14px);
   line-height: 0;
 }
 
-.tm-root .tm-s1-copy {
-  display: grid;
-  gap: 20px;
-  align-content: start;
+.tm-root .tm-s1-role {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 28px;
 }
 
-.tm-root .tm-s1-title {
-  font-weight: 900;
-  font-size: 64px;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  max-width: 13ch;
+.tm-root .tm-s1-meta,
+.tm-root .tm-s7-where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tm-root .tm-s1-meta {
+  font-size: 19px;
+  color: var(--sq-iron-70);
+}
+
+.tm-root .tm-s1-pitch {
+  grid-area: pitch;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  justify-items: start;
+}
+
+.tm-root .tm-s1-line {
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1.2;
 }
 
 .tm-root .tm-s1-idea {
-  font-size: 21px;
-  line-height: 1.4;
-  max-width: 34ch;
+  font-size: 19px;
+  line-height: 1.45;
+  max-width: 40ch;
+  color: var(--sq-iron-70);
+}
+
+.tm-root .tm-s1-proof {
+  grid-area: proof;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tm-root .tm-s1-proof li {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px;
+  background: var(--sq-sticker);
+  border-radius: 6px;
+  box-shadow: var(--sq-laid);
+}
+
+.tm-root .tm-s1-proof .sq-punch {
+  height: 36px;
+}
+
+.tm-root .tm-s1-proof .sq-punch-ink {
+  font-size: 42px;
+}
+
+.tm-root .tm-s1-proof li > span:last-child {
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--sq-iron-70);
 }
 
 .tm-root .tm-s1-ctl {
+  grid-area: ctl;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -3082,8 +3145,13 @@
 .tm-root .tm-s7-meta {
   display: grid;
   gap: 2px;
+  justify-items: end;
   font-size: 16px;
   text-align: right;
+}
+
+.tm-root .tm-s7-where {
+  justify-content: flex-end;
 }
 
 /* S08: the research list itself is components/site/research.css */
@@ -3120,7 +3188,6 @@
   .tm-root .tm-s-lede {
     font-size: 18px;
   }
-  .tm-root .tm-s1,
   .tm-root .tm-s3-grid,
   .tm-root .tm-s6,
   .tm-root .tm-s8-head {
@@ -3128,16 +3195,23 @@
     gap: 28px;
   }
   .tm-root .tm-s1 {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "id" "pitch" "proof" "ctl";
+    gap: 36px;
     padding-top: 72px;
   }
-  .tm-root .tm-s1-mark {
-    width: min(100%, 200px);
+  .tm-root .tm-s1-name {
+    font-size: 48px;
   }
-  .tm-root .tm-s1-title {
-    font-size: 40px;
+  .tm-root .tm-s1-role {
+    font-size: 22px;
   }
+  .tm-root .tm-s1-line {
+    font-size: 24px;
+  }
+  .tm-root .tm-s1-meta,
   .tm-root .tm-s1-idea {
-    font-size: 18px;
+    font-size: 17px;
   }
   .tm-root .tm-s2-cards {
     grid-template-columns: minmax(0, 1fr);
@@ -3163,7 +3237,11 @@
     justify-content: flex-start;
   }
   .tm-root .tm-s7-meta {
+    justify-items: start;
     text-align: left;
+  }
+  .tm-root .tm-s7-where {
+    justify-content: flex-start;
   }
 }
 

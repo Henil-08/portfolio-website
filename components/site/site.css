@@ -113,57 +113,123 @@
 
 /* ------------------------------------------------------------ home (S01) */
 
-/* The mark is 18 cells; at 432px a cell is one square of the paper (24px), and at 288 or 216 it's
-   half of one. The sheet's padding is whole squares, so the mark's cells sit on the paper's lines. */
+/* One column, read top to bottom: who (the name), what (role), where (company and city, set apart
+   by space, not by separator characters), then the pitch and the proof. Spacing is on the 24px square. */
 .sq .home {
   display: grid;
-  grid-template-columns: 432px minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
-  padding: 120px 72px 96px;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "id id"
+    "pitch proof"
+    "ctl ctl";
+  gap: 72px 72px;
+  padding: 120px 96px 72px;
 }
 
-.sq .home-mark {
-  position: relative;
-  width: 100%;
+.sq .home-id {
+  grid-area: id;
 }
 
-.sq .home-mark svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.sq .home-pitch {
+  grid-area: pitch;
 }
 
-/* the hood's flat top, as on the book's cover: he lands on his own head */
-.sq .home-crown {
-  position: absolute;
-  left: 22.3%;
-  top: 16.6%;
-  width: 38.8%;
-  height: 4px;
+.sq .home-proof {
+  grid-area: proof;
 }
 
-.sq .home-copy {
+.sq .home .home-ctl {
+  grid-area: ctl;
+}
+
+.sq .home-id {
   display: grid;
-  gap: 22px;
-  align-content: start;
+  gap: 12px;
   justify-items: start;
-  align-self: center;
 }
 
-.sq .home-title {
+.sq .home-name {
   width: fit-content;
   font-weight: 900;
-  font-size: 72px;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  max-width: 13ch;
+  font-size: clamp(56px, 11vw, 156px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+
+.sq .home-role {
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.15;
+}
+
+.sq .home-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 20px;
+  color: var(--sq-ink-2);
+}
+
+.sq .home-pitch {
+  display: grid;
+  align-content: start;
+  align-self: start;
+  gap: 20px;
+  justify-items: start;
+  max-width: 640px;
+}
+
+.sq .home-line {
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.2;
+  font-style: italic;
 }
 
 .sq .home-idea {
-  font-size: 21px;
-  line-height: 1.45;
-  max-width: 34ch;
+  font-size: 20px;
+  line-height: 1.5;
+  max-width: 40ch;
+  color: var(--sq-ink-2);
+}
+
+.sq .home-pitch .site-ctas {
+  margin-top: 4px;
+}
+
+.sq .home-proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sq .home-proof-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  height: 100%;
+  padding: 24px;
+}
+
+.sq .home-proof-card .sq-punch {
+  height: 48px;
+}
+
+.sq .home-proof-card .sq-punch-ink {
+  font-size: 56px;
+}
+
+.sq .home-proof-label {
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--sq-ink-2);
 }
 
 .sq .home-ctl {
@@ -251,10 +317,14 @@
 
 @container page (max-width: 1060px) {
   .sq .home {
-    grid-template-columns: 288px minmax(0, 1fr);
-  }
-  .sq .home-title {
-    font-size: 56px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "id"
+      "pitch"
+      "proof"
+      "ctl";
+    gap: 56px;
+    padding: 96px 48px 64px;
   }
 }
 
@@ -271,21 +341,16 @@
   .sq .site-h2 {
     margin-top: 44px;
   }
-  .sq .home,
   .sq .research-head,
   .sq .lost {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
   .sq .home {
+    gap: 48px;
     padding: 72px 24px 48px;
   }
-  .sq .home-mark {
-    width: 216px;
-  }
-  .sq .home-title {
-    font-size: 44px;
-  }
+  .sq .home-meta,
   .sq .home-idea {
     font-size: 18px;
   }

@@ -78,7 +78,12 @@
   min-width: 0;
 }
 
+/* venue, number and date are separate items set apart by space, never by separator characters */
 .sq .rs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 20px;
   font-size: 17px;
   color: var(--sq-ink-2);
 }

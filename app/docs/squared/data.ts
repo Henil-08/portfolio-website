@@ -123,6 +123,7 @@ export const RULES: [string, string][] = [
   ["Nothing fades in from nothing", "It's printed, laid down, stamped or punched."],
   ["Sentence case", "No letter-spaced capitals, no tiny mono labels."],
   ["Reachable", "44px targets, a visible focus ring, and no sideways scroll at 390."],
+  ["Space, not separators", "Items that sit together are separate elements with a gap between them. Never a · or a | as a spacer."],
 ];
 
 export const DO = [
@@ -167,7 +168,7 @@ export const ix = (code: string) => INTERACTIONS.find((i) => i.code === code)!;
 
 // The portfolio's screens: the blueprint the real pages are built from (docs/ROADMAP.md).
 export const SCREENS: { code: string; name: string; path: string; note: string }[] = [
-  { code: "S01", name: "Home", path: "/", note: "The giant cut mark with Tuck on its head, the idea line, one way in to the work, and Tuck's controls." },
+  { code: "S01", name: "Home", path: "/", note: "My name as the headline with Tuck sitting on it, role, company and city, the pitch, three numbers, one way in." },
   { code: "S02", name: "Work", path: "/work", note: "The projects with a number as index cards with punch numbers, then the rest as a plain list." },
   { code: "S03", name: "Project page", path: `/work/${projects[0].slug}`, note: "One squared sheet: the number, what I did, the specs with their units, the stack and the links." },
   { code: "S04", name: "About", path: "/about", note: "One line from me, the headline numbers, and the timeline with \"walk it with Tuck\"." },

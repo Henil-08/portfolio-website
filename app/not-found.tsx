@@ -3,7 +3,7 @@ import { Button, Paper, Sticker, tuckState } from "@/components/squared";
 import Scene from "@/components/site/Scene";
 
 // 404 (S06 in the book): Tuck by a blank signpost, his line, a heading from me, and the way back.
-export const metadata: Metadata = { title: "Not here" };
+export const metadata: Metadata = { title: { absolute: "Not here" } };
 
 export default function NotFound() {
   return (

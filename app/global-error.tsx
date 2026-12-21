@@ -6,7 +6,6 @@ import { useEffect } from "react";
 import { Button, Paper, SquaredRoot, Sticker, tuckState } from "@/components/squared";
 import Scene from "@/components/site/Scene";
 import "@/components/site/site.css";
-import { profile } from "@/content/profile";
 import "./globals.css";
 
 export default function GlobalError({ error, unstable_retry }: { error: Error & { digest?: string }; unstable_retry: () => void }) {
@@ -16,7 +15,7 @@ export default function GlobalError({ error, unstable_retry }: { error: Error & 
   return (
     <html lang="en">
       <SquaredRoot as="body">
-        <title>{`Something broke · ${profile.name}`}</title>
+        <title>Something broke</title>
         <div className="site">
           <main id="main" className="site-main">
             <Paper as="section" stock="card" className="site-sheet lost">
