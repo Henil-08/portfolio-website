@@ -687,23 +687,47 @@
   line-height: 1.4;
 }
 
-/* Short items that belong together on one line (a date and a duration, a size and a face) are
-   separate elements with a gap between them, never joined by separator characters. */
+/* Short items that belong together on one line (a place and a date, a date and a duration): the
+   first is plain text and each one after it is a chip, so they read as separate facts. Never
+   separator characters, and never bare space standing in for one. */
 .sq .sq-split {
   display: inline-flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.9em;
+  align-items: center;
+  gap: 6px 10px;
 }
 
-/* A list of short labels (tags, places) is set apart by space, never by separator characters. */
+.sq .sq-split > * + * {
+  display: inline-block;
+  padding: 1px 8px 2px;
+  font-size: 0.9em;
+  line-height: 1.35;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px currentColor;
+  opacity: 0.9;
+}
+
+/* A list of short labels (tags, courses, skills) is a row of chips: each one its own small slip of
+   sticker stock with an ink edge, close together. */
 .sq .sq-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 16px;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.sq .sq-tags > li {
+  padding: 2px 9px 3px;
+  font-size: 0.88em;
+  line-height: 1.35;
+  color: var(--sq-ink);
+  background: var(--sq-sticker);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--sq-shade), 0.22),
+    0 1px 0 rgba(var(--sq-shade), 0.12);
 }
 
 .sq .sq-card-tags {

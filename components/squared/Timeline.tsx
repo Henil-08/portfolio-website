@@ -125,7 +125,6 @@ export default function Timeline({ now, spans, chapters, month: M = 10, initial 
           <button type="button" className="sq-btn sq-btn-press" onClick={walk} disabled={walking}>
             <span>{walking ? "He's walking it" : "Walk it with Tuck"}</span>
           </button>
-          <p>Each square is a month. Each strip is a job or a degree, cut to length.</p>
         </div>
       </div>
     </div>

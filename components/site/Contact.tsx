@@ -3,7 +3,7 @@
 // Contact (S05), where the page ends: my email large, the one press button that opens mail, a
 // copy control, and my profiles. When a visitor gets here, Tuck drops onto the heading and waves.
 import { useEffect, useRef } from "react";
-import { Button, Paper, TextLink, reduced, tuck } from "@/components/squared";
+import { Button, Paper, reduced, tuck } from "@/components/squared";
 import { profile } from "@/content/profile";
 import CopyEmail from "./CopyEmail";
 import { nudge } from "./nudge";
@@ -54,10 +54,12 @@ export default function Contact({ id, level = 2, top }: { id?: string; level?: n
         <Button href={mail}>Email me</Button>
         <CopyEmail />
       </div>
-      <ul className="sq-tags ct-links" aria-label="Elsewhere">
+      <ul className="ct-links" aria-label="Elsewhere">
         {LINKS.map(([label, href]) => (
           <li key={label}>
-            <TextLink href={href}>{label}</TextLink>
+            <a className="sq-btn sq-btn-plain" href={href} target="_blank" rel="noopener noreferrer">
+              <span>{label} ↗</span>
+            </a>
           </li>
         ))}
       </ul>

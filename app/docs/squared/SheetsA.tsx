@@ -239,7 +239,7 @@ const SCALE = [
   { n: "Head", f: "print", size: 40, lh: 1.05, w: 800, s: "Four ideas, one kept" },
   { n: "Sub", f: "print", size: 24, lh: 1.25, w: 700, s: "Agents at Waters" },
   { n: "Body", f: "print", size: 19, lh: 1.5, w: 400, s: "I build agents that do real work: an agentic framework that took SQL validation from 50 hours to 11." },
-  { n: "Note", f: "print", size: 15, lh: 1.45, w: 400, s: "Each square is a month. Each strip is a job, cut to length.", i: true },
+  { n: "Note", f: "print", size: 15, lh: 1.45, w: 400, s: "SQL validation in a company-wide SAP migration.", i: true },
   { n: "Pixel", f: "pixel", size: 22, lh: 1, w: 500, s: "Put me down. Politely." },
   { n: "Pixel small", f: "pixel", size: 15, lh: 1.1, w: 500, s: "Fetching. Don't watch." },
 ];
