@@ -32,16 +32,16 @@ Started 2026-12-21. The old 3D game site is gone (commit 5860ed4) and this site 
 - [x] (14ff98b) Home (S01) replaces the holding page: the giant cut mark with Tuck on its head, the idea line, one way in.
 - [x] (14ff98b) Research (S08): papers, patents and the live citation tracker.
 
-## 3. Pages
+## 3. The page
 
-Add each page's tab to components/site/nav.ts as it lands.
+The site is one page for a visitor in a rush (owner, 2026-12-21): skim first, depth on demand in place, no page loads. Separate Work pages were tried (3329c72) and rejected.
 
-
-- [x] (3329c72) Work (S02): project cards with punch numbers, from content/projects.ts.
-- [x] (3329c72) Project pages (S03): one squared sheet per project, covering what I did, the numbers with units, stack and links.
-- [ ] About (S04): the timeline from content/experience.ts, with "walk it with Tuck".
-- [ ] Contact (S05): one line and a press button. It opens mail to profile.email.
+- [x] (6605c9b) Hero (S01): name first, the pitch, and a "What's below" index with real counts.
+- [x] (6605c9b) Projects (S02): a flip deck, with "Read the story" opening in place and /#slug deep links.
+- [x] (6605c9b) Experience (S03): the timeline, compact roles with "All of it", education and skills.
+- [x] (6605c9b) Research (S04) and Contact (S05). Section tabs follow the scroll; old URLs redirect.
 - [ ] Résumé (S07): a print-ready sheet with the secondary lockup, email only.
+- [ ] Owner review of the one page; tune from his notes.
 
 ## 4. Quality
 
