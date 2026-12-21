@@ -3,7 +3,7 @@
 Identity option `mix` for Henil Gajjar. Live book: `/docs/tuck/mix` (code in `app/docs/tuck/mix/`).
 The page's Spec section and this file carry the same words; the page typesets `app/docs/tuck/mix/doc.ts`.
 
-> My work is putting exact things in messy places. Agents in a 20M-row SAP system. Models inside a chip test. So here, a pixel creature lives on real paper.
+> My work is putting exact things in messy places. Pipelines over 20M records. Models inside a chip test. So here, a pixel creature lives on real paper.
 
 ## Idea
 

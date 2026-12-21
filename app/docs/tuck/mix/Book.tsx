@@ -95,7 +95,7 @@ function Cover() {
             Squared<span className="tm-dot" aria-hidden />
           </h1>
           <p className="tm-cover-idea">
-            My work is putting exact things in messy places. Agents in a 20M-row SAP system. Models inside a chip test. So here, a pixel creature lives on real paper.
+            My work is putting exact things in messy places. Pipelines over 20M records. Models inside a chip test. So here, a pixel creature lives on real paper.
           </p>
           <p className="tm-cover-say">
             <span>Drag me by the hood. Or don&apos;t.</span>
