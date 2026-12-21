@@ -1,10 +1,12 @@
 // The first view (S01), built for someone deciding in seconds whether to read on. My name is the
 // biggest thing on the site and Tuck stands on it. Under it: what I am and where, then the pitch
-// (one word that keeps changing, by pixels) and the ways to reach me. Beside it, a taped sheet of
-// proof: four numbers from my work, each with what it counts.
-import { Button, Paper, PunchNumber, Tape } from "@/components/squared";
+// (one word that keeps changing, by pixels) and the ways to reach me. Beside it, four numbers about
+// me as a whole (years, projects, papers, patents). Results of single projects or jobs never go
+// here: those live in Projects and Experience, once.
+import { Button, Paper, PunchNumber } from "@/components/squared";
 import { profile } from "@/content/profile";
-import { papers } from "@/content/publications";
+import { projects } from "@/content/projects";
+import { papers, patents } from "@/content/publications";
 import Cycle from "./Cycle";
 import type { SectionLinks } from "./nav";
 import { Heading } from "./Section";
@@ -12,18 +14,15 @@ import "./home.css";
 
 const WORDS = ["agents", "copilots", "models", "pipelines"];
 
-type Proof = { value: string; what: string; where: string };
+// years from my own site (henilgajjar.framer.ai); the rest are counted from content/
+const STATS = [
+  { value: "4+", label: "years shipping ML" },
+  { value: String(projects.length), label: "projects" },
+  { value: String(papers.length), label: "papers" },
+  { value: String(patents.length), label: "patents" },
+];
 
-export default function Hero({ links, total, level = 1, id, spawn = true }: { links: SectionLinks; total: number | null; level?: number; id?: string; spawn?: boolean }) {
-  // every figure is a résumé line (content/experience.ts) or the live citation count
-  const proof: Proof[] = [
-    { value: "50h→11h", what: "SQL validation in a company-wide SAP migration", where: "Waters" },
-    { value: "500+", what: "days of customer onboarding saved a year", where: "Waters" },
-    { value: "50K+", what: "downloads of an app backed on Shark Tank", where: "Hyperlab" },
-    total === null
-      ? { value: String(papers.length), what: "papers published", where: "Research" }
-      : { value: String(total), what: `citations across ${papers.length} papers`, where: "Research" },
-  ];
+export default function Hero({ links, level = 1, id, spawn = true }: { links: SectionLinks; level?: number; id?: string; spawn?: boolean }) {
   return (
     <Paper as="section" stock="squared" className="site-sheet hero" id={id} aria-label="Introduction">
       <header className="hero-id">
@@ -71,22 +70,16 @@ export default function Hero({ links, total, level = 1, id, spawn = true }: { li
         </ul>
       </div>
 
-      <Paper as="aside" stock="sticker" tilt={-1} className="hero-proof" aria-label="My work in numbers">
-        <Tape kind="clear" className="hero-proof-tape" />
-        <dl>
-          {proof.map((p) => (
-            <div key={p.what} className="hp-row">
-              <dt className="hp-what">
-                {p.what}
-                <span className="hp-where">{p.where}</span>
-              </dt>
-              <dd className="hp-num">
-                <PunchNumber value={p.value} cell={5} delay={500} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Paper>
+      <dl className="hero-stats" aria-label="In numbers">
+        {STATS.map((m) => (
+          <div key={m.label} className="hero-stat">
+            <dt>{m.label}</dt>
+            <dd>
+              <PunchNumber value={m.value} cell={9} delay={300} />
+            </dd>
+          </div>
+        ))}
+      </dl>
     </Paper>
   );
 }

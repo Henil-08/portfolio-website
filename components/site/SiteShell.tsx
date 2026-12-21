@@ -16,11 +16,10 @@ function useReading(on: boolean) {
   const [id, setId] = useState("top");
   useEffect(() => {
     if (!on) return;
-    // the story belongs to the top of the page (the intro), not to a tab of its own
-    const els = ["top", "story", ...SECTIONS.map((s) => s.id)].map((x) => document.getElementById(x)).filter((e): e is HTMLElement => !!e);
+    const els = ["top", ...SECTIONS.map((s) => s.id)].map((x) => document.getElementById(x)).filter((e): e is HTMLElement => !!e);
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setId(e.target.id === "story" ? "top" : e.target.id);
+        for (const e of entries) if (e.isIntersecting) setId(e.target.id);
       },
       { rootMargin: "-40% 0px -59% 0px" },
     );

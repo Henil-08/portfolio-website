@@ -3,14 +3,13 @@
 // Projects (S02): a deck of sheets on one compact stage, one project at a time. Each sheet's face
 // has the number and what it counts, the name, one line, the stack, the GitHub button and the
 // project's own screenshots from its repo (or its specs, when the repo has none). "Details" opens
-// what I did in place, and it stays open as you flip.
+// what I did in place (only where the pictures take that spot); a flip closes it.
 // Flip with the tabs (which also show the ones you've seen), Previous and Next, the arrow keys
 // while the deck is on screen, or a swipe. A flip is a quick paper move (200ms); under reduced
 // motion the sheet is simply swapped. /#<slug> opens that project.
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Paper, PunchNumber, reduced, tuck } from "@/components/squared";
-import { profile } from "@/content/profile";
 import { projects, type Project } from "@/content/projects";
 import { nudge } from "./nudge";
 import { Heading, NextUp, SectionHead } from "./Section";
@@ -57,6 +56,7 @@ export default function Projects({ id, level = 2, next, deepLinks = false }: Pro
       } else setLeaving(null);
       setDir(d);
       setCur(to);
+      setOpen(false);
       setShown((n) => n + 1);
       setSeen((s) => new Set(s).add(to));
       if (deepLinks && how === "flip") history.replaceState(history.state, "", `#${projects[to].slug}`);
@@ -146,7 +146,6 @@ export default function Projects({ id, level = 2, next, deepLinks = false }: Pro
     const dy = e.clientY - s.y;
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5 && performance.now() - s.t < 700) go(cur + (dx < 0 ? 1 : -1));
   };
-  const mail = (name: string) => `mailto:${profile.email}?subject=${encodeURIComponent(name)}`;
 
   return (
     <Paper as="section" stock="card" className="site-sheet sec dk-sec" id={id} aria-label="Projects">
@@ -226,9 +225,11 @@ export default function Projects({ id, level = 2, next, deepLinks = false }: Pro
                             <span>{l.label} ↗</span>
                           </a>
                         ))}
-                        <button type="button" className="sq-btn sq-btn-line dk-more" aria-expanded={open} aria-controls={`dk-story-${p.slug}`} onClick={() => setOpen((o) => !o)}>
-                          <span>{open ? "Hide details" : "Details"}</span>
-                        </button>
+                        {p.shots ? (
+                          <button type="button" className="sq-btn sq-btn-line dk-more" aria-expanded={open} aria-controls={`dk-story-${p.slug}`} onClick={() => setOpen((o) => !o)}>
+                            <span>{open ? "Hide details" : "Details"}</span>
+                          </button>
+                        ) : null}
                       </div>
                     </div>
                     {p.shots ? (
@@ -240,21 +241,12 @@ export default function Projects({ id, level = 2, next, deepLinks = false }: Pro
                       </div>
                     )}
                   </div>
-                  <div className="dk-story" id={`dk-story-${p.slug}`} hidden={!open} data-solo={p.shots ? undefined : "1"}>
-                    {p.shots ? (
-                      <div className="dk-did">
-                        <Heading level={level + 2} className="dk-h">What I did</Heading>
-                        <Points points={p.points} />
-                      </div>
-                    ) : null}
-                    <div className="dk-side">
-                      <Heading level={level + 2} className="dk-h">Numbers</Heading>
-                      <Specs specs={p.specs} />
-                      <a className="sq-btn sq-btn-line dk-write" href={mail(p.name)}>
-                        <span>Ask me about it</span>
-                      </a>
+                  {p.shots ? (
+                    <div className="dk-story" id={`dk-story-${p.slug}`} hidden={!open}>
+                      <Heading level={level + 2} className="dk-h">What I did</Heading>
+                      <Points points={p.points} />
                     </div>
-                  </div>
+                  ) : null}
                 </article>
               );
             })}
@@ -289,21 +281,6 @@ function Points({ points }: { points: string[] }) {
         <li key={x}>{x}.</li>
       ))}
     </ul>
-  );
-}
-
-function Specs({ specs, className = "" }: { specs: Project["specs"]; className?: string }) {
-  return (
-    <table className={`dk-specs ${className}`}>
-      <tbody>
-        {specs.map(([k, v]) => (
-          <tr key={k}>
-            <th scope="row">{k}</th>
-            <td>{v}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
   );
 }
 
