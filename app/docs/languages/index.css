@@ -98,3 +98,13 @@
     grid-template-columns: 1fr;
   }
 }
+.li-root .li-sub {
+  margin: 72px 0 20px;
+  font: 600 13px ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #888;
+}
+.li-root .li-parked {
+  opacity: 0.85;
+}
