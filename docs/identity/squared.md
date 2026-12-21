@@ -57,14 +57,15 @@ The show is the moment one becomes the other. A number arrives as a 3 × 5 pixel
 | Length | Short sentences I'd say out loud. | A few words. Never a paragraph. |
 | Tone | Plain, with the real number. | Deadpan. No exclamation marks. |
 | Sounds like | "I took SQL validation from 50 hours to 11." | "That number's real. I checked." |
-| Never | Hype words, AI tells, em-dash flourishes. | Sparkles, hearts, pep talks. |
+| Never | Hype words, AI tells, em-dash flourishes, lines that explain the page to the reader. | Sparkles, hearts, pep talks. |
 
 **Write this, not that.** The number goes first, with its unit and what it counts. Every figure on the left is in `content/*.ts`.
 
 | Write | Not |
 | --- | --- |
 | SQL updates and validation, 50h to 11h. | Massively faster migrations. |
-| 7 of 10 injected faults detected. | Catches most bugs. |
+| 10 of 10 planted bugs caught. | Catches every bug. |
+| Things I've built. | Things I've built, one sheet each. Open any of them for the whole story. |
 | 180ms p95 TTFT. | Blazing-fast responses. |
 | Mentored 3+ ML/AI interns. | Passionate about mentoring. |
 | Waters brought me back full time in January 2026. | Excited to announce my next chapter! |
@@ -316,7 +317,7 @@ The codes are kept in one list (`app/docs/squared/data.ts`), which the book's sh
 | Ask / contact | One line on lined paper with a press button. Tuck thinks while you type. Sending opens mail to the real address. |
 | Toast | Receipt slip from the bottom edge, torn top, 2.6s. |
 | Tooltip | A small taped sticker note above the term. Opens on hover and on focus. |
-| Projects deck | One compact stage with one project sheet on it at a time and the rest of the pile peeking out underneath. Tabs down the side (across the top below 860px) name every project and mark the ones you've seen. Flip with the tabs, Previous and Next, the arrow keys or a swipe; a flip is 200ms of paper (the sheet slides off under the pile, the next is laid on top), no flip under reduced motion. "Read the story" opens the rest in place and stays open as you flip. |
+| Projects deck | One compact stage with one project sheet on it at a time and the rest of the pile peeking out underneath. Tabs down the side (across the top below 860px) name every project and mark the ones you've seen. Flip with the tabs, Previous and Next, the arrow keys or a swipe; a flip is 200ms of paper (the sheet slides off under the pile, the next is laid on top), no flip under reduced motion. Each sheet carries the project's own screenshots from its repo and a dark GitHub button. "Details" opens the rest in place and stays open as you flip. |
 | Research list | One row per paper, newest first. The citation count sits in front of the paper, printed. "Under review" and "Patent pending" are pixel stickers, because they're still happening. The total is a punch number, counted by OpenAlex and refreshed daily, with a link to Google Scholar (its numbers differ). |
 | Timeline | See below. |
 
@@ -338,7 +339,7 @@ Trace's career timeline, on squared paper:
 | Site favicon / tab | Pixel mark, patina on card, 16/32/48 |
 | App icon / apple-touch | Square mark on card (light) or on iron (dark), 180/192/512 |
 | Social avatar | Round crop of the square icon |
-| Home | The whole site on one page: my name with Tuck on it and what's below (S01), then projects, experience, research and contact (S02 to S05) |
+| Home | The whole site on one page: my name with Tuck on it and my numbers (S01), then projects, experience, research and contact (S02 to S05) |
 | Link preview (OG) | 1200 × 630 card with mark, line, one punch number |
 | LinkedIn banner | 1584 × 396; keeps the left third clear for the profile photo |
 | Talk slide | 1920 × 1080 squared sheet, one punch number per slide |
@@ -360,8 +361,8 @@ The portfolio, screen by screen. The site is one page: S01 to S05 are its sectio
 
 | Code | Screen | Where | What's on it |
 | --- | --- | --- | --- |
-| S01 | Home | `/` (`#top`) | My name is the headline (Alegreya 900, the largest type on the site) and Tuck stands on it. Under it, the role, then company and city as separate items set apart by space. Then two columns of about the same height: the pitch (`profile.oneLiner` in italic, the idea line, the press button "See my projects") and "What's below", one link row per section: its name underlined, a one-line hint, and a real count that punches into print once seen (projects, roles, papers; the research hint carries the live citation total, the contact row the email). No stat cards, no giant mark. |
-| S02 | Projects | `/#projects` | A heading and one line from me, then the deck: one sheet at a time on a compact stage. Each sheet's skim layer is the punch number and its label (only when the project has one), the name (the largest type on the sheet), the one line, the stack and "1 of 5". "Read the story" (a plain button) opens what I did, the specs table (every figure with its unit, as written), the links if any, and a line button "Write to me about this" (mail to `profile.email`, the project's name as the subject). Tabs with every project's name mark the ones you've seen; Previous and Next sit under the stage with the hint "5 projects. Use ← → or the tabs." The arrow keys flip while the deck is on screen; a sideways swipe flips on touch. `/#<slug>` opens that project, and flipping writes it to the address. On the first flip Tuck comes over to the top of the stage; after that he says a line now and then. |
+| S01 | Home | `/` (`#top`) | My name is the headline (Alegreya 900, the largest type on the site) and Tuck stands on it. Under it, the role, then company and city as separate items set apart by space. Then two columns of about the same height: the pitch (`profile.oneLiner` in italic, one plain line with a real number, the press button "See my projects") and the numbers, a grid of punch numbers with what each counts under it: years in industry, in ML, with LLMs and agents, of Python and SQL (`metrics`, from my old site's first page), papers, and the live citation total (patents when the count is unavailable). Two columns of them on phones. No giant mark. |
+| S02 | Projects | `/#projects` | The heading and "Things I've built.", then the deck: every project on my two résumés (ten), one sheet at a time on a compact stage. A sheet's face has the punch number and its label (only when the project has one), the name, the one line, the stack, then the buttons: GitHub (ink, with its mark, when there's a repo), any other link (Medium, Live app, Patent) as a plain button, and "Details" as a line button. On the right sit the repo's own pictures: a screenshot in a white mount (click for full size) with thumbnails to switch, or for Freemoji six of its emoji laid on the paper. A project with no pictures shows "What I did" there instead. "Details" opens what I did (when it isn't on the face), the numbers table and "Ask me about it" (mail with the project's name as the subject). Tabs carry each project's short name and mark the ones you've seen; Previous and Next sit under the stage. The arrow keys flip while the deck is on screen; a sideways swipe flips on touch. `/#<slug>` opens that project. Tuck comes over on the first flip and says one line now and then. |
 | S03 | Experience | `/#experience` | A heading and one line from me, the timeline with "Walk it with Tuck" (its press button), then three index tabs on a sticker sheet: Roles (default: company, title, place and dates as separate items, the first point, and "All of it" for the rest), Education (school, degree, place, dates, GPA, courses) and Skills (the groups from `content/skills.ts`, each as `.sq-tags`). |
 | S04 | Research | `/#research` | A heading and one line from me with the citation total beside it as a punch number ("Counted by OpenAlex, refreshed daily" and a link to Google Scholar). Every paper from `content/publications.ts`, newest first, one tight row each: its own count (or "Under review", or "Not cited yet"), venue and date, title. "Authors, links and my 2 patents" opens the full venues, authors with my name in bold, DOIs, and the patents. If OpenAlex can't be reached, the papers show without counts; a number is never typed in. |
 | S05 | Contact | `/#contact` | Where the page ends: a heading and one line from me, my email large (a link), the press button "Write to me" (opens mail), "Copy my email" (receipt toast), and line links to GitHub, LinkedIn and Google Scholar. "Back to the top" closes the page. When it comes into view Tuck drops onto the heading and waves. |

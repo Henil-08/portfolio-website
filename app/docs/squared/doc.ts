@@ -126,7 +126,7 @@ export const SPEC: Block[] = [
       "Button, press: rhodamine card, iron Alegreya 700 at 19px, 2px iron edge below. Pressed: moves 2px into the card and the edge disappears. One per view.",
       "Button, plain: sticker stock, iron outline, laid shadow. Line: text with a pixel underline.",
       "Nav: index tabs on a desk strip that stays at the top of the window: the pixel mark (back to the top), then one tab per section of the page. The section you're reading is the tab in front, shares the sheet's stock and carries aria-current=\"location\".",
-      "Projects deck: one compact stage, one project sheet at a time, the pile peeking out underneath. Tabs name every project and mark the ones you've seen. Flip with the tabs, Previous and Next, the arrow keys or a swipe; a flip is 200ms of paper, none under reduced motion. \"Read the story\" opens the rest in place.",
+      "Projects deck: one compact stage, one project sheet at a time, the pile peeking out underneath. Tabs name every project and mark the ones you've seen. Flip with the tabs, Previous and Next, the arrow keys or a swipe; a flip is 200ms of paper, none under reduced motion. Each sheet has the repo's screenshots and a GitHub button; \"Details\" opens the rest in place.",
       "Project card: lined index card with a ring hole, the number as a punch figure (pixels, then print), label in italic, name in Alegreya 700, tags in a plain line. Given a link, the name is the link and the whole card is its hit area.",
       "Ask: one line on lined paper, a press button, and Tuck thinking while you type. It opens mail to the real address.",
       "Toast: a receipt slip that slides up from the bottom edge with a torn top. 2.6s.",

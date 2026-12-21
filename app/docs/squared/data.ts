@@ -99,13 +99,14 @@ export const VOICES: [string, string, string][] = [
   ["Length", "Short sentences I'd say out loud.", "A few words. Never a paragraph."],
   ["Tone", "Plain, with the real number.", "Deadpan. No exclamation marks."],
   ["Sounds like", "I took SQL validation from 50 hours to 11.", "That number's real. I checked."],
-  ["Never", "Hype words, AI tells, em-dash flourishes.", "Sparkles, hearts, pep talks."],
+  ["Never", "Hype words, AI tells, em-dash flourishes, lines that explain the page to the reader.", "Sparkles, hearts, pep talks."],
 ];
 
 /** Write this, not that. Every figure on the left is in content/*.ts. */
 export const SAY: [string, string][] = [
   ["SQL updates and validation, 50h to 11h.", "Massively faster migrations."],
-  ["7 of 10 injected faults detected.", "Catches most bugs."],
+  ["10 of 10 planted bugs caught.", "Catches every bug."],
+  ["Things I've built.", "Things I've built, one sheet each. Open any of them for the whole story."],
   ["180ms p95 TTFT.", "Blazing-fast responses."],
   ["Mentored 3+ ML/AI interns.", "Passionate about mentoring."],
   ["Waters brought me back full time in January 2026.", "Excited to announce my next chapter!"],
@@ -169,8 +170,8 @@ export const ix = (code: string) => INTERACTIONS.find((i) => i.code === code)!;
 // The portfolio's screens. The site is one page: S01 to S05 are its sections, in order, and the book
 // renders each from the real component in components/site. S06 and S07 are the 404 and the résumé.
 export const SCREENS: { code: string; name: string; path: string; note: string }[] = [
-  { code: "S01", name: "Home", path: "/", note: "The first view: my name as the headline with Tuck on it, role, company and city, the pitch with the one press button, and \"What's below\", every section as a link with a real count." },
-  { code: "S02", name: "Projects", path: "/#projects", note: "A deck on one stage, one sheet at a time: the number, the name, one line, the stack. Flip with the tabs, Previous and Next, the arrow keys or a swipe. \"Read the story\" opens the rest in place." },
+  { code: "S01", name: "Home", path: "/", note: "The first view: my name as the headline with Tuck on it, role, company and city, the pitch with the one press button, and the numbers: years at it, papers and live citations." },
+  { code: "S02", name: "Projects", path: "/#projects", note: "A deck of ten on one stage, one sheet at a time: the number, the name, one line, the stack, the GitHub button and the repo's own screenshots. Flip with the tabs, Previous and Next, the arrow keys or a swipe. \"Details\" opens the rest in place." },
   { code: "S03", name: "Experience", path: "/#experience", note: "The timeline with \"walk it with Tuck\", then the roles on index tabs with education and skills. Each role shows its first point; \"All of it\" opens the rest." },
   { code: "S04", name: "Research", path: "/#research", note: "The citation total, live from OpenAlex, beside every paper in one tight row. Authors, links and the patents open in place." },
   { code: "S05", name: "Contact", path: "/#contact", note: "Where the page ends: my email large, a press button that opens mail, a copy control and my profiles." },

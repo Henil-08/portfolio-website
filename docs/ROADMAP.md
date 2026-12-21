@@ -36,10 +36,11 @@ Started 2026-12-21. The old 3D game site is gone (commit 5860ed4) and this site 
 
 The site is one page for a visitor in a rush (owner, 2026-12-21): skim first, depth on demand in place, no page loads. Separate Work pages were tried (3329c72) and rejected.
 
-- [x] (6605c9b) Hero (S01): name first, the pitch, and a "What's below" index with real counts.
-- [x] (6605c9b) Projects (S02): a flip deck, with "Read the story" opening in place and /#slug deep links.
+- [x] (6605c9b) Hero (S01): name first, the pitch, and the numbers.
+- [x] (6605c9b) Projects (S02): a flip deck, with "Details" opening in place and /#slug deep links.
 - [x] (6605c9b) Experience (S03): the timeline, compact roles with "All of it", education and skills.
 - [x] (6605c9b) Research (S04) and Contact (S05). Section tabs follow the scroll; old URLs redirect.
+- [x] Ten projects with repo screenshots and GitHub buttons, hero numbers, plain copy (owner, 2026-12-21).
 - [ ] Résumé (S07): a print-ready sheet with the secondary lockup, email only.
 - [ ] Owner review of the one page; tune from his notes.
 
