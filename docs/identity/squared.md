@@ -436,14 +436,14 @@ The old 3D site is gone (commit 5860ed4) and `/` is a holding page. The real pag
 
 ## 16. How we got here
 
-These were explored and rejected between 2026-12-20 and 2026-12-21. Kept here so nobody re-proposes them:
+These were explored and rejected between 2026-12-20 and 2026-12-21. Their pages were deleted on 2026-12-21 (they are in git history before that date). Listed here so nobody re-proposes them:
 
 | Round | Verdict |
 | --- | --- |
 | Datasheet / route B | The old game-era brand: too choppy. |
-| /docs/identity | Used his photo as the face of everything. Never again. |
+| Signal / Proof / Play (photo round) | Used his photo as the face of everything. Never again. |
 | Margin, Scope, Cub | Résumé-literal themes. Dot and Margin were liked but parked. |
-| /docs/feel | Six websites when he asked for languages. |
+| Feel (six prototypes) | Six websites when he asked for languages. |
 | Glint, Bitling, Crease, Aura, Pace | Same template; lowercase "henil" with an "h" icon; no character; "looks Claude generated". |
 | Rook, Mox, Paper Cut | Real characters. Paper Cut's craft and palette were liked. |
 | Tuck | Liked as a character; his old palette wasn't. |
