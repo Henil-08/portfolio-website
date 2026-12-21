@@ -1,0 +1,268 @@
+/* The story (between the hero and the projects): a tall section with a sticky sheet inside it.
+   Scrolling through the section moves the sentence on a phrase at a time. */
+
+.sq .st {
+  --st-top: 70px;
+  position: relative;
+}
+
+.sq .st-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-areas:
+    "text scene"
+    "cells cells";
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 24px 56px;
+  padding: 64px 72px 40px;
+  color: var(--sq-ink);
+  background-color: var(--sq-card);
+  background-image: var(--sq-grain);
+  background-size: 200px;
+  box-shadow: var(--sq-laid);
+  transition:
+    background-color 360ms var(--sq-lay),
+    color 360ms var(--sq-lay);
+}
+
+/* the sheet flips to iron: card-coloured type on dark stock */
+.sq .st-stage[data-ink="iron"] {
+  color: var(--sq-card);
+  background-color: var(--sq-iron);
+}
+
+/* the sentence: what's said is ink, what's being said sits on a strip of washi, what's coming is
+   barely there */
+.sq .st-text {
+  grid-area: text;
+  max-width: 15em;
+  font-weight: 800;
+  font-size: clamp(32px, 4.4cqi, 60px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.sq .st-phrase {
+  transition: opacity 300ms var(--sq-lay);
+}
+
+.sq .st-phrase[data-at="next"] {
+  opacity: 0.14;
+}
+
+.sq .st-phrase[data-at="past"] {
+  opacity: 0.55;
+}
+
+.sq .st-phrase[data-at="now"] {
+  background: linear-gradient(transparent 58%, rgba(229, 51, 107, 0.55) 58%, rgba(229, 51, 107, 0.55) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* the scene: the prop and Tuck on one ground line, the number under them */
+.sq .st-scene {
+  grid-area: scene;
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+}
+
+.sq .st-props {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  min-height: 180px;
+  padding-bottom: 6px;
+  border-bottom: 3px solid currentColor;
+}
+
+.sq .st-prop {
+  display: block;
+  animation: st-drop 420ms steps(6, end) both;
+}
+
+.sq .st-prop .px-icon {
+  display: block;
+  filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.22));
+}
+
+/* each new prop drops in on the pixel grid, in whole steps */
+@keyframes st-drop {
+  from {
+    translate: 0 -60px;
+    opacity: 0;
+  }
+  60% {
+    translate: 0 6px;
+    opacity: 1;
+  }
+}
+
+.sq .st-tuck {
+  margin-bottom: -6px;
+}
+
+.sq .st-num {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-height: 116px;
+  text-align: center;
+}
+
+.sq .st-num .sq-punch {
+  height: 45px;
+}
+
+.sq .st-num .sq-punch-ink {
+  font-size: 64px;
+}
+
+.sq .st-label {
+  max-width: 22ch;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.35;
+  opacity: 0.8;
+}
+
+/* how far along: a cell per beat */
+.sq .st-cells {
+  grid-area: cells;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sq .st-cells li {
+  width: 12px;
+  height: 12px;
+  box-shadow: inset 0 0 0 2px currentColor;
+  opacity: 0.5;
+}
+
+.sq .st-cells li[data-on] {
+  background: currentColor;
+  opacity: 1;
+}
+
+/* the loose Tuck steps out while the story's own Tuck is on stage */
+.sq .sq-world,
+.sq .sq-say {
+  transition: opacity 240ms var(--sq-lay);
+}
+
+html[data-story] .sq .sq-world,
+html[data-story] .sq .sq-say {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* every number at once: off screen (but read out) while the story plays */
+.sq .st-all {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* the story plays only with motion allowed: a tall section, the sheet stuck under the tabs */
+@media (prefers-reduced-motion: no-preference) {
+  .sq .st {
+    height: calc(var(--n) * 62svh + 100svh);
+  }
+  .sq .st-stage {
+    position: sticky;
+    top: var(--st-top);
+    height: calc(100svh - var(--st-top) - 16px);
+  }
+}
+
+/* reduced motion: one still sheet with the whole sentence and every number listed */
+@media (prefers-reduced-motion: reduce) {
+  .sq .st-scene,
+  .sq .st-cells {
+    display: none;
+  }
+  .sq .st-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "text" "all";
+  }
+  .sq .st-phrase[data-at] {
+    opacity: 1;
+    background: none;
+  }
+  .sq .st-all {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    grid-area: all;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 18px;
+  }
+  .sq .st-all li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 4px 14px;
+  }
+  .sq .st-all strong {
+    font-weight: 900;
+    font-size: 34px;
+  }
+  .sq .st-all span {
+    grid-column: 2;
+    font-style: italic;
+  }
+  .sq .st-all .px-icon {
+    grid-row: span 2;
+  }
+}
+
+@container page (max-width: 860px) {
+  .sq .st-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "text" "scene" "cells";
+    grid-template-rows: auto 1fr auto;
+    align-content: center;
+    gap: 20px;
+    padding: 36px 24px 24px;
+  }
+  .sq .st-text {
+    font-size: clamp(26px, 7cqi, 40px);
+  }
+  .sq .st-props {
+    min-height: 130px;
+  }
+  .sq .st-prop .px-icon {
+    width: 88px;
+    height: auto;
+  }
+  .sq .st-tuck {
+    width: 117px !important;
+    height: auto !important;
+  }
+  .sq .st-num {
+    min-height: 90px;
+  }
+  .sq .st-label {
+    font-size: 17px;
+  }
+}
