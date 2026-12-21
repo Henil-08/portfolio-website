@@ -4,7 +4,12 @@
 // arrives as pixels; anything settled is printed. A few give Tuck a job: the press, the ask slip.
 import { useRef, useState } from "react";
 import { Button, Field, PixelMark, PixelNumber, ProjectCard, Tabs, Toast, logTuck, tuck, useToast, useTuckLog } from "@/components/squared";
-import { EMAIL, WORK } from "./data";
+import { EMAIL, WORK, num, type SectionId } from "./data";
+
+/** The section number, printed in front of a sheet's heading. Numbers come from SECTIONS. */
+export function Folio({ id }: { id: SectionId }) {
+  return <span className="tm-folio">{num(id)}</span>;
+}
 
 /* ------------------------------------------------------------ nav */
 

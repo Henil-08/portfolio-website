@@ -1,6 +1,7 @@
 // The design doc, typed up on sticker stock. Same words as docs/identity/squared.md.
 import { SPEC } from "./doc";
 import { Tape } from "@/components/squared";
+import { Folio } from "./Parts";
 
 export default function Spec() {
   return (
@@ -10,6 +11,7 @@ export default function Spec() {
         <Tape kind="clear" className="tm-spec-tape-b" />
         <header>
           <h2 className="tm-h2" data-ledge="The spec">
+            <Folio id="spec" />
             The spec
           </h2>
           <p className="tm-lede">Everything above, written down. Also in the repo at docs/identity/squared.md.</p>

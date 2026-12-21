@@ -5,6 +5,7 @@
 // e.g. node scripts/shoot.mjs /tmp/shots/a "wait:16000|shot:spawn" 1280 800 "http://localhost:3100/?skip"
 // Shots land at <outPrefix>-<name>.jpg. Physics runs slow here (low fps): judge looks, not speed.
 // Env DPR (pixel ratio, default 1) and QUALITY (jpeg 0-100, default 72) for sharp exports.
+// Env REDUCE=1 sets prefers-reduced-motion: reduce before the page loads.
 // Env GPU=1 draws on the Mac's GPU (ANGLE Metal) instead of software GL: 60 fps instead of 1-2, so
 // window.__realtime physics and scripts/drive.js can really drive. Audio stays muted either way.
 // evalfile:path runs a file's JavaScript in the page (no "|" limits), e.g. evalfile:scripts/drive.js
@@ -131,6 +132,8 @@ try {
   await send("Emulation.setFocusEmulationEnabled", { enabled: true });
   await send("Emulation.setDeviceMetricsOverride", { width: +w, height: +h, deviceScaleFactor: +(process.env.DPR ?? 1), mobile: +w < 600 });
   if (+w < 600) await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+  // REDUCE=1: prefers-reduced-motion is set before the page loads, so the page reads it on mount
+  if (process.env.REDUCE === "1") await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   await send("Page.enable");
   await send("Page.navigate", { url });
   const vk = { KeyW: 87, KeyA: 65, KeyS: 83, KeyD: 68, Space: 32, Enter: 13, ShiftLeft: 16, KeyR: 82, ArrowUp: 38, ArrowLeft: 37, ArrowRight: 39 };

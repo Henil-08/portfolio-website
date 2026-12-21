@@ -6,24 +6,15 @@
 // Every part shown here is the real one from components/squared.
 import { useState } from "react";
 import { Button, CURL, CutMark, HOLLOW, HOOD, Paper, PathMark, PixelMark, StampMark, Sticker, Tape, Tuck, trace } from "@/components/squared";
-import { Commands, Log } from "./Parts";
+import { Commands, Folio, Log } from "./Parts";
+import { SECTIONS } from "./data";
+import Interactions from "./Interactions";
+import Screens from "./Screens";
+import VoiceSheet from "./Voice";
 import { CharacterSheet, ColourSheet, TypeSheet } from "./SheetsA";
 import { MotionSheet, PartsSheet, SurfaceSheet } from "./SheetsB";
 import Templates from "./Templates";
 import Spec from "./Spec";
-
-const TABS = [
-  ["idea", "Idea"],
-  ["mark", "Mark"],
-  ["tuck", "Tuck"],
-  ["colour", "Colour"],
-  ["type", "Type"],
-  ["surface", "Surface"],
-  ["motion", "Motion"],
-  ["parts", "Parts"],
-  ["templates", "Templates"],
-  ["spec", "Spec"],
-] as const;
 
 export default function Book({ now }: { now: number }) {
   return (
@@ -35,7 +26,7 @@ export default function Book({ now }: { now: number }) {
           <PixelMark size={24} blink={false} title="Top" />
         </a>
         <ul>
-          {TABS.map(([id, label]) => (
+          {SECTIONS.map(([id, label]) => (
             <li key={id}>
               <a href={`#${id}`}>{label}</a>
             </li>
@@ -48,16 +39,20 @@ export default function Book({ now }: { now: number }) {
       <CharacterSheet />
       <ColourSheet />
       <TypeSheet />
+      <VoiceSheet />
       <SurfaceSheet />
       <MotionSheet />
+      <Interactions now={now} />
       <PartsSheet now={now} />
+      <Screens now={now} />
 
       <Paper as="section" id="templates" stock="chip" tilt={0.3} className="tm-sheet tm-sec">
         <header className="tm-head">
           <h2 className="tm-h2" data-ledge="Templates">
+            <Folio id="templates" />
             At true size, shrunk to fit.
           </h2>
-          <p className="tm-lede">Built at real pixel sizes. Same paper, same rules, same one sticker.</p>
+          <p className="tm-lede">Where the identity goes outside the site. Built at real pixel sizes: same paper, same rules, same one sticker.</p>
         </header>
         <Templates />
       </Paper>
@@ -67,7 +62,7 @@ export default function Book({ now }: { now: number }) {
       <footer className="tm-end">
         <StampMark size={64} ink="patina-deep" />
         <p>
-          Squared, an option for Henil Gajjar&apos;s identity. Tuck stays. The paper is new.
+          Squared is Henil Gajjar&apos;s identity, chosen on 21 December 2026. The spec is docs/identity/squared.md; the parts are components/squared.
         </p>
       </footer>
     </main>
@@ -88,7 +83,10 @@ function Cover() {
           <span className="tm-crown" data-ledge="his own head" data-spawn aria-hidden />
         </div>
         <div className="tm-cover-copy">
-          <p className="tm-cover-kick">An identity for Henil Gajjar</p>
+          <p className="tm-cover-kick">
+            <Folio id="idea" />
+            Henil Gajjar&apos;s identity
+          </p>
           <h1 className="tm-cover-title" data-ledge="the title">
             Squared<span className="tm-dot" aria-hidden />
           </h1>
@@ -128,6 +126,7 @@ function MarkSheet() {
     <Paper as="section" id="mark" stock="squared" tilt={0.2} className="tm-sheet tm-sec">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="The mark">
+            <Folio id="mark" />
           The mark is his hood.
         </h2>
         <p className="tm-lede">Sixteen squares by sixteen. At favicon size it is the drawing, not a shrunk copy of one.</p>

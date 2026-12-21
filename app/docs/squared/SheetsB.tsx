@@ -3,7 +3,7 @@
 // Surfaces and textures, motion, and the components.
 import { useState } from "react";
 import { Button, Paper, PunchNumber, Sprite, Tape, TextLink, Timeline, Tooltip } from "@/components/squared";
-import { Ask, Card, CopyEmail, Press, SiteNav, ToastSample } from "./Parts";
+import { Ask, Card, CopyEmail, Folio, Press, SiteNav, ToastSample } from "./Parts";
 import { WORK } from "./data";
 
 /* ------------------------------------------------------------ surface */
@@ -34,6 +34,7 @@ export function SurfaceSheet() {
     <Paper as="section" id="surface" stock="card" tilt={-0.25} className="tm-sheet tm-sec">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="Surface">
+            <Folio id="surface" />
           Everything is a piece of paper.
         </h2>
         <p className="tm-lede">The grid is the squared paper, the spacing is counted in its squares, and every surface is a stock you could buy.</p>
@@ -128,6 +129,7 @@ export function MotionSheet() {
     <Paper as="section" id="motion" stock="squared" sheet className="tm-sheet tm-sec">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="Motion">
+            <Folio id="motion" />
           Pixels move in steps. Paper moves in arcs.
         </h2>
         <p className="tm-lede">Two physics on one page. Anything digital jumps a whole pixel at a time. Anything paper has weight, lifts, and casts a shadow.</p>
@@ -219,6 +221,7 @@ export function PartsSheet({ now }: { now: number }) {
     <Paper as="section" id="parts" stock="card" tilt={-0.25} className="tm-sheet tm-sec">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="Parts">
+            <Folio id="parts" />
           Parts, cut and printed.
         </h2>
         <p className="tm-lede">The components, live. Most of them are ledges; Tuck will stand on them.</p>

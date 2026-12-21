@@ -3,6 +3,7 @@
 // Tuck's sticker sheet, the paint chips, the type specimen.
 import { ANIM, Paper, PixelNumber, Sprite, Sticker, TUCK_NIGHT, Tape, VIEWS, contrast, type Cell } from "@/components/squared";
 import { DEEP, DOES, INKS, LINES, NEVER, NIGHT, TRAITS } from "./data";
+import { Folio } from "./Parts";
 
 /* ------------------------------------------------------------ props for the little stages */
 
@@ -19,7 +20,7 @@ const DOTS = (t: number): Cell[] => {
 const CHIP = (): Cell[] => grid(["kkkkkkkk", "kyyyyyyk", "kyrryrrk", "kyyyyyyk", "kkkkkkkk"], 7, -7);
 const CHADS = (t: number): Cell[] => Array.from({ length: 12 }, (_, i) => ({ x: ((i * 7 + 2) % 26) - 2, y: Math.floor((t * 12 + i * 9) % 30) - 8, k: ["r", "w", "y", "k"][i % 4] }));
 
-const STAGES = [
+export const STAGES = [
   { id: "hello", name: "Hello", say: "Morning.", steps: [{ anim: "wave", expr: "happy", dur: 2.4 }, { anim: "idle", dur: 1.6 }], props: GROUND },
   { id: "loading", name: "Loading", say: "Fetching. Don't watch.", steps: [{ anim: "carry", dur: 4 }], props: DOTS, over: CHIP },
   { id: "empty", name: "Empty", say: "Nothing here yet. I looked twice.", steps: [{ anim: "knock", dur: 1.4 }, { anim: "idle", expr: "down", dur: 1.4 }, { anim: "idle", expr: "flat", dur: 1.8 }], props: BOX },
@@ -70,6 +71,7 @@ export function CharacterSheet() {
     <Paper as="section" id="tuck" stock="sticker" tilt={-0.35} className="tm-sec tm-stickers">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="Tuck">
+            <Folio id="tuck" />
           Tuck, now on paper.
         </h2>
         <p className="tm-lede">Same pixels, same habits, new inks. In this world he&apos;s a die-cut sticker who peeled himself off the sheet and kept going.</p>
@@ -178,6 +180,7 @@ export function ColourSheet() {
     <Paper as="section" id="colour" stock="chip" tilt={0.3} className="tm-sheet tm-sec">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="Colour">
+            <Folio id="colour" />
           Three inks on card.
         </h2>
         <p className="tm-lede">Iron for words, patina for Tuck, rhodamine for the one thing you should press. Everything else is paper.</p>
@@ -264,6 +267,7 @@ export function TypeSheet() {
     <Paper as="section" id="type" stock="lined" sheet className="tm-sheet tm-sec">
       <header className="tm-head">
         <h2 className="tm-h2" data-ledge="Type">
+            <Folio id="type" />
           Printed, and not yet printed.
         </h2>
         <p className="tm-lede">Two faces for two states of a thing. If it&apos;s settled, it&apos;s Alegreya. If it&apos;s digital, live, or Tuck talking, it&apos;s Pixelify Sans.</p>
