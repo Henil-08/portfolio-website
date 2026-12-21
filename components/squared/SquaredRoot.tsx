@@ -13,7 +13,7 @@ export type SquaredRootProps = {
   as?: ElementType;
   className?: string;
   style?: CSSProperties;
-  /** extra attributes for the root, e.g. data-cursor */
+  /** extra data- attributes for the root */
   [data: `data-${string}`]: string | undefined;
 };
 

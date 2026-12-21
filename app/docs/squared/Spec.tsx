@@ -24,7 +24,7 @@ export default function Spec() {
                 <p key={p}>{p}</p>
               ))}
               {b.table ? (
-                <table>
+                <table className={b.wrap ? "tm-spec-t-wrap" : undefined}>
                   <thead>
                     <tr>
                       {b.table[0].map((c) => (

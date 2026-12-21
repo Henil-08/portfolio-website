@@ -41,6 +41,49 @@ The show is the moment one becomes the other. A number arrives as a 3 × 5 pixel
 - He has his own opinions and never speaks for Henil.
 - Canon lines: "Oh. You scrolled." · "Put me down. Politely." · "That number's real. I checked." · "I wasn't asleep." · "Mind the ink. It's wet." · "Nothing here yet. I looked twice."
 
+**The two voices side by side:**
+
+| | Henil | Tuck |
+| --- | --- | --- |
+| Who | Me. Headings, body, captions. | Tuck. Speech, UI states, the log. |
+| Face | Alegreya. Italic only for notes and captions. | Pixelify Sans, one line, never below 15px. |
+| Person | First person, sentence case. | His own. He never speaks for me. |
+| Length | Short sentences I'd say out loud. | A few words. Never a paragraph. |
+| Tone | Plain, with the real number. | Deadpan. No exclamation marks. |
+| Sounds like | "I took SQL validation from 50 hours to 11." | "That number's real. I checked." |
+| Never | Hype words, AI tells, em-dash flourishes. | Sparkles, hearts, pep talks. |
+
+**Write this, not that.** The number goes first, with its unit and what it counts. Every figure on the left is in `content/*.ts`.
+
+| Write | Not |
+| --- | --- |
+| SQL updates and validation, 50h to 11h. | Massively faster migrations. |
+| pass@1 from 17.3% to 44.9%. | Way better at Verilog. |
+| 180ms p95 TTFT. | Blazing-fast responses. |
+| Mentored 400+ students. | Passionate about teaching. |
+| Waters brought me back full time in January 2026. | Excited to announce my next chapter! |
+| Nothing here yet. I looked twice. (Tuck) | Oops! Nothing to see here! |
+
+### Rules
+
+Every screen is checked against these.
+
+| Code | Rule | What it means |
+| --- | --- | --- |
+| R01 | Pixels are live, paper is settled | A thing is one or the other at any moment. The change from one to the other is the show. |
+| R02 | One rhodamine per view | If two things on screen are pink, one of them is wrong. |
+| R03 | Units on claims | Every figure carries its unit and its label: 180ms p95 TTFT, never "fast". |
+| R04 | Real numbers only | Every figure comes from `content/*.ts`. Nothing rounded up, nothing typed in by hand. |
+| R05 | Tuck never rests on text | He lands where the space above is clear and steps off when words slide under him. |
+| R06 | Tuck is optional | Every job he does has a plain button that works without him. |
+| R07 | Whole cells | Pixel things sit at whole multiples and jump a cell at a time. Paper eases. |
+| R08 | Nothing fades in from nothing | It's printed, laid down, stamped or punched. |
+| R09 | Sentence case | No letter-spaced capitals, no tiny mono labels. |
+| R10 | Reachable | 44px targets, a visible focus ring, and no sideways scroll at 390. |
+
+- **Do:** put the number first, then what it counts. Say where it happened: Waters, Edlight, Hyperlab. Leave paper showing; most of a page is card. Use the deep tints for small coloured text. Let Tuck react and let Henil explain.
+- **Don't:** gradients, glow, glass or rounded blobs. Two pink things in one view. Availability, opinions or numbers Henil hasn't given. His photo or his phone number. Résumé facts turned into a theme.
+
 ## 4. Logo
 
 The logo is a **mark**: Tuck's hood on a 16 × 16 grid, showing the curled tip, the dark face hollow with two eye cells, and the scarf. It is not a name, not the letter h, and not a wordmark.
@@ -169,18 +212,35 @@ It is Tuck with everything else taken away, so the mark and the character are on
 | dry | 7s linear | Footprints fading |
 | blink | 120ms every 4s | The mark and Tuck |
 
-### Signature interactions
+### Interactions
 
-| Interaction | What happens |
-| --- | --- |
-| **Punch** | Numbers arrive as 3 × 5 pixel figures. On screen, their cells fall out like chads and the printed Alegreya 900 figure is underneath. |
-| **Sticker** | Tuck is a die-cut sticker with a one-cell white edge and a paper shadow. The shadow grows and softens when he's lifted or falling. |
-| **Footprints** | His boots leave iron prints that dry and fade over 7s. |
-| **Own head** | On the cover, the top of the giant cut mark is a ledge he lands on. Its cells line up exactly with the squared paper. |
-| **Press** | The one rhodamine button sinks 2px into the card and its edge disappears. |
-| **Tabs** | Index tabs are the nav. The current tab comes to the front and shares the sheet's stock. |
-| **Receipt** | Toasts slide up from the bottom edge as a receipt slip with a torn top, for 2.6s. |
-| **Walk it** | Tuck walks the timeline's long strip end to end, reading each chapter as he passes. |
+Every interaction has a code. The book's Interactions section shows each one live, in this order, using the real part from `components/squared`.
+
+| Code | Interaction | What happens |
+| --- | --- | --- |
+| I01 | Press button | The one rhodamine thing in a view. Pressed, it sinks into the card and its edge disappears; let go and it comes back with a small overshoot. |
+| I02 | Plain button | Sticker stock with an iron outline. Hover lifts it a pixel, pressing lays it flat. These two ask Tuck to do things. |
+| I03 | Line link | Text with a pixel underline: dashes at rest, solid on hover. The line button tightens its dashes instead. |
+| I04 | Index tabs | The nav. Hover pulls a tab up; the open page is the tab in front, in the same stock as the sheet. |
+| I05 | Punch number | Arrives as a 3 × 5 pixel figure. Once it's fully on screen, the cells fall out like chads and the print is underneath. |
+| I06 | Sticker, lift and drop | Hover lifts it, holding lifts it higher and tilts it, letting go lays it down on the nearest square. Space picks it up, arrows move it. |
+| I07 | Footprints | Tuck's boots print in iron. Each print is wet for a moment, then dries into the paper over 7 seconds. |
+| I08 | Receipt toast | Slides up from the bottom edge as a slip with a torn top, stays 2.6 seconds, and goes back down. Screen readers hear it once. |
+| I09 | Taped tooltip | A sticker note taped above the term. Opens on hover and on keyboard focus. |
+| I10 | Ask field | One line on lined paper. Tuck sits on the slip and thinks while you type. He never answers; I do. Send opens your mail app. |
+| I11 | Pick him up | Drag Tuck by the hood. He kicks, then drops onto the nearest clear floor. The button brings him here if he's wandered off. |
+| I12 | The mark, live | The pixel mark blinks every 4 seconds. Hover the cut mark and the scarf lifts off the card. |
+| I13 | Focus ring | A 3px rhodamine ring, 3px off the edge, on everything Tab can reach. The Ask line thickens instead. |
+| I14 | Cursor | The system cursor, always. A hand on things you can press, an I-beam in fields, an open hand over Tuck. Nothing follows the mouse. |
+| I15 | Timeline strip | Every strip of tape is a button. Pick one and it rises; its dates and what I did there open on the slip below. |
+| I16 | Walk it | Tuck walks the long strip end to end, leaving prints and reading each chapter out as he passes it. |
+
+Two more moments belong to Tuck rather than to a part:
+
+- **Own head:** on the cover and on the home screen (S01), the top of the giant cut mark is a ledge he lands on. Its cells line up exactly with the squared paper.
+- **Sticker:** Tuck himself is a die-cut sticker with a one-cell white edge and a paper shadow. The shadow grows and softens when he's lifted or falling.
+
+The codes are kept in one list (`app/docs/squared/data.ts`), which the book's sheet and its typed spec both read.
 
 ### Rules
 
@@ -269,16 +329,35 @@ Trace's career timeline, on squared paper:
 | Site favicon / tab | Pixel mark, patina on card, 16/32/48 |
 | App icon / apple-touch | Square mark on card (light) or on iron (dark), 180/192/512 |
 | Social avatar | Round crop of the square icon |
-| Home hero | The giant cut mark with Tuck on its head, the idea line, Tuck's controls |
-| Project page | Squared sheet: punch number, what I did, specs, stack, links |
+| Home | The giant cut mark with Tuck on its head, the idea line, Tuck's controls (S01) |
+| Project page | Squared sheet: punch number, what I did, specs, stack, links (S03) |
 | Link preview (OG) | 1200 × 630 card with mark, line, one punch number |
 | LinkedIn banner | 1584 × 396; keeps the left third clear for the profile photo |
 | Talk slide | 1920 × 1080 squared sheet, one punch number per slide |
-| Résumé header | Secondary lockup, role, contact line (email only, never the phone) |
+| Résumé header | Secondary lockup, role, contact line: email only, never the phone (S07) |
 
-Every template is drawn at true ratio in the book's Templates section. The finished files are in `public/brand/squared/`.
+The site's own screens (S01 to S07) are in the next section. The off-site templates (LinkedIn banner, link preview, talk slide) are drawn at true ratio in the book's Templates section. The finished files are in `public/brand/squared/`.
 
-## 13. Accessibility
+## 13. Screens
+
+The portfolio, screen by screen. These are the blueprints the real pages are built from (`docs/ROADMAP.md`). The book shows each one live in its Portfolio section, in a frame with its code, a note and a Replay.
+
+- Built only from `components/squared` parts, with real content from `content/*.ts`.
+- Every page sits on the chipboard desk under the index tabs: Work, About, Ask, with the pixel mark as the home tab.
+- Each frame is a CSS container, so a screen lays itself out for the width it's given. The same code shows the desktop layout in a wide frame and the phone layout on a phone. Below 760px, columns stack.
+- One rhodamine action per screen.
+
+| Code | Screen | Path | What's on it |
+| --- | --- | --- | --- |
+| S01 | Home | `/` | The giant cut mark with Tuck sitting on its head. A line with my name, role and city. The headline from `profile.oneLiner`. The idea line. One press button into the work, and Tuck's controls as line buttons (call, wave, nap). |
+| S02 | Work | `/work` | The picked projects as lined index cards with punch numbers (the number, then what it counts, in italic). Then everything else in `content/projects.ts` as a plain list: name, one line, the number with its label. |
+| S03 | Project page | `/work/[slug]` | One squared sheet: a breadcrumb back to Work, the punch number with its label, the name and one line, "What I did" (the project's points), and a side sheet with the specs table (every figure with its unit), the stack and the links. Tuck knocks on the number. |
+| S04 | About | `/about` | One line about how I work (from `profile.story`), the five numbers from `profile.stats` as punch numbers, and the full timeline with "Walk it with Tuck". |
+| S05 | Ask | `/ask` | One line on lined paper with a press button; Send opens mail to `profile.email`. Under it, "Copy my email" (receipt toast) and line links to GitHub, LinkedIn, Google Scholar, Hugging Face, Medium and the résumé. |
+| S06 | 404 | any unknown path | Tuck by a blank signpost ("I walked the whole page. Not here."), a heading from me, the way back as a press button, and the work as a plain one. |
+| S07 | Résumé header | the résumé, A4 | The secondary lockup, my role and company with the city, and one contact line: email only, never the phone. |
+
+## 14. Accessibility
 
 - Body text is iron on card (14.3:1). Small coloured text uses the deep tints, all above 5.7:1.
 - Rhodamine with iron is 4.0:1, so the press button's label is always 19px bold (large text, AA).
@@ -287,11 +366,12 @@ Every template is drawn at true ratio in the book's Templates section. The finis
 - Pixel type is never the only carrier of information you need.
 - Touch targets are at least 44px, measured. Small controls get an invisible extender, so nothing looks bigger than drawn.
 - Focus ring: 3px rhodamine (`--sq-focus`), offset 3px. The Ask field's underline thickens instead.
+- The cursor is the system's own. There is no custom cursor: a hand on things you can press, an I-beam in fields, an open hand over Tuck and a closed one while he's held.
 - No horizontal scroll at 390 or 768. Grids collapse to `minmax(0, 1fr)`, never bare `1fr`.
 
-## 14. Implementation
+## 15. Implementation
 
-Everything below is in `components/squared/` and imported from `@/components/squared`. The book at `/docs/squared` uses only these parts (the book's source still sits in `app/docs/tuck/mix/`; the old `/docs/tuck/mix` URL redirects here).
+Everything below is in `components/squared/` and imported from `@/components/squared`. The book at `/docs/squared` uses only these parts. Its source is `app/docs/squared/`; the old `/docs/tuck/mix` URL redirects there.
 
 ### Setup
 
@@ -318,6 +398,25 @@ import { SquaredRoot } from "@/components/squared";
 | `Paper`, `Tape`, `Sticker`, `Tabs`, `Button`, `Field`, `Toast`, `Tooltip`, `ProjectCard` | Surface and UI primitives |
 | `tuck/` | `Tuck.tsx` (engine), `control.ts` (command bus, log, position feed), `sprites.ts`, `draw.ts`, `Sprite.tsx` |
 
+### The book
+
+| File | What's in it |
+| --- | --- |
+| `layout.tsx`, `page.tsx` | The route: `SquaredRoot` plus `book.css`; the page passes `monthNow()` down |
+| `Book.tsx` | The tabs, the cover (01), the mark sheet (02), the templates and the footer |
+| `SheetsA.tsx` | Tuck (03), Colour (04), Type (05) |
+| `Voice.tsx` | Voice and rules (06) |
+| `SheetsB.tsx` | Surface (07), Motion (08), Parts (10) |
+| `Interactions.tsx` | The coded catalogue, I01 to I16 (09) |
+| `Screens.tsx` | The portfolio, S01 to S07 (11) |
+| `Templates.tsx` | Banner, link preview, talk slide at true size (12) |
+| `Spec.tsx`, `doc.ts` | This spec, typeset (13) |
+| `Parts.tsx` | Small live demos shared by the sheets (the press, the ask slip, the email toast, Tuck's commands) and `Folio`, the section number |
+| `data.ts` | The book's copy and lists: `SECTIONS` (tab order and numbers), work, Tuck's lines, inks, voice, rules, `INTERACTIONS`, `SCREENS` |
+| `book.css` | The book's layout only, prefixed `tm-`; every part's look is in `components/squared/squared.css` |
+
+Section numbers come from the order of `SECTIONS`, so moving a section renumbers the tabs and headings together.
+
 ### Main APIs
 
 - **Mark:** `<Mark variant="pixel" size={64} />`, `variant="cut" lift`, `variant="stamp" ink="iron" | "patina-deep" | "rhodamine"`. Pixel sizes round to whole cells; `blink` is on by default.
@@ -333,9 +432,9 @@ Known gaps: the stamp SVGs are clean (the wear is a CSS mask on the site), and t
 
 ### Not yet
 
-The live site still runs the old look. Its favicon and metadata are unchanged until the owner approves applying Squared.
+The old 3D site is gone (commit 5860ed4) and `/` is a holding page. The real pages are built from the screens above, in the order in `docs/ROADMAP.md`. The root layout still carries IBM Plex for the archived option pages under `/docs`, and the favicon and metadata are applied in the roadmap's foundation step.
 
-## 15. How we got here
+## 16. How we got here
 
 These were explored and rejected between 2026-12-20 and 2026-12-21. Kept here so nobody re-proposes them:
 

@@ -1,6 +1,9 @@
 // The written spec. Same content as docs/identity/squared.md, kept as data so the page can typeset it.
+// The rules, interactions and screens come from data.ts, the same lists the sheets above render.
+import { INTERACTIONS, RULES, SAY, SCREENS } from "./data";
 
-export type Block = { h: string; p?: string[]; li?: string[]; table?: string[][] };
+/** wrap: the table's first column may wrap (it holds sentences, not token names) */
+export type Block = { h: string; p?: string[]; li?: string[]; table?: string[][]; wrap?: boolean };
 
 export const SPEC: Block[] = [
   {
@@ -69,6 +72,13 @@ export const SPEC: Block[] = [
     li: ["Sentence case. No letter-spaced capitals.", "Pixelify never below 15px, never italic, never more than one line.", "Italic Alegreya is the pencil: notes and captions, never headings."],
   },
   {
+    h: "Voice and rules",
+    p: ["Henil writes in plain first person, sentence case, with real facts from content/*.ts. Tuck says a few deadpan words in Pixelify Sans and never speaks for Henil. No hype words, no AI tells, no em-dash flourishes, no exclamation marks."],
+    li: RULES.map(([t, b], i) => `R${String(i + 1).padStart(2, "0")} ${t}. ${b}`),
+    table: [["Write", "Not"], ...SAY.map(([y, n]) => [y, n])],
+    wrap: true,
+  },
+  {
     h: "Spacing and layout",
     li: [
       "One square = 24px. Spacing tokens: hair 4, nib 8, pinch 12, square 24, two 48, three 72, five 120.",
@@ -90,6 +100,11 @@ export const SPEC: Block[] = [
       ["--sq-dry-time", "7s linear", "Footprints fading"],
       ["--sq-blink-time, --sq-blink-every", "120ms every 4s", "The mark and Tuck"],
     ],
+  },
+  {
+    h: "Interactions",
+    p: ["Every interaction has a code, in the order the Interactions sheet shows them. Each is the real part from components/squared."],
+    table: [["Code", "Interaction", "What happens"], ...INTERACTIONS.map((i) => [i.code, i.name, i.note])],
   },
   {
     h: "Character rules",
@@ -117,6 +132,11 @@ export const SPEC: Block[] = [
       "Tooltip: a small sticker note, taped, above the term. Opens on hover and focus.",
       "Timeline: squared paper, one square per month, heavy line on each January, the story's chapters as index tabs, each role or degree a strip of tape cut to its months (patina for jobs, chipboard for leading and teaching, white label for degrees), a rhodamine pin for now. The long strip is a ledge Tuck walks end to end.",
     ],
+  },
+  {
+    h: "Screens",
+    p: ["The portfolio's screens, built only from components/squared and content/*.ts. Each is the blueprint for its page (docs/ROADMAP.md). A screen lays itself out for the width of its frame, so the book shows desktop and phone from the same code."],
+    table: [["Code", "Screen", "What's on it"], ...SCREENS.map((s) => [s.code, `${s.name} (${s.path})`, s.note])],
   },
   {
     h: "Accessibility",

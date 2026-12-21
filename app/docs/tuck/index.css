@@ -80,16 +80,6 @@
   margin-top: 10px;
   color: #888;
 }
-@media (pointer: fine) {
-  html.has-cursor .tu-root,
-  html.has-cursor .tu-root * {
-    cursor: auto !important;
-  }
-  html.has-cursor .tu-root a,
-  html.has-cursor .tu-root a * {
-    cursor: pointer !important;
-  }
-}
 @media (max-width: 900px) {
   .tu-root {
     padding: 48px 20px;

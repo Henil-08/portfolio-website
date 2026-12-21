@@ -5,13 +5,13 @@ import "./index.css";
 // Three worlds for the same identity: Tuck, a new palette, a mark (not a name), Trace's timeline.
 const OPTIONS = [
   { n: "1", name: "Paper", href: "/docs/tuck/paper", line: "Tuck as a cut-paper puppet in a hand-made zine.", how: "Baltic blue · Gum pink · stencil type", img: "/tuck/paper.webp" },
-  { n: "2", name: "Squared", href: "/docs/tuck/mix", line: "Pixel Tuck as a sticker living on real paper.", how: "Patina · Rhodamine · Alegreya + pixel", img: "/tuck/mix.webp" },
+  { n: "2", name: "Squared", href: "/docs/squared", line: "Pixel Tuck as a sticker living on real paper.", how: "Patina · Rhodamine · Alegreya + pixel", img: "/tuck/mix.webp" },
   { n: "3", name: "Pixel", href: "/docs/tuck/pixel", line: "Tuck's pixel world, done properly, on one grid.", how: "Iris · Lamp · Tiny5 + Fraunces", img: "/tuck/pixel.webp" },
 ];
 
 export default function TuckIndex() {
   return (
-    <main className="tu-root" data-cursor="none">
+    <main className="tu-root">
       <header>
         <h1>Tuck, three ways</h1>
         <p>Same character, a hood mark instead of a name, Trace&apos;s timeline, a new palette each. Each one has a written spec in docs/identity.</p>

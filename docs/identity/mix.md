@@ -2,8 +2,7 @@
 
 > **Superseded.** This was the option write-up. The final spec is [squared.md](squared.md), and the live book is now `/docs/squared`. Kept as history.
 
-Identity option `mix` for Henil Gajjar. Live book: `/docs/tuck/mix` (code in `app/docs/tuck/mix/`).
-The page's Spec section and this file carry the same words; the page typesets `app/docs/tuck/mix/doc.ts`.
+Identity option `mix` for Henil Gajjar. It was live at `/docs/tuck/mix` (now a redirect to `/docs/squared`; the code moved to `app/docs/squared/`).
 
 > My work is putting exact things in messy places. Pipelines over 20M records. Models inside a chip test. So here, a pixel creature lives on real paper.
 
