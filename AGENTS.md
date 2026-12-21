@@ -6,7 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Brand
 
-The identity is **Squared**: docs/BRAND.md points to the spec (docs/identity/squared.md), the live reference (/docs/squared) and the system code (components/squared/). Read it before touching any screen. Work order and status are in docs/ROADMAP.md. Record every new owner approval in BRAND.md's decision log.
+The identity is **Squared**: docs/BRAND.md points to the spec (docs/identity/squared.md), the live reference (/docs/squared) and the system code (components/squared/). Read it before touching any screen. The site is being rebuilt from scratch in Squared: work order and status are in docs/ROADMAP.md. Record every new owner approval in BRAND.md's decision log.
 
 # Browser & resource rules
 - Only launch a browser when you actually need to verify UI. Prefer unit tests,

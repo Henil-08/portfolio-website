@@ -11,12 +11,13 @@ In one line: Tuck, a pixel creature, lives on real paper. Live things are pixels
 The logo is Tuck's hood as a mark, and the inks are iron, patina and rhodamine on card.
 
 The previous identity (Datasheet) and its 3D world notes are archived in
-[docs/archive/BRAND-datasheet.md](archive/BRAND-datasheet.md).
+[docs/archive/BRAND-datasheet.md](archive/BRAND-datasheet.md). The 3D site itself was deleted on 2026-12-21. Log rows older than that describe code that is now only in git history (before 5860ed4).
 
 ## Decision log (owner approvals, newest first)
 
 | Date | Decision |
 |---|---|
+| 2026-12-21 | Owner: delete the old 3D site and start from scratch, with a new roadmap. Finalise /docs/squared as the identity document that lives in the repo, using the old Datasheet language page (/docs/brand/system) as the model for its structure, plus Squared's own parts. Done: 3D site, its URLs (/docs/brand/*, /lab/*, /resume), APIs and assets deleted (5860ed4). `/` is a holding page. New docs/ROADMAP.md. The archived identity options under /docs stay. |
 | 2026-12-21 | **Owner chose Squared** (/docs/tuck/mix) as the identity: "I freaking loved squared. Let's go with it." In Squared, Tuck is a pixel sticker on real paper. The mark is the hood, which works as pixels, as cut paper and as a stamp. The palette is Card / Sticker / Chipboard / Iron / Patina / Rhodamine, set in Alegreya + Pixelify Sans. The timeline is squared paper with taped spans. This supersedes the Datasheet identity and the 2026-12-20 option rounds. Finalised the same day: system in components/squared (b18a291), assets in public/brand/squared (fe58fea), book at /docs/squared. |
 | 2026-12-21 | Owner picked the pieces to keep. **Tuck** is the character, recoloured. The palette is new; Tuck's old one is rejected. The logo is a **mark, not his name**. The timeline is **Trace's career timeline**. He liked the Zine craft and palette, Dot's mascot and the Dot and Trace palettes. Three worlds are built for him to choose from on /docs/tuck: Paper, Squared (paper + pixel) and Pixel. Each has a hood mark and a written spec in docs/identity/{paper,mix,pixel}.md. |
 | 2026-12-20 | Fresh identity, not route B. The owner liked design language A **Dot** (/docs/language) and B **Margin** (/docs/languages/margin), plus the timeline from the old Trace language. All three are parked, not chosen. He rejected Scope, Cub, the /docs/identity face-based routes and the six /docs/feel home-page prototypes ("I wanted language options, not websites"). Five new language systems are up for review on /docs/languages: Glint, Bitling, Crease, Aura and Pace. |
