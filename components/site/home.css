@@ -51,7 +51,7 @@
 
 /* Who (the name, the biggest type on the site), what (role), where (company and city, set apart
    by space). Then two columns of about the same height, so no corner is left empty: the pitch with
-   the press button, and the index of what's below. */
+   the press button, and the numbers. */
 .sq .hero {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -122,100 +122,42 @@
   margin-top: 6px;
 }
 
-.sq .hero-ix {
+/* the numbers: a two-column grid of big pixel figures, each with what it counts under it (the
+   label comes first in the markup, as the term, and is laid under its number) */
+.sq .hero-nums {
   grid-area: ix;
   align-self: start;
-}
-
-.sq .hero-ix-h {
-  font-weight: 700;
-  font-size: 19px;
-  line-height: 1.2;
-  margin-bottom: 10px;
-}
-
-.sq .hero-ix ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 24px;
   margin: 0;
-  padding: 0;
-  list-style: none;
+}
+
+.sq .hero-num {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 14px;
   border-top: 2px solid var(--sq-ink);
 }
 
-.sq .hero-ix li {
-  border-bottom: 1px solid rgba(var(--sq-shade), 0.14);
+.sq .hero-num dd {
+  margin: 0;
 }
 
-/* each row is one link: the whole row is the hit area, the section's name is underlined like every
-   link on the site, and hovering lifts the row onto a slip of sticker stock */
-.sq .hero-ix-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-  min-height: 58px;
-  padding: 8px 12px;
-  margin-inline: -12px;
-  color: var(--sq-ink);
-  text-decoration: none;
-  border-radius: var(--sq-r-button);
-  transition:
-    background-color var(--sq-lift-time) var(--sq-lift),
-    box-shadow var(--sq-lift-time) var(--sq-lift);
+.sq .hero-num .sq-punch {
+  height: 30px;
 }
 
-.sq .hero-ix-row:hover {
-  background-color: var(--sq-stock);
-  box-shadow: var(--sq-laid);
+.sq .hero-num .sq-punch-ink {
+  font-size: 42px;
 }
 
-.sq .hero-ix-text {
-  display: grid;
-  gap: 2px;
-  justify-items: start;
-  min-width: 0;
-}
-
-.sq .hero-ix-name {
-  font-weight: 700;
-  font-size: 22px;
-  line-height: 1.2;
-  color: var(--sq-accent-text);
-  background: linear-gradient(90deg, var(--sq-accent-text) 50%, transparent 50%) 0 100% / 4px 2px repeat-x;
-  padding-bottom: 2px;
-}
-
-.sq .hero-ix-row:hover .hero-ix-name {
-  background-image: linear-gradient(var(--sq-accent-text), var(--sq-accent-text));
-}
-
-.sq .hero-ix-hint {
-  font-style: italic;
+.sq .hero-num-label {
   font-size: 15px;
   line-height: 1.35;
   color: var(--sq-ink-2);
-  overflow-wrap: anywhere;
-}
-
-.sq .hero-ix-count {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-}
-
-.sq .hero-ix-count .sq-punch {
-  height: 25px;
-}
-
-.sq .hero-ix-count .sq-punch-ink {
-  font-size: 34px;
-}
-
-.sq .hero-ix-unit {
-  font-style: italic;
-  font-size: 15px;
-  line-height: 1;
-  color: var(--sq-ink-2);
-  min-width: 6ch;
 }
 
 /* ------------------------------------------------------------ projects deck (S02) */
@@ -249,8 +191,8 @@
   position: relative;
   z-index: 3;
   display: grid;
-  gap: 6px;
-  padding-top: 20px;
+  gap: 4px;
+  padding-top: 16px;
 }
 
 .sq .dk-tab {
@@ -258,8 +200,8 @@
   grid-template-columns: 10px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
-  min-height: 44px;
-  padding: 11px 16px 11px 14px;
+  min-height: 40px;
+  padding: 9px 16px 9px 14px;
   font-family: var(--sq-print);
   font-weight: 600;
   font-size: 16px;
@@ -351,6 +293,8 @@
   background-size: 200px;
   box-shadow: var(--sq-lifted);
   visibility: hidden;
+  /* shorter sheets sit centered on the stage the tallest one sets */
+  justify-content: center;
 }
 
 .sq .dk-sheet[data-on] {
@@ -440,12 +384,29 @@
   white-space: nowrap;
 }
 
+/* the face: what it is on the left, what it looks like on the right (its specs when there's no
+   picture). Every sheet shares one stage, so the frame keeps one shape and nothing jumps. */
+.sq .dk-face {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 28px 44px;
+  width: 100%;
+}
+
+.sq .dk-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
 /* the name is the largest type on the sheet */
 .sq .dk-name {
   margin-top: 20px;
   max-width: 20em;
   font-weight: 800;
-  font-size: clamp(28px, 3.4cqi, 42px);
+  font-size: clamp(26px, 2.7cqi, 36px);
   line-height: 1.08;
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -466,8 +427,159 @@
   color: var(--sq-accent-text);
 }
 
-.sq .dk-more {
-  margin-top: 22px;
+.sq .dk-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  margin-top: 24px;
+}
+
+/* GitHub is the one dark button on a sheet: ink, with its mark, so it's found first */
+.sq .dk-gh {
+  gap: 10px;
+  background: var(--sq-ink);
+  color: var(--sq-stock);
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.45),
+    0 5px 8px -2px rgba(22, 29, 51, 0.25);
+}
+
+.sq .dk-gh:hover {
+  translate: 0 -1px;
+}
+
+.sq .dk-gh:active {
+  translate: 0 3px;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+.sq .dk-gh-mark {
+  flex: none;
+}
+
+
+/* a screenshot, pinned flat to the sheet in a white mount; click for full size */
+.sq .dk-shot {
+  margin: 0;
+  min-width: 0;
+}
+
+.sq .dk-shot-frame {
+  display: block;
+  aspect-ratio: 3 / 2;
+  padding: 8px;
+  background: #fff;
+  box-shadow: var(--sq-laid);
+  rotate: 0.5deg;
+  transition: rotate var(--sq-lift-time) var(--sq-lift), box-shadow var(--sq-lift-time) var(--sq-lift);
+  cursor: zoom-in;
+}
+
+.sq .dk-shot-frame:hover {
+  rotate: 0deg;
+  box-shadow: var(--sq-lifted);
+}
+
+.sq .dk-shot-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sq .dk-shot-cap {
+  margin-top: 12px;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--sq-ink-2);
+}
+
+.sq .dk-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sq .dk-thumb {
+  width: 66px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  overflow: hidden;
+  opacity: 0.6;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(var(--sq-shade), 0.2);
+  transition: opacity var(--sq-lift-time) var(--sq-lift);
+}
+
+.sq .dk-thumb:hover {
+  opacity: 0.9;
+}
+
+.sq .dk-thumb[aria-pressed="true"] {
+  opacity: 1;
+  outline: 2px solid var(--sq-ink);
+  outline-offset: 2px;
+}
+
+.sq .dk-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+/* emoji the model made, laid on the paper like stickers */
+.sq .dk-stickers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sq .dk-stickers li {
+  rotate: -3deg;
+  filter: drop-shadow(0 2px 2px rgba(22, 29, 51, 0.2));
+}
+
+.sq .dk-stickers li:nth-child(2n) {
+  rotate: 2.5deg;
+}
+
+.sq .dk-stickers li:nth-child(3n) {
+  rotate: -1deg;
+}
+
+.sq .dk-stickers img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* no pictures in the repo: what I did takes the right side, and Details holds the numbers */
+.sq .dk-face-did {
+  align-self: center;
+  padding-top: 14px;
+  border-top: 2px solid var(--sq-ink);
+}
+
+.sq .dk-face-did .dk-points {
+  font-size: 16px;
+}
+
+.sq .dk-story[data-solo] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+}
+
+.sq .dk-story[data-solo] .dk-side {
+  grid-column: 2;
 }
 
 .sq .dk-story {
@@ -841,7 +953,10 @@
     translate: 0 0;
     box-shadow: 0 -3px 6px -3px rgba(var(--sq-shade), 0.3);
   }
-  /* one line per tab, so all five read as a row of chips; the full name is on the sheet */
+  .sq .dk-face {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* one line per tab, so they read as a row of chips; the full name is on the sheet */
   .sq .dk-tab-name {
     display: block;
     min-width: 0;
@@ -871,6 +986,9 @@
   .sq .hero-where,
   .sq .hero-idea {
     font-size: 18px;
+  }
+  .sq .hero-nums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .sq .dk-sheet {
     padding: 24px 20px 28px;

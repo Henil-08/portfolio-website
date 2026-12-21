@@ -19,9 +19,9 @@ export default function NotFound() {
         <h1 className="site-h1" data-ledge="Nothing at this address">
           Nothing at this address.
         </h1>
-        <p className="site-lede">The link may be old. Everything I&apos;ve built is on the start page now.</p>
+        <p className="site-lede">This link is old. Everything is on one page now.</p>
         <div className="site-ctas">
-          <Button href="/">Back to the start</Button>
+          <Button href="/">Home</Button>
           <Button kind="plain" href="/#projects">
             See my projects
           </Button>

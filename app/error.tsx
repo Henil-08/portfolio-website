@@ -22,7 +22,7 @@ export default function Error({ error, unstable_retry }: { error: Error & { dige
         <h1 className="site-h1" data-ledge="Something broke">
           Something broke on my end.
         </h1>
-        <p className="site-lede">Try again. If it keeps happening, the start page still works.</p>
+        <p className="site-lede">Try again, or go back to the home page.</p>
         <div className="site-ctas">
           <Button onClick={() => unstable_retry()}>Try again</Button>
           <Button kind="plain" href="/">

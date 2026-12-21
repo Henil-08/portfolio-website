@@ -21,7 +21,7 @@ export function CiteTotal({ total, cell = 10 }: { total: number | null; cell?: n
         </p>
       )}
       <p className="rs-total-note">
-        {total === null ? "Citation counts are on " : "Counted by OpenAlex, refreshed daily. Google Scholar counts a little differently: see "}
+        {total === null ? "Citation counts are on " : "From OpenAlex, updated daily. Google Scholar counts a bit differently: "}
         <TextLink href={profile.links.scholar}>my Google Scholar profile</TextLink>.
       </p>
     </div>

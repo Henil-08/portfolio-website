@@ -1,25 +1,25 @@
 "use client";
 
-// Projects (S02): a deck of sheets on one compact stage, one project at a time. The skim layer is
-// on every sheet at once: the number and what it counts, the name, one line, the stack. "Read the
-// story" opens the rest in place (what I did, the specs, the links, a line to write to me), and it
-// stays open as you flip, so a reader who wants depth can read every story without scrolling far.
+// Projects (S02): a deck of sheets on one compact stage, one project at a time. Each sheet's face
+// has the number and what it counts, the name, one line, the stack, the GitHub button and the
+// project's own screenshots from its repo (or its specs, when the repo has none). "Details" opens
+// what I did in place, and it stays open as you flip.
 // Flip with the tabs (which also show the ones you've seen), Previous and Next, the arrow keys
 // while the deck is on screen, or a swipe. A flip is a quick paper move (200ms); under reduced
 // motion the sheet is simply swapped. /#<slug> opens that project.
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { Paper, PunchNumber, TextLink, reduced, tuck } from "@/components/squared";
+import { Paper, PunchNumber, reduced, tuck } from "@/components/squared";
 import { profile } from "@/content/profile";
-import { projects } from "@/content/projects";
+import { projects, type Project } from "@/content/projects";
 import { nudge } from "./nudge";
 import { Heading, NextUp, SectionHead } from "./Section";
 import "./home.css";
 
 const N = projects.length;
 const FLIP_MS = 200;
-// Tuck's lines while you flip, in his own voice
+// Tuck, now and then while you flip
 const NUMBER_LINE = "That number's real. I checked.";
-const LINES = ["Mind the ink. It's wet.", "Flipped it. Gently.", "I read that one already."];
 
 type Props = {
   id?: string;
@@ -67,7 +67,7 @@ export default function Projects({ id, level = 2, next, deepLinks = false }: Pro
         if (flips.current === 1 && stage.current && innerWidth >= 900 && !reduced()) {
           const r = stage.current.getBoundingClientRect();
           tuck.goto(stage.current, r.right + scrollX - 90, "look");
-        } else if (flips.current % 2 === 0) nudge(p.headline ? NUMBER_LINE : LINES[(flips.current / 2) % LINES.length]);
+        } else if (flips.current % 4 === 0 && p.headline) nudge(NUMBER_LINE);
       }
     },
     [cur, deepLinks],
@@ -110,14 +110,6 @@ export default function Projects({ id, level = 2, next, deepLinks = false }: Pro
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  // on narrow screens the tabs are a sideways row: keep the open one in view (never scrolls the page)
-  useEffect(() => {
-    const t = tabs.current[cur];
-    const row = t?.parentElement;
-    if (!t || !row || row.scrollWidth <= row.clientWidth) return;
-    row.scrollTo({ left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
-  }, [cur]);
-
   // when the tabs run across the top (narrow screens) and scroll, keep the open one in sight; only
   // the strip moves, never the page
   useEffect(() => {
@@ -159,7 +151,7 @@ export default function Projects({ id, level = 2, next, deepLinks = false }: Pro
   return (
     <Paper as="section" stock="card" className="site-sheet sec dk-sec" id={id} aria-label="Projects">
       {deepLinks ? projects.map((p) => <span key={p.slug} id={p.slug} className="dk-anchor" aria-hidden />) : null}
-      <SectionHead level={level} title="Projects" lede="Things I've built, one sheet each. Open any of them for the whole story." />
+      <SectionHead level={level} title="Projects" lede="Things I've built." />
 
       <div className="dk" ref={deck}>
         <div className="dk-tabs" role="tablist" aria-label="Projects" aria-orientation="vertical" onKeyDown={onTabKey}>
@@ -180,7 +172,7 @@ export default function Projects({ id, level = 2, next, deepLinks = false }: Pro
               onClick={() => go(i)}
             >
               <span className="dk-tab-cell" aria-hidden />
-              <span className="dk-tab-name">{p.name}</span>
+              <span className="dk-tab-name">{p.short}</span>
               {seen.has(i) && i !== cur ? <span className="dk-sr">, seen</span> : null}
             </button>
           ))}
@@ -202,62 +194,64 @@ export default function Projects({ id, level = 2, next, deepLinks = false }: Pro
                   data-flip={on && leaving ? (dir > 0 ? "in-next" : "in-prev") : out ? (leaving!.dir > 0 ? "out-next" : "out-prev") : undefined}
                   inert={!on}
                 >
-                  <header className="dk-top">
-                    {p.headline ? (
-                      <div className="dk-num">
-                        <PunchNumber key={on ? `on-${shown}` : "off"} value={p.headline.value} cell={7} delay={250} />
-                        <p className="dk-num-label">{p.headline.label}</p>
-                      </div>
-                    ) : null}
-                    <p className="dk-count">
-                      {i + 1} of {N}
-                    </p>
-                  </header>
-                  <Heading level={level + 1} className="dk-name">{p.name}</Heading>
-                  <p className="dk-line">{p.line}</p>
-                  <ul className="sq-tags dk-stack" aria-label="Stack">
-                    {p.tags.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                  <button type="button" className="sq-btn sq-btn-plain dk-more" aria-expanded={open} aria-controls={`dk-story-${p.slug}`} onClick={() => setOpen((o) => !o)}>
-                    <span>{open ? "Close the story" : "Read the story"}</span>
-                  </button>
-                  <div className="dk-story" id={`dk-story-${p.slug}`} hidden={!open}>
-                    <div className="dk-did">
-                      <Heading level={level + 2} className="dk-h">What I did</Heading>
-                      <ul className="dk-points">
-                        {p.points.map((x) => (
-                          <li key={x}>{x}.</li>
+                  <div className="dk-face" data-shots={p.shots ? "1" : undefined}>
+                    <div className="dk-text">
+                      <header className="dk-top">
+                        {p.headline ? (
+                          <div className="dk-num">
+                            <PunchNumber key={on ? `on-${shown}` : "off"} value={p.headline.value} cell={7} delay={250} />
+                            <p className="dk-num-label">{p.headline.label}</p>
+                          </div>
+                        ) : null}
+                        <p className="dk-count">
+                          {i + 1} of {N}
+                        </p>
+                      </header>
+                      <Heading level={level + 1} className="dk-name">{p.name}</Heading>
+                      <p className="dk-line">{p.line}</p>
+                      <ul className="sq-tags dk-stack" aria-label="Stack">
+                        {p.tags.map((t) => (
+                          <li key={t}>{t}</li>
                         ))}
                       </ul>
+                      <div className="dk-acts">
+                        {p.repo ? (
+                          <a className="sq-btn dk-gh" href={p.repo} target="_blank" rel="noopener noreferrer">
+                            <GitHubMark />
+                            <span>GitHub</span>
+                          </a>
+                        ) : null}
+                        {p.links.map((l) => (
+                          <a key={l.href} className="sq-btn sq-btn-plain" href={l.href} target="_blank" rel="noopener noreferrer">
+                            <span>{l.label} ↗</span>
+                          </a>
+                        ))}
+                        <button type="button" className="sq-btn sq-btn-line dk-more" aria-expanded={open} aria-controls={`dk-story-${p.slug}`} onClick={() => setOpen((o) => !o)}>
+                          <span>{open ? "Hide details" : "Details"}</span>
+                        </button>
+                      </div>
                     </div>
+                    {p.shots ? (
+                      <Shots p={p} />
+                    ) : (
+                      <div className="dk-face-did">
+                        <Heading level={level + 2} className="dk-h">What I did</Heading>
+                        <Points points={p.points} />
+                      </div>
+                    )}
+                  </div>
+                  <div className="dk-story" id={`dk-story-${p.slug}`} hidden={!open} data-solo={p.shots ? undefined : "1"}>
+                    {p.shots ? (
+                      <div className="dk-did">
+                        <Heading level={level + 2} className="dk-h">What I did</Heading>
+                        <Points points={p.points} />
+                      </div>
+                    ) : null}
                     <div className="dk-side">
-                      <Heading level={level + 2} className="dk-h">Specs</Heading>
-                      <table className="dk-specs">
-                        <tbody>
-                          {p.specs.map(([k, v]) => (
-                            <tr key={k}>
-                              <th scope="row">{k}</th>
-                              <td>{v}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                      {p.links.length ? (
-                        <>
-                          <Heading level={level + 2} className="dk-h">Links</Heading>
-                          <ul className="sq-tags dk-links">
-                            {p.links.map((l) => (
-                              <li key={l.href}>
-                                <TextLink href={l.href}>{l.label}</TextLink>
-                              </li>
-                            ))}
-                          </ul>
-                        </>
-                      ) : null}
+                      <Heading level={level + 2} className="dk-h">Numbers</Heading>
+                      <Specs specs={p.specs} />
                       <a className="sq-btn sq-btn-line dk-write" href={mail(p.name)}>
-                        <span>Write to me about this</span>
+                        <span>Ask me about it</span>
                       </a>
                     </div>
                   </div>
@@ -285,5 +279,77 @@ export default function Projects({ id, level = 2, next, deepLinks = false }: Pro
 
       {next ? <NextUp href={next.href} label={next.label} /> : null}
     </Paper>
+  );
+}
+
+function Points({ points }: { points: string[] }) {
+  return (
+    <ul className="dk-points">
+      {points.map((x) => (
+        <li key={x}>{x}.</li>
+      ))}
+    </ul>
+  );
+}
+
+function Specs({ specs, className = "" }: { specs: Project["specs"]; className?: string }) {
+  return (
+    <table className={`dk-specs ${className}`}>
+      <tbody>
+        {specs.map(([k, v]) => (
+          <tr key={k}>
+            <th scope="row">{k}</th>
+            <td>{v}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** The project's pictures from its repo: one screenshot at a time with a row of thumbnails, or, for
+ * emoji, a few of them laid on the paper. A click on a screenshot opens it full size. */
+function Shots({ p }: { p: Project }) {
+  const [i, setI] = useState(0);
+  const shots = p.shots!;
+  if (p.shotStyle === "sticker")
+    return (
+      <ul className="dk-stickers" aria-label={`Made with ${p.name}`}>
+        {shots.map((s) => (
+          <li key={s.src}>
+            <Image src={s.src} alt={s.alt} width={s.w} height={s.h} sizes="120px" />
+          </li>
+        ))}
+      </ul>
+    );
+  const s = shots[i];
+  return (
+    <figure className="dk-shot">
+      <a className="dk-shot-frame" href={s.src} target="_blank" rel="noopener noreferrer" aria-label={`${s.alt}, full size`}>
+        <Image key={s.src} src={s.src} alt={s.alt} width={s.w} height={s.h} sizes="(max-width: 860px) 90vw, 480px" />
+      </a>
+      <figcaption className="dk-shot-cap">{s.alt}</figcaption>
+      {shots.length > 1 ? (
+        <div className="dk-thumbs" role="group" aria-label="Screenshots">
+          {shots.map((t, k) => (
+            <button key={t.src} type="button" className="dk-thumb" aria-pressed={k === i} aria-label={t.alt} onClick={() => setI(k)}>
+              <Image src={t.src} alt="" width={t.w} height={t.h} sizes="80px" />
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </figure>
+  );
+}
+
+/** GitHub's mark, so the button reads at a glance. */
+function GitHubMark() {
+  return (
+    <svg className="dk-gh-mark" viewBox="0 0 16 16" width="18" height="18" aria-hidden focusable="false">
+      <path
+        fill="currentColor"
+        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+      />
+    </svg>
   );
 }

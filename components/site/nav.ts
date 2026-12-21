@@ -1,5 +1,5 @@
-// The site is one page. Its sections, in order: each is an index tab in the nav and a row in the
-// hero's "What's below". The mark is the home tab and goes back to the top.
+// The site is one page. Its sections, in order: each is an index tab in the nav. The mark is the
+// home tab and goes back to the top.
 export const SECTIONS = [
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },

@@ -5,7 +5,6 @@
 // the same rows the book shows. Counts come in as props (live from OpenAlex via research-data.ts).
 import { useState } from "react";
 import { Paper } from "@/components/squared";
-import { patents } from "@/content/publications";
 import { CiteTotal, PaperList, PatentList, type Research } from "./Research";
 import { Heading, NextUp, SectionHead } from "./Section";
 import "./home.css";
@@ -17,7 +16,7 @@ export default function ResearchSection({ research, id, level = 2, next }: { res
     <Paper as="section" stock="card" className="site-sheet sec rsx" id={id} aria-label="Research">
       <div className="rsx-grid">
         <div className="rsx-side">
-          <SectionHead level={level} title="Research" lede="What I've published, what's still under review, and my patents." />
+          <SectionHead level={level} title="Research" lede="Papers and patents." />
           <CiteTotal total={total} cell={8} />
         </div>
         <div className="rsx-main">
@@ -30,7 +29,7 @@ export default function ResearchSection({ research, id, level = 2, next }: { res
             </>
           ) : null}
           <button type="button" className="sq-btn sq-btn-plain rsx-more" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-            <span>{open ? "Just the titles" : patents.length ? `Authors, links and my ${patents.length} patents` : "Authors and links"}</span>
+            <span>{open ? "Show less" : "Show authors, links and patents"}</span>
           </button>
         </div>
       </div>

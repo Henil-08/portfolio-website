@@ -44,14 +44,14 @@ export default function Contact({ id, level = 2, top }: { id?: string; level?: n
   const mail = `mailto:${profile.email}`;
   return (
     <Paper as="section" stock="lined" className="site-sheet sec ct" id={id} aria-label="Contact">
-      <SectionHead level={level} title="Contact" lede="Write to me about anything on this page." />
+      <SectionHead level={level} title="Contact" lede="Email works best." />
       <p className="ct-mail" ref={ref}>
         <a className="sq-link" href={mail}>
           {profile.email}
         </a>
       </p>
       <div className="site-ctas ct-ctas">
-        <Button href={mail}>Write to me</Button>
+        <Button href={mail}>Email me</Button>
         <CopyEmail />
       </div>
       <ul className="sq-tags ct-links" aria-label="Elsewhere">
