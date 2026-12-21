@@ -2,17 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import "./index.css";
 
-// Design languages. Dot and Margin are parked (liked); the five below are new.
+// Identities. The four character-led ones are current; Dot and Margin are parked.
 const PARKED = [
   { id: "A", name: "Dot", href: "/docs/language", line: "Calm surface, one live thing.", note: "parked · mascot", img: "/languages/dot.webp" },
   { id: "B", name: "Margin", href: "/docs/languages/margin", line: "Show your working.", note: "parked", img: "/languages/margin.webp" },
 ];
 const LANGS = [
-  { id: "1", name: "Glint", href: "/docs/languages/glint", line: "Quiet surfaces. One light. Every edge exact.", note: "Mona Sans · lamp gold · dark first", img: "/languages/glint.webp" },
-  { id: "2", name: "Bitling", href: "/docs/languages/bitling", line: "Pixels until you look closer.", note: "Bitcount · cobalt · mascot: Bit", img: "/languages/bitling.webp" },
-  { id: "3", name: "Crease", href: "/docs/languages/crease", line: "One sheet. Exact folds. Colour on the inside.", note: "Archivo wide · jade", img: "/languages/crease.webp" },
-  { id: "4", name: "Aura", href: "/docs/languages/aura", line: "Calm on the surface. Alive underneath.", note: "Hanken Grotesk · four moods of light", img: "/languages/aura.webp" },
-  { id: "5", name: "Pace", href: "/docs/languages/pace", line: "Quiet at rest. Quick when you move.", note: "Anybody italic · surge pink", img: "/languages/pace.webp" },
+  { id: "1", name: "Rook", href: "/docs/languages/crow", line: "A crow who keeps the shiny things. He stole the dot off the i.", note: "picture book · Gloock · persimmon", img: "/languages/crow.webp" },
+  { id: "2", name: "Mox", href: "/docs/languages/octo", line: "An octopus who signs my name, grabs your cursor and keeps the work.", note: "deep water · Caprasimo · coral", img: "/languages/octo.webp" },
+  { id: "3", name: "Tuck", href: "/docs/languages/pal", line: "A pixel pet who lives on the page, carries numbers and naps.", note: "field guide · pixel capitals · ember", img: "/languages/pal.webp" },
+  { id: "4", name: "Zine", href: "/docs/languages/zine", line: "Cut paper, tape and stamps, with a paper character on pins.", note: "riso zine · stop-motion", img: "/languages/zine.webp" },
 ];
 
 type Lang = (typeof LANGS)[number];
@@ -40,7 +39,7 @@ export default function Languages() {
     <main className="li-root" data-cursor="none">
       <header>
         <h1>Design languages</h1>
-        <p>Five new identity systems, each with the same sections as Dot: idea, logo, colour, type, layout, motion, components and templates. Open one, play with it, and flip its theme in the sidebar.</p>
+        <p>Four identities, each built around a character and shown in its own format. Each one covers the character, logo, colour, type, motion, components and templates. Open one and play with it: they react to you.</p>
       </header>
       <div className="li-grid">
         {LANGS.map((l, i) => (
