@@ -510,8 +510,8 @@ Spec: docs/identity/squared.md. Live reference: /docs/squared. Decision: docs/BR
 
 - [x] Identity chosen: Squared (/docs/tuck/mix), after the rounds listed in the spec's "How we got here".
 - [x] Final spec written; BRAND.md now points at Squared; the Datasheet spec is archived in docs/archive/.
-- [ ] System extracted to components/squared/ (tokens, fonts, Mark, Tuck, PunchNumber, Timeline, paper primitives). The book uses it.
-- [ ] Fixes: Tuck never covers text, template clipping, dark grain, reduced motion, mobile, keyboard focus.
-- [ ] Brand assets exported to public/brand/squared/ by scripts/brand/squared-assets.mjs.
+- [x] (b18a291) System extracted to components/squared/ (tokens, fonts, Mark, Tuck, PunchNumber, Timeline, paper primitives). The book uses it.
+- [x] (b18a291) Fixes: Tuck never covers text, template clipping, dark grain, reduced motion, mobile, keyboard focus.
+- [x] (fe58fea) Brand assets exported to public/brand/squared/ by scripts/brand/squared-assets.mjs.
 - [ ] Next: apply Squared to the real site (home, work, project pages, about, contact), with favicon and metadata. This needs the owner's go-ahead.
 

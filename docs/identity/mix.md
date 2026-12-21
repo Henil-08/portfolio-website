@@ -1,5 +1,7 @@
 # Squared: Tuck on paper and pixels
 
+> **Superseded.** This was the option write-up. The final spec is [squared.md](squared.md), and the live book is now `/docs/squared`. Kept as history.
+
 Identity option `mix` for Henil Gajjar. Live book: `/docs/tuck/mix` (code in `app/docs/tuck/mix/`).
 The page's Spec section and this file carry the same words; the page typesets `app/docs/tuck/mix/doc.ts`.
 

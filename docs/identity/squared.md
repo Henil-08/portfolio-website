@@ -220,7 +220,7 @@ It is Tuck with everything else taken away, so the mark and the character are on
 - Changes his greeting with the time of day.
 
 **House rules — he never:**
-- covers text you're reading or a button you're about to press (he only stands where the space above is clear);
+- covers text you're reading or a button you're about to press. House rule: he only lands, sits or reads where the space above is clear. If scrolling slides words under him, he moves to the nearest clear spot within 0.35s, or steps off;
 - talks for Henil;
 - sparkles, blushes or does a little heart;
 - gets rotated, smoothed or scaled to a fraction of a pixel;
@@ -282,14 +282,58 @@ Every template is drawn at true ratio in the book's Templates section. The finis
 
 - Body text is iron on card (14.3:1). Small coloured text uses the deep tints, all above 5.7:1.
 - Rhodamine with iron is 4.0:1, so the press button's label is always 19px bold (large text, AA).
-- Tuck's canvas is decorative. His lines go to a polite live region, and every job he does has a plain button that works without him.
+- Tuck's canvas is an image with a plain label. His speech bubble is hidden from screen readers and there is no live region, so he never talks over the page. Every job he does has a plain button that works without him.
 - Keyboard focus is visible on every interactive thing. Tooltips open on focus, not just hover.
 - Pixel type is never the only carrier of information you need.
-- Touch targets are at least 44px.
+- Touch targets are at least 44px, measured. Small controls get an invisible extender, so nothing looks bigger than drawn.
+- Focus ring: 3px rhodamine (`--sq-focus`), offset 3px. The Ask field's underline thickens instead.
+- No horizontal scroll at 390 or 768. Grids collapse to `minmax(0, 1fr)`, never bare `1fr`.
 
 ## 14. Implementation
 
-> Filled in from the extraction of `components/squared/`. See the section below once it lands.
+Everything below is in `components/squared/` and imported from `@/components/squared`. The book at `/docs/squared` uses only these parts (the book's source still sits in `app/docs/tuck/mix/`; the old `/docs/tuck/mix` URL redirects here).
+
+### Setup
+
+```tsx
+import { SquaredRoot } from "@/components/squared";
+
+<SquaredRoot>{children}</SquaredRoot>            // day
+<SquaredRoot data-sq-theme="night">…</SquaredRoot> // night
+```
+
+`SquaredRoot` renders the `.sq` wrapper, loads `tokens.css`, `squared.css` and the two fonts, and renders `MarkDefs`. Nothing is set on `:root`. Every token is a `--sq-*` custom property scoped to `.sq`. Night swaps role tokens only. Keyframes are prefixed `sq-`.
+
+### Files
+
+| File | What's in it |
+| --- | --- |
+| `tokens.css` / `tokens.ts` | Inks, roles, type steps, space, radius, shadows, motion; `contrast()` and the measured `PAIRS` |
+| `fonts.ts` | `printFont` (Alegreya, `--sq-font-print`), `pixelFont` (Pixelify Sans, `--sq-font-pixel`) |
+| `squared.css` | All component styles |
+| `grid.ts` | Mark grids (`HOOD`, `HOOD_BLINK`), `MARK_INK`, `MARK_HEX`, `cellsOf`, `trace`, `pixelText` |
+| `Mark.tsx` | `Mark` and its three forms, `COLOURWAYS` |
+| `PunchNumber.tsx` | `PunchNumber`, `PixelNumber` |
+| `Timeline.tsx`, `timeline-data.ts` | The timeline and its date helpers (`monthNow`, `spans`, `chapters`) |
+| `Paper`, `Tape`, `Sticker`, `Tabs`, `Button`, `Field`, `Toast`, `Tooltip`, `ProjectCard` | Surface and UI primitives |
+| `tuck/` | `Tuck.tsx` (engine), `control.ts` (command bus, log, position feed), `sprites.ts`, `draw.ts`, `Sprite.tsx` |
+
+### Main APIs
+
+- **Mark:** `<Mark variant="pixel" size={64} />`, `variant="cut" lift`, `variant="stamp" ink="iron" | "patina-deep" | "rhodamine"`. Pixel sizes round to whole cells; `blink` is on by default.
+- **Tuck:** `<Tuck ledgeSelector="[data-ledge]" />`. Mark ledges with `data-ledge`, his start with `data-spawn`, and anything he may ignore with `data-tuck-ignore`. Drive him with `useTuck()`, a `ref` or the `tuck` object: `call`, `wave`, `read`, `nap`, `cheer`, `knock`, `say`, `think`, `carry`, `tour`, `goto`. Read where he is with `useTuckPosition()`; listen to him with `useTuckLog()`. Commands travel on the window event `sq:tuck`.
+- **PunchNumber:** `<PunchNumber value="20M+" />` punches once it's 90% visible. `<PixelNumber />` is the static form. Both are labelled images.
+- **Timeline:** `<Timeline now={monthNow()} />`. Strips are buttons with `aria-pressed`; "Walk it" calls `tuck.tour`.
+
+### Assets
+
+`node scripts/brand/squared-assets.mjs` regenerates `public/brand/squared/` (41 files, about half a second) from the real grid, tokens and sprites. The files are listed in that folder's `README.md`: mark SVGs (pixel, one-colour, cut, stamp), mark PNGs 16–1024, `favicon.ico`, app icons on card and iron, round avatar, `og.png`, `linkedin-banner.png`, and the Tuck sprite sheet with its JSON. Cover text is outlined from fonts vendored in `scripts/brand/fonts/` (OFL).
+
+Known gaps: the stamp SVGs are clean (the wear is a CSS mask on the site), and the cover grain renders slightly fainter than in Chrome.
+
+### Not yet
+
+The live site still runs the old look. Its favicon and metadata are unchanged until the owner approves applying Squared.
 
 ## 15. How we got here
 
