@@ -1,31 +1,27 @@
 "use client";
 
-// The pitch, told as you scroll (between the hero and the projects). One sentence builds up a
-// phrase at a time; each phrase brings its proof: a pixel prop, Tuck doing something with it, and a
-// number punched into print. The sheet flips between card and iron on every beat. Plain scrolling
-// moves it on (the stage is sticky inside a tall section): no scroll-jacking, no snapping. Under
-// reduced motion it's one still sheet: the whole sentence and every number at once.
+// What I do, in one sentence told as you scroll (between the hero and the projects). The sentence
+// builds a phrase at a time; each phrase's key word first fills the sheet in big pixel type, then
+// settles into the sentence, and a pixel prop drops in beside Tuck doing something with it. The
+// last two phrases bring their number. The sheet flips between card and iron on every beat. Plain
+// scrolling moves it on (the stage is sticky inside a tall section): no scroll-jacking, no
+// snapping. Under reduced motion it's one still sheet: the whole sentence and its numbers.
 import { useEffect, useRef, useState } from "react";
-import { PunchNumber, Sprite, type Step } from "@/components/squared";
+import { PunchNumber, Sprite, reduced, type Step } from "@/components/squared";
 import PixelIcon, { type IconName } from "./PixelIcon";
 import "./story.css";
 
-type Beat = { text: string; icon: IconName; steps: Step[]; num?: string; label?: string; ink: "card" | "iron" };
+type Beat = { text: string; word: string; icon: IconName; steps: Step[]; num?: string; label?: string; ink: "card" | "iron" };
 
 const S = {
-  read: [{ anim: "read", dur: 6 }],
-  carry: [{ anim: "carry", dur: 4 }],
-  knock: [
-    { anim: "knock", dur: 1.4 },
-    { anim: "idle", expr: "curious", dur: 1.4 },
+  yawn: [
+    { anim: "yawn", dur: 2.4 },
+    { anim: "idle", expr: "sleepy", dur: 1.6 },
   ],
+  carry: [{ anim: "carry", dur: 4 }],
   think: [
     { anim: "think", dur: 2.2 },
     { anim: "idle", expr: "happy", dur: 1.2 },
-  ],
-  wave: [
-    { anim: "wave", dur: 2.4 },
-    { anim: "idle", dur: 1.2 },
   ],
   cheer: [
     { anim: "celebrate", dur: 2 },
@@ -33,20 +29,20 @@ const S = {
   ],
 } satisfies Record<string, Step[]>;
 
-// Every number is on a résumé line (content/experience.ts, content/projects.ts).
+// The numbers are résumé lines (content/projects.ts, content/experience.ts).
 const BEATS: Beat[] = [
-  { text: "Most AI never leaves the notebook.", icon: "notebook", steps: S.read, ink: "card" },
-  { text: "Mine goes where the work is:", icon: "notebook", steps: S.carry, ink: "iron" },
-  { text: "a company-wide SAP migration,", icon: "database", steps: S.knock, num: "50h→11h", label: "SQL validation, in a 96-hour window", ink: "card" },
-  { text: "a chip's testbench,", icon: "chip", steps: S.think, num: "10/10", label: "planted bugs caught by my agents", ink: "iron" },
-  { text: "a sports app 50K+ people downloaded,", icon: "phone", steps: S.wave, num: "50K+", label: "downloads, and a Shark Tank deal", ink: "card" },
-  { text: "and customer onboarding.", icon: "calendar", steps: S.cheer, num: "500+", label: "days saved a year", ink: "iron" },
+  { text: "I hand the boring work", word: "boring", icon: "notebook", steps: S.yawn, ink: "card" },
+  { text: "to agents,", word: "agents", icon: "notebook", steps: S.carry, ink: "iron" },
+  { text: "test them like chips,", word: "chips", icon: "chip", steps: S.think, num: "10/10", label: "planted bugs caught by my coverage agents", ink: "card" },
+  { text: "and count the hours they give back.", word: "hours", icon: "calendar", steps: S.cheer, num: "500+", label: "days of onboarding given back a year", ink: "iron" },
 ];
 const N = BEATS.length;
 
 export default function Story({ id }: { id?: string }) {
   const ref = useRef<HTMLElement>(null);
   const [cur, setCur] = useState(0);
+  // the first key word waits until the story is on screen
+  const [seen, setSeen] = useState(false);
 
   useEffect(() => {
     const el = ref.current!;
@@ -64,7 +60,12 @@ export default function Story({ id }: { id?: string }) {
     read();
     // while the story is on screen, its Tuck is the Tuck: the loose one steps out and comes back after
     const root = document.documentElement;
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? root.setAttribute("data-story", "") : root.removeAttribute("data-story")), {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        root.setAttribute("data-story", "");
+        setSeen(true);
+      } else root.removeAttribute("data-story");
+    }, {
       rootMargin: "-25% 0px -25% 0px",
     });
     io.observe(el);
@@ -79,10 +80,23 @@ export default function Story({ id }: { id?: string }) {
     };
   }, []);
 
+  // while a beat's key word fills the sheet, the sentence and the scene wait under it
+  useEffect(() => {
+    if (!seen || reduced()) return;
+    const el = ref.current!;
+    for (const x of el.querySelectorAll(".st-text, .st-scene"))
+      x.animate([{ opacity: 0.12 }, { opacity: 0.12, offset: 0.55 }, { opacity: 1 }], { duration: 1000, easing: "linear" });
+  }, [cur, seen]);
+
   const b = BEATS[cur];
   return (
     <section ref={ref} className="st" id={id} aria-label="What I do" style={{ ["--n" as string]: N }}>
       <div className="st-stage" data-ink={b.ink}>
+        {seen ? (
+          <span className="st-focus" key={`f${cur}`} aria-hidden>
+            {b.word}
+          </span>
+        ) : null}
         <p className="st-text">
           {BEATS.map((x, i) => (
             <span key={x.text} className="st-phrase" data-at={i < cur ? "past" : i === cur ? "now" : "next"}>

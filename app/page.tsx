@@ -4,6 +4,7 @@ import Hero from "@/components/site/Hero";
 import Loader from "@/components/site/Loader";
 import { LOADER_SCRIPT } from "@/components/site/loader-script";
 import Story from "@/components/site/Story";
+import Tools from "@/components/site/Tools";
 import Projects from "@/components/site/Projects";
 import Experience from "@/components/site/Experience";
 import ResearchSection from "@/components/site/ResearchSection";
@@ -27,8 +28,9 @@ export default async function Home() {
     <div className="home">
       <Loader />
       <script dangerouslySetInnerHTML={{ __html: LOADER_SCRIPT }} />
-      <Hero id="top" links={links} />
+      <Hero id="top" links={links} total={research.total} />
       <Story id="story" />
+      <Tools />
       <Projects id="projects" deepLinks next={{ href: links.experience, label: "Next: Experience" }} />
       <Experience id="experience" now={monthNow()} next={{ href: links.research, label: "Next: Research" }} />
       <ResearchSection id="research" research={research} next={{ href: links.contact, label: "Next: Contact" }} />

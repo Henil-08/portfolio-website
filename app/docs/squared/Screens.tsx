@@ -75,7 +75,7 @@ export default function Screens({ now, research }: { now: number; research: Rese
       <div className="tm-scrs">
         <Screen code="S01">
           <Site current="top">
-            <Hero links={LINKS} level={3} spawn={false} />
+            <Hero links={LINKS} total={research.total} level={3} spawn={false} />
           </Site>
         </Screen>
 

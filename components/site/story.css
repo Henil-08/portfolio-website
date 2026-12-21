@@ -63,6 +63,45 @@
   box-decoration-break: clone;
 }
 
+/* the key word of the phrase being said: it fills the sheet in pixels for a moment, then goes */
+.sq .st-focus {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  font-family: var(--sq-pixel);
+  font-size: clamp(72px, 17cqi, 230px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--sq-accent-text);
+  pointer-events: none;
+  animation: st-focus 1000ms steps(10, end) both;
+}
+
+.sq .st-stage[data-ink="iron"] .st-focus {
+  color: var(--sq-patina-lit);
+}
+
+@keyframes st-focus {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  25% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  65% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
 /* the scene: the prop and Tuck on one ground line, the number under them */
 .sq .st-scene {
   grid-area: scene;
@@ -189,6 +228,7 @@ html[data-story] .sq .sq-say {
 
 /* reduced motion: one still sheet with the whole sentence and every number listed */
 @media (prefers-reduced-motion: reduce) {
+  .sq .st-focus,
   .sq .st-scene,
   .sq .st-cells {
     display: none;
