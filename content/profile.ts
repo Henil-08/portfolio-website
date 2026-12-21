@@ -1,5 +1,4 @@
-// Who I am, in facts. Sources: my two résumés (Latest, and DV+ML), my publications list and the
-// numbers on my old site's first page.
+// Who I am, in facts. Sources: my two résumés (Latest, and DV+ML) and my publications list.
 // Nothing here is typed from memory: if it isn't on one of those, it doesn't go on the site.
 // Never add the phone number.
 
@@ -19,15 +18,6 @@ export const profile = {
   /** The Squared idea line (docs/identity/squared.md). Copy, not a claim. */
   oneLiner: "I build AI that works in the real world.",
 };
-
-/** The numbers on the first view, from my own site (henilgajjar.framer.ai). Papers and citations
- * are added next to them from content/publications.ts and the live count (lib/citations.ts). */
-export const metrics = [
-  { value: "4+", label: "years in industry" },
-  { value: "6+", label: "years in ML" },
-  { value: "3+", label: "years with LLMs and agents" },
-  { value: "7+", label: "years of Python and SQL" },
-];
 
 /**
  * The timeline's chapters (index tabs). Places and years only, from the résumés' dates:
