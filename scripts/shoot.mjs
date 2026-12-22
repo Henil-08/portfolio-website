@@ -1,7 +1,7 @@
 // Headless screenshots of the world (macOS Chrome, software WebGL).
 // usage: node scripts/shoot.mjs <outPrefix> "<steps>" [w] [h] [url]
 //        node scripts/shoot.mjs --close            close the shared browsers now
-// steps are |-separated, each op:arg — wait:ms | shot:name | down:Code | up:Code | key:Code (tap) | eval:js | media:print
+// steps are |-separated, each op:arg — wait:ms | shot:name | move:x,y | click:x,y | down:Code | up:Code | key:Code (tap) | eval:js | media:print
 // e.g. node scripts/shoot.mjs /tmp/shots/a "wait:16000|shot:spawn" 1280 800 "http://localhost:3100/?skip"
 // Shots land at <outPrefix>-<name>.jpg. Physics runs slow here (low fps): judge looks, not speed.
 // Env DPR (pixel ratio, default 1) and QUALITY (jpeg 0-100, default 72) for sharp exports.
@@ -143,6 +143,14 @@ try {
     const [op, ...rest] = step.split(":");
     const arg = rest.join(":");
     if (op === "wait") await sleep(+arg);
+    if (op === "move") {
+      const [x, y] = arg.split(",").map(Number); // move:x,y puts the mouse there, so :hover styles show
+      await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
+    }
+    if (op === "click") {
+      const [x, y] = arg.split(",").map(Number);
+      for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
+    }
     if (op === "media") await send("Emulation.setEmulatedMedia", { media: arg }); // media:print checks print styles
     if (op === "down") await key("keyDown", arg);
     if (op === "up") await key("keyUp", arg);

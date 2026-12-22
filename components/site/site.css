@@ -68,6 +68,32 @@
   box-shadow: var(--sq-lifted);
 }
 
+/* the tabs are index tabs filed behind the page: each runs on below the strip and is cut off where
+   the sheet's top edge starts, so a lifted tab still disappears behind the sheet, never floats off */
+.sq .site-top .sq-tabs-list {
+  clip-path: inset(-48px -48px 0 -48px);
+}
+
+.sq .site-top .sq-tabs-list :is(button, a) {
+  padding-bottom: 20px;
+  margin-bottom: -12px;
+  translate: 0 4px;
+  box-shadow:
+    0 -2px 5px -2px rgba(var(--sq-shade), 0.2),
+    inset 0 -14px 10px -10px rgba(var(--sq-shade), 0.16);
+}
+
+.sq .site-top .sq-tabs-list :is(button, a):is(:hover, :focus-visible) {
+  translate: 0 -2px;
+}
+
+.sq .site-top .sq-tabs-list :is(button, a):is([aria-current="page"], [aria-current="location"]) {
+  translate: 0 -2px;
+  padding-bottom: 20px;
+  margin-bottom: -12px;
+  box-shadow: 0 -2px 5px -2px rgba(var(--sq-shade), 0.2);
+}
+
 /* ------------------------------------------------------------ sheets */
 
 .sq .site-main {
@@ -83,7 +109,7 @@
 }
 
 .sq .site-sheet {
-  padding: 72px 72px 80px;
+  padding: 72px;
   box-shadow: var(--sq-laid);
 }
 
@@ -178,7 +204,7 @@
 
 @container page (max-width: 760px) {
   .sq .site-sheet {
-    padding: 40px 20px 48px;
+    padding: 48px 24px;
   }
   .sq .site-h1 {
     font-size: 40px;
