@@ -1,7 +1,7 @@
 "use client";
 
 // The hero's live half: the pitch (its word keeps changing, by pixels) and a card beside it with two
-// index tabs; Tuck stands on the card, right of the tabs. "Hiring for" lets a recruiter say what they're hiring for: the pitch word changes to
+// index tabs; Tuck lives on the card, right of the tabs (HeroTuck). "Hiring for" lets a recruiter say what they're hiring for: the pitch word changes to
 // match, the tools I'd bring for that role drop in, and the button goes to the projects that fit.
 // "Ask me" answers the questions a recruiter has, typed out in my voice. Every tool comes from
 // content/skills.ts and every answer from my résumés; no results of projects or jobs here.
@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button, reduced } from "@/components/squared";
 import { profile } from "@/content/profile";
 import Cycle from "./Cycle";
+import HeroTuck from "./HeroTuck";
 import type { SectionLinks } from "./nav";
 
 const WORDS = ["agents", "copilots", "models", "pipelines"];
@@ -31,7 +32,7 @@ const QA: { q: string; a: string; mail?: boolean }[] = [
 
 type Role = (typeof ROLES)[number];
 
-export default function HeroLive({ links, spawn = true }: { links: SectionLinks; spawn?: boolean }) {
+export default function HeroLive({ links }: { links: SectionLinks }) {
   const [tab, setTab] = useState<"hire" | "ask">("hire");
   // AI engineer is picked from the start; the pitch keeps cycling until a visitor picks a role
   const [role, setRole] = useState<Role>(ROLES[0]);
@@ -69,6 +70,7 @@ export default function HeroLive({ links, spawn = true }: { links: SectionLinks;
       </div>
 
       <aside className="hero-card" aria-label="For recruiters">
+        <div className="hc-head">
         <div className="hc-tabs" role="tablist" aria-label="For recruiters">
           {(
             [
@@ -97,10 +99,11 @@ export default function HeroLive({ links, spawn = true }: { links: SectionLinks;
             </button>
           ))}
         </div>
+        {/* Tuck lives on the card, right of the tabs */}
+        <HeroTuck />
+        </div>
 
-        {/* Tuck lands on the card, right of the tabs */}
         <div className="hc-body">
-          <span className="hc-perch" data-ledge="the recruiters' card" data-spawn={spawn ? "" : undefined} aria-hidden />
           {tab === "hire" ? (
             <div role="tabpanel" id="hc-panel-hire" aria-labelledby="hc-tab-hire">
               <h2 className="hc-title">What are you hiring for?</h2>

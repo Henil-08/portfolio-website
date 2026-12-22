@@ -10,14 +10,14 @@
 .sq .st-stage {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) 288px;
   grid-template-areas:
     "focus focus"
     "text scene";
   align-content: center;
-  gap: 36px 80px;
-  min-height: 430px;
-  padding: 56px 80px 96px 72px;
+  gap: 48px 72px;
+  min-height: 432px;
+  padding: 72px 72px 120px;
   color: var(--sq-ink);
   background-color: var(--sq-card);
   background-image: var(--sq-grain);
@@ -54,7 +54,7 @@
   margin: 0;
   font-weight: 800;
   font-size: clamp(32px, 4.2cqi, 56px);
-  line-height: 1.14;
+  line-height: round(nearest, 1.14em, 12px);
   text-wrap: pretty;
 }
 
@@ -96,7 +96,7 @@
 .sq .st-cells {
   position: absolute;
   left: 72px;
-  bottom: 40px;
+  bottom: 48px;
   display: flex;
   gap: 6px;
   margin: 0;
@@ -162,8 +162,8 @@ html[data-story] .sq .sq-say {
   .sq .st-stage {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "focus" "text" "scene";
-    gap: 28px;
-    padding: 40px 24px 72px;
+    gap: 24px;
+    padding: 48px 24px 72px;
   }
   .sq .st-focus {
     font-size: clamp(48px, 14cqi, 80px);
@@ -180,6 +180,6 @@ html[data-story] .sq .sq-say {
   }
   .sq .st-cells {
     left: 24px;
-    bottom: 28px;
+    bottom: 24px;
   }
 }

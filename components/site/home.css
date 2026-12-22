@@ -51,10 +51,13 @@
 
 /* Who (the name, the biggest type on the site, across the whole sheet), then two columns: what I
    am, where, the pitch and the buttons on the left; the recruiters' card on the right, starting
-   level with the role so no corner is left empty. My GitHub runs along the fold. */
+   level with the role so no corner is left empty. My GitHub runs along the fold.
+   Laid on the paper: every edge and line box is a whole number of squares (24px) from the sheet's
+   top-left, every gap is on the spacing scale (4 8 12 24 48 72 120). On a full sheet the left
+   column is 23 squares, the gutter 2, the card 18. */
 .sq .hero {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1fr) 432px;
   grid-template-rows: auto auto auto 1fr auto;
   grid-template-areas:
     "name name"
@@ -62,8 +65,8 @@
     "where card"
     "pitch card"
     "gh gh";
-  column-gap: 64px;
-  padding: 112px 72px 56px;
+  column-gap: 48px;
+  padding: 72px;
 }
 
 .sq .hero-id {
@@ -76,16 +79,16 @@
   max-width: 100%;
   font-weight: 900;
   font-size: clamp(50px, 12cqi, 152px);
-  line-height: 0.92;
+  line-height: round(nearest, 0.92em, 24px);
   letter-spacing: -0.025em;
 }
 
 .sq .hero-role {
   grid-area: role;
-  margin-top: 20px;
+  margin-top: 24px;
   font-weight: 700;
   font-size: clamp(22px, 2.6cqi, 32px);
-  line-height: 1.15;
+  line-height: round(nearest, 1.15em, 12px);
 }
 
 .sq .hero-where {
@@ -94,24 +97,33 @@
   font-size: 18px;
 }
 
+.sq .hero-where > li {
+  padding: 2px 8px;
+  line-height: 20px;
+}
+
 .sq .hero-pitch {
   grid-area: pitch;
-  margin-top: 40px;
+  margin-top: 48px;
   display: grid;
   align-content: start;
   justify-items: start;
-  gap: 18px;
 }
 
 .sq .hero-line {
   font-style: italic;
   font-size: clamp(26px, 3.5cqi, 42px);
-  line-height: 1.15;
+  line-height: round(up, 1.1em, 12px);
   max-width: 17em;
 }
 
 .sq .hero-pitch .site-ctas {
-  margin-top: 6px;
+  margin-top: 24px;
+  gap: 12px;
+}
+
+.sq .hero-pitch .site-ctas .sq-btn {
+  min-height: 48px;
 }
 
 /* the word that keeps changing: it breaks into pixels and the next one gathers from them (the
@@ -152,24 +164,30 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 2px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .sq .hero-link {
-  min-height: 38px;
+  min-height: 36px;
   padding: 0 14px;
   font-size: 16px;
 }
 
 /* the recruiters' card: index tabs on a sticker sheet. "Hiring for" picks a role, "Ask me" types
-   an answer in Tuck's pixel voice on an iron slip */
+   an answer in Tuck's pixel voice on an iron slip. Square to the sheet; its tabs are a square and
+   a half tall, so the card's body starts on a line of the paper. Tuck lives right of the tabs. */
 .sq .hero-card {
   grid-area: card;
   align-self: start;
-  margin-top: 14px;
-  rotate: 0.4deg;
+  margin-top: 12px;
+}
+
+.sq .hc-head {
+  display: flex;
+  align-items: flex-end;
+  height: 36px;
 }
 
 .sq .hc-tabs {
@@ -178,7 +196,8 @@
 }
 
 .sq .hc-tabs button {
-  padding: 12px 18px 10px;
+  height: 36px;
+  padding: 0 18px;
   font: 700 17px/1 var(--sq-print);
   color: var(--sq-ink);
   background: var(--sq-card-shade);
@@ -194,8 +213,8 @@
 
 .sq .hc-body {
   position: relative;
-  min-height: 372px;
-  padding: 22px 24px 24px;
+  min-height: 384px;
+  padding: 24px;
   background: var(--sq-sticker);
   border-radius: 0 4px 4px 4px;
   box-shadow:
@@ -203,19 +222,78 @@
     0 16px 30px -18px rgba(var(--sq-shade), 0.5);
 }
 
-/* where Tuck stands: the card's top edge, right of the tabs */
-.sq .hc-perch {
+/* Tuck's strip: from the tabs to the card's right edge, his feet on the card's top edge */
+.sq .ht {
+  position: relative;
+  flex: 1;
+  align-self: stretch;
+  z-index: 1;
+  /* his sprite has blank cells on each side: this lets his mitt reach the Ask me tab */
+  margin-left: -12px;
+}
+
+.sq .ht-tuck {
   position: absolute;
-  top: 0;
-  left: 230px;
-  right: 56px;
+  left: 0;
+  /* his feet (not the sticker edge under them) stand on the card's top edge */
+  bottom: -9px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.sq .ht-tuck canvas {
+  display: block;
+}
+
+.sq .ht-say {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 6px);
+  z-index: 2;
+  pointer-events: none;
+  font: 500 20px/1 var(--sq-pixel);
+  white-space: nowrap;
+  color: var(--sq-ink);
+  background: var(--sq-stock);
+  padding: 8px 12px;
+  border-radius: 3px;
+  box-shadow: var(--sq-lifted);
+  opacity: 0;
+  translate: -50% 4px;
+  transition:
+    opacity 0.12s var(--sq-frame),
+    translate 0.32s var(--sq-lay);
+}
+
+.sq .ht-say::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 4px);
+  bottom: -8px;
+  width: 8px;
   height: 8px;
+  background: var(--sq-stock);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.sq .ht-say[data-on="1"] {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* the card's Tuck is the Tuck while the hero is on screen */
+html[data-hero] .sq .sq-world,
+html[data-hero] .sq .sq-say {
+  opacity: 0;
   pointer-events: none;
 }
 
 .sq .hc-title {
-  margin: 0 0 14px;
-  font: 800 23px/1.15 var(--sq-print);
+  margin: 0 0 12px;
+  font: 800 23px/24px var(--sq-print);
 }
 
 .sq .hc-roles,
@@ -226,7 +304,8 @@
 }
 
 .sq .hc-roles button {
-  padding: 10px 14px;
+  min-height: 36px;
+  padding: 0 14px;
   font: 700 16px/1 var(--sq-print);
   color: var(--sq-ink);
   background: var(--sq-card);
@@ -248,7 +327,7 @@
 }
 
 .sq .hc-kicker {
-  margin: 20px 0 10px;
+  margin: 24px 0 12px;
   font: var(--sq-text-pixel-small);
   color: var(--sq-now-text);
 }
@@ -256,15 +335,15 @@
 .sq .hc-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin: 0 0 20px;
+  gap: 8px;
+  margin: 0 0 24px;
   padding: 0;
   list-style: none;
 }
 
 .sq .hc-tools li {
-  padding: 5px 10px 6px;
-  font: 600 15px/1 var(--sq-print);
+  padding: 4px 10px;
+  font: 600 15px/16px var(--sq-print);
   background: var(--sq-card);
   border-radius: 3px;
   box-shadow:
@@ -281,10 +360,10 @@
 }
 
 .sq .hc-slip {
-  min-height: 108px;
-  margin: 0 0 18px;
-  padding: 16px 18px;
-  font: 500 19px/1.4 var(--sq-pixel);
+  min-height: 120px;
+  margin: 0 0 24px;
+  padding: 12px 18px;
+  font: 500 19px/24px var(--sq-pixel);
   color: var(--sq-card);
   background: var(--sq-ink);
   border-radius: 4px;
@@ -311,7 +390,8 @@
 }
 
 .sq .hc-qs button {
-  padding: 9px 13px;
+  min-height: 36px;
+  padding: 0 14px;
   font: 700 15px/1 var(--sq-print);
   color: var(--sq-ink);
   background: var(--sq-sticker);
@@ -340,9 +420,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 28px;
-  margin-top: 56px;
-  padding: 20px 24px 18px;
+  gap: 24px;
+  min-height: 120px;
+  margin-top: 48px;
+  padding: 24px;
   background: var(--sq-sticker);
   border-radius: 3px;
   box-shadow:
@@ -352,8 +433,8 @@
 
 .sq .gh-kicker {
   position: absolute;
-  left: 22px;
-  top: -11px;
+  left: 24px;
+  top: -12px;
   margin: 0;
   padding: 3px 8px;
   font: var(--sq-text-pixel-small);
@@ -365,7 +446,7 @@
 
 .sq .gh-nums {
   display: flex;
-  gap: 22px;
+  gap: 24px;
   margin: 0;
 }
 
@@ -375,25 +456,25 @@
   justify-content: flex-end;
   gap: 4px;
   min-width: 96px;
-  padding-top: 6px;
-  border-top: 3px solid var(--sq-ink);
+  padding-top: 8px;
+  border-top: 4px solid var(--sq-ink);
 }
 
 .sq .gh-nums dd {
   margin: 0;
-  font: 600 34px/1 var(--sq-pixel);
+  font: 600 34px/36px var(--sq-pixel);
 }
 
 .sq .gh-nums dt {
-  font: 700 14px/1.2 var(--sq-print);
+  font: 700 14px/16px var(--sq-print);
 }
 
 .sq .gh-cal {
   flex: 1;
   display: grid;
   grid-auto-flow: column;
-  grid-template-rows: repeat(7, 7px);
-  grid-auto-columns: 7px;
+  grid-template-rows: repeat(7, 6px);
+  grid-auto-columns: 6px;
   gap: 2px;
   justify-content: center;
   min-width: 0;
@@ -432,29 +513,29 @@
    reach me; Tuck celebrating on his line at the right */
 .sq .ab-in {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) 216px;
+  gap: 48px;
 }
 
 .sq .ab-k {
-  margin: 0 0 14px;
-  font: 500 16px/1 var(--sq-pixel);
+  margin: 0 0 12px;
+  font: 500 16px/24px var(--sq-pixel);
   color: var(--sq-now-text);
 }
 
 .sq .ab-h {
-  margin: 0 0 26px;
+  margin: 0 0 24px;
   font-weight: 900;
   font-size: clamp(40px, 6cqi, 64px);
-  line-height: 0.98;
+  line-height: round(nearest, 1em, 12px);
   letter-spacing: -0.02em;
 }
 
 .sq .ab-t {
-  margin: 0 0 18px;
+  margin: 0 0 24px;
   max-width: 58ch;
   font-size: clamp(19px, 2.1cqi, 24px);
-  line-height: 1.55;
+  line-height: round(nearest, 1.5em, 12px);
 }
 
 .sq .ab-t b {
@@ -480,7 +561,7 @@
 }
 
 .sq .ab-end {
-  margin-top: 30px;
+  margin-top: 24px;
 }
 
 .sq .ab-scene {
@@ -506,7 +587,7 @@ html[data-intro] .sq .sq-say {
   }
   .sq .ab-scene {
     justify-content: start;
-    width: 180px;
+    width: 192px;
   }
 }
 
@@ -1209,8 +1290,8 @@ html[data-intro] .sq .sq-say {
 
 @container (max-width: 1060px) {
   .sq .hero {
-    column-gap: 40px;
-    padding: 104px 48px 56px;
+    grid-template-columns: minmax(0, 1fr) 384px;
+    padding: 72px 48px;
   }
   .sq .sec {
     padding-inline: 48px;
@@ -1230,8 +1311,8 @@ html[data-intro] .sq .sq-say {
     grid-template-areas: "name" "role" "where" "pitch" "card" "gh";
   }
   .sq .hero-card {
-    margin-top: 36px;
-    rotate: none;
+    max-width: 432px;
+    margin-top: 48px;
   }
   .sq .hero-gh {
     flex-wrap: wrap;
@@ -1294,7 +1375,7 @@ html[data-intro] .sq .sq-say {
     gap: 16px;
   }
   .sq .hero {
-    padding: 80px 20px 40px;
+    padding: 48px 24px;
   }
   .sq .sec {
     padding: 44px 20px 40px;
@@ -1311,12 +1392,9 @@ html[data-intro] .sq .sq-say {
   .sq .hc-body {
     min-height: 0;
   }
-  .sq .hero-gh {
-    padding-inline: 18px;
-  }
   .sq .gh-nums {
     width: 100%;
-    gap: 14px;
+    gap: 12px;
   }
   .sq .gh-nums > div {
     flex: 1;

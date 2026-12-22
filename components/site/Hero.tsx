@@ -16,13 +16,11 @@ export default function Hero({
   links,
   level = 1,
   id,
-  spawn = true,
   github = null,
 }: {
   links: SectionLinks;
   level?: number;
   id?: string;
-  spawn?: boolean;
   github?: GitHubLive | null;
 }) {
   return (
@@ -40,7 +38,7 @@ export default function Hero({
         </ul>
       </header>
 
-      <HeroLive links={links} spawn={spawn} />
+      <HeroLive links={links} />
 
       {github ? <GitHubStrip gh={github} /> : null}
     </Paper>
