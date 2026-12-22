@@ -45,7 +45,8 @@ The site is one page for a visitor in a rush (owner, 2026-12-21): skim first, de
 - [x] Pitch home, round 2: name-building loader, pixel-swapped pitch, proof sheet, manifesto story, daily apps, chips instead of gaps (owner, 2026-12-21).
 - [x] Home without work examples: four numbers about me, story removed (owner, 2026-12-21).
 - [x] Story restored: disliking the sentence never meant deleting it (owner, 2026-12-21).
-- [ ] First page: owner picks from 5 to 6 options in public/_options/first-page.html.
+- [x] Story tells my path in facts; the rejected sentence is gone (owner, 2026-12-21).
+- [ ] First page: build A (live GitHub), B (hiring for) and E (ask me), the options the owner liked.
 - [ ] Résumé (S07): a print-ready sheet with the secondary lockup, email only.
 - [ ] Owner review of the one page; tune from his notes.
 
