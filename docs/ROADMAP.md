@@ -47,7 +47,7 @@ The site is one page for a visitor in a rush (owner, 2026-12-21): skim first, de
 - [x] Story restored: disliking the sentence never meant deleting it (owner, 2026-12-21).
 - [x] Story tells my path in facts; the rejected sentence is gone (owner, 2026-12-21).
 - [x] First page: recruiters' card (Hiring for, Ask me tabs), GitHub live at the fold, pixel morph, the picked sentence (owner, 2026-12-21).
-- [ ] Intro after the sentence: a paragraph in my voice, India to USA; owner picks from 3 to 4 options.
+- [x] Story built as the picked mock; pixel breaking back with the hand-off fixed; Tuck on the recruiters' card; intro option 4 (owner, 2026-12-21).
 - [ ] Résumé (S07): a print-ready sheet with the secondary lockup, email only.
 - [ ] Owner review of the one page; tune from his notes.
 

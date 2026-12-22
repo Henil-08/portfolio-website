@@ -1,5 +1,6 @@
-/* The story (between the hero and the projects): a tall section with a sticky sheet inside it.
-   Scrolling through the section moves the sentence on a phrase at a time. */
+/* The story (between the hero and my intro), as the picked mock: a tall section with a sticky
+   sheet inside it. The key word big in pixels at the top left, the sentence under it, Tuck on his
+   line at the right, a square per phrase at the bottom. Scrolling moves it on a phrase at a time. */
 
 .sq .st {
   --st-top: 70px;
@@ -9,22 +10,23 @@
 .sq .st-stage {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr) 300px;
   grid-template-areas:
-    "text scene"
-    "cells cells";
-  grid-template-rows: 1fr auto;
-  align-items: center;
-  gap: 24px 56px;
-  padding: 64px 72px 40px;
+    "focus focus"
+    "text scene";
+  align-content: center;
+  gap: 36px 80px;
+  min-height: 430px;
+  padding: 56px 80px 96px 72px;
   color: var(--sq-ink);
   background-color: var(--sq-card);
   background-image: var(--sq-grain);
   background-size: 200px;
   box-shadow: var(--sq-laid);
+  overflow: hidden;
   transition:
-    background-color 360ms var(--sq-lay),
-    color 360ms var(--sq-lay);
+    background-color 450ms var(--sq-lay),
+    color 450ms var(--sq-lay);
 }
 
 /* the sheet flips to iron: card-coloured type on dark stock */
@@ -33,126 +35,68 @@
   background-color: var(--sq-iron);
 }
 
+/* the key word, big in pixels; it breaks off into the next one (Cycle) */
+.sq .st-focus {
+  grid-area: focus;
+  margin: 0;
+  font: 600 clamp(64px, 9.5cqi, 128px) / 1 var(--sq-pixel);
+}
+
+.sq .st-focus .cy-word {
+  color: var(--sq-rhod);
+}
+
 /* the sentence: what's said is ink, what's being said sits on a strip of washi, what's coming is
    barely there */
 .sq .st-text {
   grid-area: text;
-  max-width: 15em;
+  align-self: end;
+  margin: 0;
   font-weight: 800;
-  font-size: clamp(32px, 4.4cqi, 60px);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-size: clamp(32px, 4.2cqi, 56px);
+  line-height: 1.14;
   text-wrap: pretty;
 }
 
 .sq .st-phrase {
-  transition: opacity 300ms var(--sq-lay);
+  background: linear-gradient(transparent 62%, rgba(229, 51, 107, 0.55) 62% 92%, transparent 92%) no-repeat 0 0 / 0 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    opacity 400ms,
+    background-size 500ms var(--sq-lay);
+}
+
+.sq .st-phrase + .st-phrase::before {
+  content: " ";
 }
 
 .sq .st-phrase[data-at="next"] {
-  opacity: 0.14;
-}
-
-.sq .st-phrase[data-at="past"] {
-  opacity: 0.55;
+  opacity: 0.2;
 }
 
 .sq .st-phrase[data-at="now"] {
-  background: linear-gradient(transparent 58%, rgba(229, 51, 107, 0.55) 58%, rgba(229, 51, 107, 0.55) 92%, transparent 92%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  background-size: 100% 100%;
 }
 
-/* the key word of the phrase being said: it fills the sheet in pixels for a moment, then goes */
-.sq .st-focus {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  font-family: var(--sq-pixel);
-  font-size: clamp(72px, 17cqi, 230px);
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--sq-accent-text);
-  pointer-events: none;
-  animation: st-focus 1000ms steps(10, end) both;
-}
-
-.sq .st-stage[data-ink="iron"] .st-focus {
-  color: var(--sq-patina-lit);
-}
-
-@keyframes st-focus {
-  0% {
-    opacity: 0;
-    clip-path: inset(0 100% 0 0);
-  }
-  25% {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
-  65% {
-    opacity: 1;
-    scale: 1;
-  }
-  100% {
-    opacity: 0;
-    scale: 0.6;
-  }
-}
-
-/* the scene: the prop and Tuck on one ground line, the number under them */
+/* Tuck on his line at the right */
 .sq .st-scene {
   grid-area: scene;
-  display: grid;
-  justify-items: center;
-  gap: 28px;
-}
-
-.sq .st-props {
+  align-self: end;
   display: flex;
-  align-items: flex-end;
   justify-content: center;
-  gap: 4px;
-  min-height: 180px;
-  padding-bottom: 6px;
   border-bottom: 3px solid currentColor;
-}
-
-.sq .st-prop {
-  display: block;
-  animation: st-drop 420ms steps(6, end) both;
-}
-
-.sq .st-prop .px-icon {
-  display: block;
-  filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.22));
-}
-
-/* each new prop drops in on the pixel grid, in whole steps */
-@keyframes st-drop {
-  from {
-    translate: 0 -60px;
-    opacity: 0;
-  }
-  60% {
-    translate: 0 6px;
-    opacity: 1;
-  }
 }
 
 .sq .st-tuck {
   margin-bottom: -6px;
 }
 
-
-
-
-
-/* how far along: a cell per beat */
+/* how far along: a square per phrase */
 .sq .st-cells {
-  grid-area: cells;
+  position: absolute;
+  left: 72px;
+  bottom: 40px;
   display: flex;
   gap: 6px;
   margin: 0;
@@ -164,7 +108,7 @@
   width: 12px;
   height: 12px;
   box-shadow: inset 0 0 0 2px currentColor;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 .sq .st-cells li[data-on] {
@@ -172,7 +116,7 @@
   opacity: 1;
 }
 
-/* the loose Tuck steps out while the story's own Tuck is on stage */
+/* the loose Tuck steps out while the story's (or the intro's) own Tuck is on stage */
 .sq .sq-world,
 .sq .sq-say {
   transition: opacity 240ms var(--sq-lay);
@@ -183,7 +127,6 @@ html[data-story] .sq .sq-say {
   opacity: 0;
   pointer-events: none;
 }
-
 
 /* the story plays only with motion allowed: a tall section, the sheet stuck under the tabs */
 @media (prefers-reduced-motion: no-preference) {
@@ -199,14 +142,15 @@ html[data-story] .sq .sq-say {
 
 /* reduced motion: one still sheet with the whole sentence */
 @media (prefers-reduced-motion: reduce) {
+  .sq .st-stage {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "text";
+  }
   .sq .st-focus,
   .sq .st-scene,
   .sq .st-cells {
     display: none;
-  }
-  .sq .st-stage {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "text";
   }
   .sq .st-phrase[data-at] {
     opacity: 1;
@@ -217,24 +161,25 @@ html[data-story] .sq .sq-say {
 @container page (max-width: 860px) {
   .sq .st-stage {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "text" "scene" "cells";
-    grid-template-rows: auto 1fr auto;
-    align-content: center;
-    gap: 20px;
-    padding: 36px 24px 24px;
+    grid-template-areas: "focus" "text" "scene";
+    gap: 28px;
+    padding: 40px 24px 72px;
+  }
+  .sq .st-focus {
+    font-size: clamp(48px, 14cqi, 80px);
   }
   .sq .st-text {
     font-size: clamp(26px, 7cqi, 40px);
   }
-  .sq .st-props {
-    min-height: 130px;
-  }
-  .sq .st-prop .px-icon {
-    width: 88px;
-    height: auto;
+  .sq .st-scene {
+    width: 200px;
   }
   .sq .st-tuck {
     width: 117px !important;
     height: auto !important;
   }
-    }
+  .sq .st-cells {
+    left: 24px;
+    bottom: 28px;
+  }
+}

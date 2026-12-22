@@ -1,34 +1,35 @@
 "use client";
 
-// One word that keeps changing, by pixels: the printed word turns into cells, every cell slides
-// to its place in the next word, and the next word settles back into print. Cells are paired in
-// reading order, so the change sweeps left to right and nothing jumps. The space the word takes
-// eases to the new width over the same time. It isn't a live region, so a screen reader reads
-// whichever word is there. Still under reduced motion.
+// One word that keeps changing, by pixels: the printed word breaks into cells that fall away like
+// punched chads, and the next word gathers out of loose cells and settles into print. The cells are
+// laid on the word's own box (its glyphs' top and baseline, not the line's), and once they have
+// gathered they hold still while the print fades in under them, so the pixels and the type line up.
+// It isn't a live region, so a screen reader reads whichever word is there. Still under reduced
+// motion.
 //
-// `pin` holds one word (the hero's "Hiring for" picks it); null lets the words cycle again.
+// `pin` holds one word (the hero's "Hiring for", the story's key words); null lets `words` cycle.
 import { useEffect, useRef, useState } from "react";
 import { reduced } from "@/components/squared";
-import { crisp, fontOf, sampleText, type PxText } from "@/components/squared/pixel-text";
+import { crisp, fontOf, sampleText, seeded } from "@/components/squared/pixel-text";
 
-const IN_MS = 140; // print to cells
-const MOVE_MS = 620; // cells slide
-const STAGGER = 160; // left to right
-const OUT_MS = 160; // cells to print
+const OUT_MS = 380;
+const IN_AT = 200;
+const IN_MS = 300;
+const SPREAD = 220;
+const SETTLE_MS = 200; // the gathered cells fade into the print, in place
 
-const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
-const clamp = (k: number) => Math.min(1, Math.max(0, k));
-
-export default function Cycle({ words, every = 2600, pin = null }: { words: string[]; every?: number; pin?: string | null }) {
-  const [word, setWord] = useState(words[0]);
+export default function Cycle({ words, every = 2400, pin = null }: { words: string[]; every?: number; pin?: string | null }) {
+  const [word, setWord] = useState(pin ?? words[0]);
+  const [fx, setFx] = useState(false);
   const box = useRef<HTMLSpanElement>(null);
   const text = useRef<HTMLSpanElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const shown = useRef(words[0]);
+  const shown = useRef(pin ?? words[0]);
   const raf = useRef(0);
+  const runs = useRef(0);
 
   useEffect(() => {
-    const morph = (to: string) => {
+    const swap = (to: string) => {
       const el = text.current;
       const cv = canvas.current;
       const wrap = box.current;
@@ -36,83 +37,92 @@ export default function Cycle({ words, every = 2600, pin = null }: { words: stri
       if (!el || !cv || !wrap || to === from) return;
       shown.current = to;
       cancelAnimationFrame(raf.current);
+      el.style.opacity = "";
       if (reduced() || document.hidden) {
-        el.style.opacity = "";
-        wrap.style.width = "";
+        setFx(false);
         setWord(to);
         return;
       }
       const cs = getComputedStyle(el);
       const size = parseFloat(cs.fontSize);
-      const lh = cs.lineHeight === "normal" ? size * 1.2 : parseFloat(cs.lineHeight);
-      const cell = Math.max(2, Math.round(size / 16));
+      const cell = Math.max(2, Math.round(size / 15));
       const font = fontOf(el);
-      const a = sampleText(from, font, cell, lh, 0.32);
-      const b = sampleText(to, font, cell, lh, 0.32);
-      const order = (t: PxText) => [...t.cells].sort((p, q) => p.x - q.x || p.y - q.y);
-      const A = order(a);
-      const B = order(b);
-      const n = Math.max(A.length, B.length, 1);
-      const pairs = Array.from({ length: n }, (_, k) => {
-        const s = A[Math.floor((k * A.length) / n)] ?? B[0];
-        const d = B[Math.floor((k * B.length) / n)] ?? A[0];
-        return { sx: s.x, sy: s.y, dx: d.x, dy: d.y, lag: (k / n) * STAGGER, lift: 3 + ((k * 7919) % 7) };
-      });
-
-      const pad = 32;
-      const W = Math.max(a.w, b.w) + pad * 2;
-      const H = lh + pad * 2;
-      const ctx = crisp(cv, W, H);
-      cv.style.left = `${-pad}px`;
-      cv.style.top = `${-pad}px`;
+      // the word's own box: its top is the glyphs' ascent line, wherever the line box puts it
+      const wr = el.getBoundingClientRect();
+      const br = wrap.getBoundingClientRect();
+      const a = sampleText(from, font, cell, wr.height);
+      const b = sampleText(to, font, cell, wr.height);
       const color = cs.color;
-
-      // hold the old width, then ease to the new one while the cells move
-      const w0 = wrap.getBoundingClientRect().width;
-      const m = document.createElement("canvas").getContext("2d")!;
-      m.font = font;
-      const w1 = m.measureText(to).width;
-      wrap.style.width = `${w0}px`;
-
-      const end = IN_MS + STAGGER + MOVE_MS + OUT_MS;
-      let swapped = false;
+      const pad = 48;
+      const W = Math.max(a.w, b.w) + pad * 2;
+      const H = wr.height + pad * 2;
+      const ctx = crisp(cv, W, H);
+      cv.style.left = `${wr.left - br.left - pad}px`;
+      cv.style.top = `${wr.top - br.top - pad}px`;
+      cv.style.opacity = "";
+      setFx(true);
+      setWord(to);
+      const rand = seeded(++runs.current * 97 + 13);
+      const out = a.cells.map((c) => ({ ...c, d: (c.x / a.w) * SPREAD * 0.6 + rand() * 120, vx: (rand() - 0.5) * 70, vy: -20 - rand() * 30 }));
+      const inn = b.cells.map((c) => ({ ...c, d: IN_AT + (c.x / b.w) * SPREAD + rand() * 90, ox: (rand() - 0.5) * 60, oy: -24 - rand() * 36 }));
+      const gathered = IN_AT + SPREAD + 90 + IN_MS;
+      const end = gathered + SETTLE_MS;
+      let settling = false;
       const t0 = performance.now();
-      const draw = (t: number) => {
-        const e = t - t0;
-        // the print fades into cells, and the next word's print fades back in over them
-        const cellsAlpha = Math.min(clamp(e / IN_MS), clamp((end - e) / OUT_MS));
-        el.style.opacity = String(1 - cellsAlpha);
-        if (!swapped && e >= IN_MS) {
-          swapped = true;
-          setWord(to);
-        }
-        wrap.style.width = `${w0 + (w1 - w0) * ease(clamp((e - IN_MS) / (STAGGER + MOVE_MS)))}px`;
+      const draw = (now: number) => {
+        const t = now - t0;
         ctx.clearRect(0, 0, W, H);
         ctx.fillStyle = color;
-        ctx.globalAlpha = cellsAlpha;
-        for (const p of pairs) {
-          const k = ease(clamp((e - IN_MS - p.lag) / MOVE_MS));
-          ctx.fillRect(pad + p.sx + (p.dx - p.sx) * k, pad + p.sy + (p.dy - p.sy) * k - Math.sin(Math.PI * k) * p.lift, cell, cell);
+        for (const c of out) {
+          const k = (t - c.d) / OUT_MS;
+          if (k >= 1) continue;
+          if (k <= 0) {
+            ctx.fillRect(pad + c.x, pad + c.y, cell, cell);
+            continue;
+          }
+          const s = k * (OUT_MS / 1000);
+          ctx.globalAlpha = 1 - k;
+          ctx.fillRect(pad + c.x + c.vx * s, pad + c.y + c.vy * s + 900 * s * s, cell, cell);
+          ctx.globalAlpha = 1;
         }
-        if (e < end) raf.current = requestAnimationFrame(draw);
+        for (const c of inn) {
+          const k = Math.min(1, (t - c.d) / IN_MS);
+          if (k <= 0) continue;
+          const e = 1 - (1 - k) ** 3;
+          ctx.globalAlpha = k;
+          ctx.fillRect(pad + c.x + c.ox * (1 - e), pad + c.y + c.oy * (1 - e), cell, cell);
+          ctx.globalAlpha = 1;
+        }
+        // every cell is home: the print comes up under them and the cells go, nothing moves
+        if (t >= gathered) {
+          if (!settling) {
+            settling = true;
+            el.style.opacity = "0";
+            setFx(false);
+          }
+          const f = Math.min(1, (t - gathered) / SETTLE_MS);
+          el.style.opacity = String(f);
+          cv.style.opacity = String(1 - f);
+        }
+        if (t < end) raf.current = requestAnimationFrame(draw);
         else {
           ctx.clearRect(0, 0, W, H);
           el.style.opacity = "";
-          wrap.style.width = "";
+          cv.style.opacity = "";
         }
       };
       raf.current = requestAnimationFrame(draw);
     };
 
     if (pin) {
-      morph(pin);
+      swap(pin);
       return;
     }
     if (reduced()) return;
     let i = Math.max(0, words.indexOf(shown.current));
     const tick = window.setInterval(() => {
       i = (i + 1) % words.length;
-      morph(words[i]);
+      swap(words[i]);
     }, every);
     return () => clearInterval(tick);
   }, [words, every, pin]);
@@ -121,7 +131,7 @@ export default function Cycle({ words, every = 2600, pin = null }: { words: stri
 
   return (
     <span ref={box} className="cy">
-      <span ref={text} className="cy-word">
+      <span ref={text} className="cy-word" data-fx={fx ? "1" : undefined}>
         {word}
       </span>
       <canvas ref={canvas} className="cy-fx" aria-hidden />

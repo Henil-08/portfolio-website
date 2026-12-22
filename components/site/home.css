@@ -126,6 +126,10 @@
   color: var(--sq-accent-text);
 }
 
+.sq .cy-word[data-fx] {
+  visibility: hidden;
+}
+
 .sq .cy-fx {
   position: absolute;
   pointer-events: none;
@@ -189,6 +193,7 @@
 }
 
 .sq .hc-body {
+  position: relative;
   min-height: 372px;
   padding: 22px 24px 24px;
   background: var(--sq-sticker);
@@ -196,6 +201,16 @@
   box-shadow:
     0 1px 0 rgba(var(--sq-shade), 0.1),
     0 16px 30px -18px rgba(var(--sq-shade), 0.5);
+}
+
+/* where Tuck stands: the card's top edge, right of the tabs */
+.sq .hc-perch {
+  position: absolute;
+  top: 0;
+  left: 230px;
+  right: 56px;
+  height: 8px;
+  pointer-events: none;
 }
 
 .sq .hc-title {
@@ -409,6 +424,90 @@
   outline: 2px solid var(--sq-rhod);
   outline-offset: 1px;
   animation: hc-blink 1.2s steps(2) infinite;
+}
+
+/* ------------------------------------------------------------ intro (after the sentence) */
+
+/* the picked mock: a kicker, a title, three labelled paragraphs (India, USA, Next) and a way to
+   reach me; Tuck celebrating on his line at the right */
+.sq .ab-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 40px;
+}
+
+.sq .ab-k {
+  margin: 0 0 14px;
+  font: 500 16px/1 var(--sq-pixel);
+  color: var(--sq-now-text);
+}
+
+.sq .ab-h {
+  margin: 0 0 26px;
+  font-weight: 900;
+  font-size: clamp(40px, 6cqi, 64px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.sq .ab-t {
+  margin: 0 0 18px;
+  max-width: 58ch;
+  font-size: clamp(19px, 2.1cqi, 24px);
+  line-height: 1.55;
+}
+
+.sq .ab-t b {
+  font-weight: 800;
+}
+
+.sq .ab-t mark {
+  color: inherit;
+  background: linear-gradient(transparent 62%, rgba(229, 51, 107, 0.4) 62% 92%, transparent 92%);
+}
+
+.sq .ab-lbl {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 9px 3px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--sq-card);
+  background: var(--sq-ink);
+  border-radius: 3px;
+  translate: 0 -3px;
+}
+
+.sq .ab-end {
+  margin-top: 30px;
+}
+
+.sq .ab-scene {
+  align-self: end;
+  display: flex;
+  justify-content: center;
+  border-bottom: 3px solid var(--sq-ink);
+}
+
+.sq .ab-tuck {
+  margin-bottom: -5px;
+}
+
+html[data-intro] .sq .sq-world,
+html[data-intro] .sq .sq-say {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@container (max-width: 760px) {
+  .sq .ab-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sq .ab-scene {
+    justify-content: start;
+    width: 180px;
+  }
 }
 
 /* ------------------------------------------------------------ projects deck (S02) */
