@@ -73,7 +73,8 @@
 .sq .site-main {
   container: page / inline-size;
   flex: 1;
-  padding-top: 12px;
+  /* no gap: the first sheet starts where the tab strip ends, so the tabs sit on its top edge */
+  padding-top: 0;
   padding-bottom: 32px;
 }
 
@@ -193,7 +194,7 @@
 
 @media (max-width: 760px) {
   html {
-    scroll-padding-top: 60px;
+    scroll-padding-top: 58px;
   }
   .sq .site-main,
   .sq .site-foot {

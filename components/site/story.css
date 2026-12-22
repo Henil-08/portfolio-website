@@ -3,7 +3,7 @@
    line at the right, a square per phrase at the bottom. Scrolling moves it on a phrase at a time. */
 
 .sq .st {
-  --st-top: 70px;
+  --st-top: 60px; /* the tab strip's height: the sheet sticks right under the tabs */
   position: relative;
 }
 

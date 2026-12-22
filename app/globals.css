@@ -5,7 +5,7 @@ html {
   text-size-adjust: 100%;
   background: #d8cfbc; /* chipboard, the desk, for overscroll */
   /* the index tabs stay at the top of the window; a jump to a section lands just under them */
-  scroll-padding-top: 72px;
+  scroll-padding-top: 60px; /* the tab strip's height: the section's top edge meets the tabs */
 }
 
 /* jumps within the page glide; under reduced motion they're instant */
