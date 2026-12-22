@@ -46,7 +46,8 @@ The site is one page for a visitor in a rush (owner, 2026-12-21): skim first, de
 - [x] Home without work examples: four numbers about me, story removed (owner, 2026-12-21).
 - [x] Story restored: disliking the sentence never meant deleting it (owner, 2026-12-21).
 - [x] Story tells my path in facts; the rejected sentence is gone (owner, 2026-12-21).
-- [ ] First page: build A (live GitHub), B (hiring for) and E (ask me), the options the owner liked.
+- [x] First page: recruiters' card (Hiring for, Ask me tabs), GitHub live at the fold, pixel morph, the picked sentence (owner, 2026-12-21).
+- [ ] Intro after the sentence: a paragraph in my voice, India to USA; owner picks from 3 to 4 options.
 - [ ] Résumé (S07): a print-ready sheet with the secondary lockup, email only.
 - [ ] Owner review of the one page; tune from his notes.
 

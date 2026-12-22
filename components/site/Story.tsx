@@ -1,6 +1,6 @@
 "use client";
 
-// How I got here, in one sentence told as you scroll (between the hero and the projects). The sentence
+// What I do, in one sentence told as you scroll (between the hero and the projects). The sentence
 // builds a phrase at a time; each phrase's key word first fills the sheet in big pixel type, then
 // settles into the sentence, and a pixel prop drops in beside Tuck doing something with it. The
 // sheet flips between card and iron on every beat. Plain
@@ -14,25 +14,22 @@ import "./story.css";
 type Beat = { text: string; word: string; icon: IconName; steps: Step[]; ink: "card" | "iron" };
 
 const S = {
-  read: [{ anim: "read", dur: 3 }],
-  carry: [{ anim: "carry", dur: 4 }],
   think: [
     { anim: "think", dur: 2.2 },
-    { anim: "idle", expr: "happy", dur: 1.2 },
+    { anim: "idle", expr: "curious", dur: 1.2 },
   ],
-  cheer: [
-    { anim: "celebrate", dur: 2 },
-    { anim: "idle", expr: "happy", dur: 1.2 },
+  knock: [{ anim: "knock", dur: 3 }],
+  ship: [
+    { anim: "carry", dur: 2.4 },
+    { anim: "celebrate", dur: 1.6 },
   ],
 } satisfies Record<string, Step[]>;
 
-// My path, in facts from the résumés (content/profile.ts chapters). No project examples, no numbers:
-// results live only in Projects and Experience (owner, 2026-12-21).
+// What I do, in general: no examples, no numbers, nothing from a project (owner's pick, 2026-12-21).
 const BEATS: Beat[] = [
-  { text: "I studied electronics in Ahmedabad,", word: "Ahmedabad", icon: "chip", steps: S.read, ink: "card" },
-  { text: "was a founding ML engineer at Hyperlab,", word: "Hyperlab", icon: "rocket", steps: S.carry, ink: "iron" },
-  { text: "came to Boston for a master's in data science,", word: "Boston", icon: "plane", steps: S.think, ink: "card" },
-  { text: "and now I build AI at Waters.", word: "Waters", icon: "laptop", steps: S.cheer, ink: "iron" },
+  { text: "I build what's missing,", word: "missing", icon: "notebook", steps: S.think, ink: "card" },
+  { text: "fix what's broken,", word: "broken", icon: "wrench", steps: S.knock, ink: "iron" },
+  { text: "and ship what works.", word: "works", icon: "parcel", steps: S.ship, ink: "card" },
 ];
 const N = BEATS.length;
 
@@ -88,7 +85,7 @@ export default function Story({ id }: { id?: string }) {
 
   const b = BEATS[cur];
   return (
-    <section ref={ref} className="st" id={id} aria-label="How I got here" style={{ ["--n" as string]: N }}>
+    <section ref={ref} className="st" id={id} aria-label="What I do" style={{ ["--n" as string]: N }}>
       <div className="st-stage" data-ink={b.ink}>
         {seen ? (
           <span className="st-focus" key={`f${cur}`} aria-hidden>
