@@ -48,6 +48,7 @@ The site is one page for a visitor in a rush (owner, 2026-12-21): skim first, de
 - [x] Story tells my path in facts; the rejected sentence is gone (owner, 2026-12-21).
 - [x] First page: recruiters' card (Hiring for, Ask me tabs), GitHub live at the fold, pixel morph, the picked sentence (owner, 2026-12-21).
 - [x] Story built as the picked mock; pixel breaking back with the hand-off fixed; Tuck on the recruiters' card; intro option 4 (owner, 2026-12-21).
+- [x] Speed and polish pass; Ask me answered by an AI over content/ (owner, 2026-12-30). His review is still open.
 - [ ] Résumé (S07): a print-ready sheet with the secondary lockup, email only.
 - [ ] Owner review of the one page; tune from his notes.
 
@@ -68,5 +69,4 @@ The site is one page for a visitor in a rush (owner, 2026-12-21): skim first, de
 ## Parked (only if the owner asks)
 
 - Night theme switch (the tokens already exist).
-- "Ask" answered by an AI over content/ (the Groq agent code is in git history before 5860ed4).
 - More Tuck jobs and easter eggs.
