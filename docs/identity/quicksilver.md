@@ -12,8 +12,9 @@ It should read as a serious AI engineer in five seconds: precise, calm, premium.
 4. **Two drops do the work.** They are the dots of the two j's in Gajjar. They leave the name and become whatever is needed: slider handles, the switch, thinking, a bullet, a full stop. There is only ever one pair.
 5. **The metal is the word, not a picture of it.** When a sentence has a metal word in it, the rest of the sentence runs above and below. Never repeat the word in the text.
 6. **It flows.** Metal melts, joins, splits and swings back. It never fades or snaps. Reduced motion shows the finished shape, still.
-7. **One thing per screen.** The first screen is his name and the pitch only.
-8. No mascot, no paper, no pixels.
+7. **One thing per screen.** The first screen is the nav, his name and the pitch, nothing else.
+8. **Data is set in type.** Loose letters carry numbers too: more is wider and heavier. No charts made of dots or squares.
+9. No mascot, no paper, no pixels.
 
 ## Colour
 
