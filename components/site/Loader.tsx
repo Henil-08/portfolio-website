@@ -1,8 +1,8 @@
 "use client";
 
 // The first thing on a first visit, and it becomes the page: my name builds itself out of pixel
-// cells on squared paper while Tuck walks along the top of it laying them, as fast as the page
-// really loads (fonts, then load; never quicker than MIN_MS). Complete, the cells punch out and
+// cells on squared paper while Tuck walks along the top of it laying them, as soon as
+// the fonts are in (never quicker than MIN_MS; pictures further down never hold it up). Complete, the cells punch out and
 // the printed name is underneath; then the paper fades and the name flies to its place as the
 // hero's headline, where the real one takes over. Once per visit (sessionStorage), never under
 // reduced motion; a click or a key skips to the end. The inline script (loader-script.ts) hides it
@@ -14,9 +14,9 @@ import { profile } from "@/content/profile";
 import { LOADER_KEY as KEY } from "./loader-script";
 import "./loader.css";
 
-const MIN_MS = 1500;
-const PRINT_MS = 650;
-const FLY_MS = 720;
+const MIN_MS = 650;
+const PRINT_MS = 380;
+const FLY_MS = 460;
 
 type Phase = "build" | "print" | "fly" | "gone";
 
@@ -34,7 +34,7 @@ export default function Loader() {
   const cv = useRef<HTMLCanvasElement>(null);
   const [phase, setPhase] = useState<Phase>("build");
   const [p, setP] = useState(0);
-  const [front, setFront] = useState(0);
+  const walker = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = ref.current!;
@@ -75,11 +75,8 @@ export default function Loader() {
     document.fonts.ready.then(() => {
       if (ended) return;
       sample();
-      bump(0.6);
+      bump(1);
     });
-    if (document.readyState === "complete") bump(1);
-    else addEventListener("load", () => bump(1), { once: true });
-    timers.push(window.setTimeout(() => bump(1), 3000));
 
     const drawBuild = (q: number) => {
       if (!px) return;
@@ -95,7 +92,8 @@ export default function Loader() {
         const fresh = n - i < 24 ? (24 - (n - i)) / 24 : 0; // the newest cells are still dropping in
         ctx.fillRect(c.x, c.y - fresh * px.cell * 3, px.cell, px.cell);
       }
-      setFront(n ? (px.cells[n - 1]?.x ?? 0) / px.w : 0);
+      // straight to the element: a React render per frame would be the slow way
+      if (walker.current) walker.current.style.translate = `${Math.round(n ? px.cells[n - 1].x : 0)}px 0`;
     };
 
     // the cells punch out (fall away like chads) and the printed name is underneath
@@ -103,7 +101,7 @@ export default function Loader() {
       if (!px) return;
       const ctx = cv.current!.getContext("2d")!;
       const rand = seeded(11);
-      const bits = px.cells.map((c) => ({ ...c, d: rand() * 260, vx: (rand() - 0.5) * 90, vy: -30 - rand() * 50 }));
+      const bits = px.cells.map((c) => ({ ...c, d: rand() * 130, vx: (rand() - 0.5) * 90, vy: -30 - rand() * 50 }));
       const p0 = performance.now();
       const { w, h, cell, color } = px;
       const step = (now: number) => {
@@ -111,18 +109,18 @@ export default function Loader() {
         ctx.clearRect(0, 0, w, h);
         ctx.fillStyle = color;
         for (const b of bits) {
-          const k = (t - b.d) / 380;
+          const k = (t - b.d) / 250;
           if (k >= 1) continue;
           if (k <= 0) {
             ctx.fillRect(b.x, b.y, cell, cell);
             continue;
           }
-          const s = k * 0.38;
+          const s = k * 0.25;
           ctx.globalAlpha = 1 - k;
           ctx.fillRect(b.x + b.vx * s, b.y + b.vy * s + 1400 * s * s, cell, cell);
           ctx.globalAlpha = 1;
         }
-        if (t < 700) requestAnimationFrame(step);
+        if (t < 400) requestAnimationFrame(step);
         else ctx.clearRect(0, 0, w, h);
       };
       requestAnimationFrame(step);
@@ -174,9 +172,9 @@ export default function Loader() {
 
     const loop = (now: number) => {
       const goal = Math.min(target, (now - t0) / MIN_MS);
-      shown += (goal - shown) * 0.14;
-      if (goal >= 1 && shown > 0.99 && px) return end(false);
-      setP(shown);
+      shown += (goal - shown) * 0.3;
+      if (goal >= 1 && shown > 0.98 && px) return end(false);
+      setP(Math.round(shown * 20) / 20); // steps of 5%, so most frames render nothing
       drawBuild(shown);
       raf = requestAnimationFrame(loop);
     };
@@ -205,7 +203,7 @@ export default function Loader() {
             {profile.name}
           </span>
           <canvas ref={cv} className="ld-px" />
-          <span className="ld-tuck" style={{ left: `calc(${front * 100}% - 70px)` }}>
+          <span ref={walker} className="ld-tuck">
             <Sprite anim={phase === "build" ? "carry" : "celebrate"} scale={4} />
           </span>
         </div>

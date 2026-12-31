@@ -82,14 +82,20 @@ export function fit(canvas: HTMLCanvasElement, w: number, h: number) {
 
 export const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// One clock for every small canvas on the page; each draws only while it is on screen.
+// One clock for every small canvas on the page; each draws only while it is on screen. The sprites
+// are 10 fps, so the clock ticks 20 times a second, not once per screen refresh.
+const TICK_MS = 1000 / 20 - 2;
 type Tick = (t: number) => void;
 const subs = new Set<Tick>();
 let raf = 0;
 let t0 = 0;
+let ticked = -1e9;
 const loop = (now: number) => {
   if (!t0) t0 = now;
-  subs.forEach((f) => f((now - t0) / 1000));
+  if (now - ticked >= TICK_MS) {
+    ticked = now;
+    subs.forEach((f) => f((now - t0) / 1000));
+  }
   raf = subs.size ? requestAnimationFrame(loop) : 0;
 };
 export const sub = (f: Tick) => {

@@ -12,11 +12,11 @@ import { useEffect, useRef, useState } from "react";
 import { reduced } from "@/components/squared";
 import { crisp, fontOf, sampleText, seeded } from "@/components/squared/pixel-text";
 
-const OUT_MS = 380;
-const IN_AT = 200;
-const IN_MS = 300;
-const SPREAD = 220;
-const SETTLE_MS = 200; // the gathered cells fade into the print, in place
+const OUT_MS = 280;
+const IN_AT = 110;
+const IN_MS = 220;
+const SPREAD = 130;
+const SETTLE_MS = 120; // the gathered cells fade into the print, in place
 
 export default function Cycle({ words, every = 2400, pin = null }: { words: string[]; every?: number; pin?: string | null }) {
   const [word, setWord] = useState(pin ?? words[0]);
@@ -63,9 +63,9 @@ export default function Cycle({ words, every = 2400, pin = null }: { words: stri
       setFx(true);
       setWord(to);
       const rand = seeded(++runs.current * 97 + 13);
-      const out = a.cells.map((c) => ({ ...c, d: (c.x / a.w) * SPREAD * 0.6 + rand() * 120, vx: (rand() - 0.5) * 70, vy: -20 - rand() * 30 }));
-      const inn = b.cells.map((c) => ({ ...c, d: IN_AT + (c.x / b.w) * SPREAD + rand() * 90, ox: (rand() - 0.5) * 60, oy: -24 - rand() * 36 }));
-      const gathered = IN_AT + SPREAD + 90 + IN_MS;
+      const out = a.cells.map((c) => ({ ...c, d: (c.x / a.w) * SPREAD * 0.6 + rand() * 70, vx: (rand() - 0.5) * 70, vy: -20 - rand() * 30 }));
+      const inn = b.cells.map((c) => ({ ...c, d: IN_AT + (c.x / b.w) * SPREAD + rand() * 60, ox: (rand() - 0.5) * 60, oy: -24 - rand() * 36 }));
+      const gathered = IN_AT + SPREAD + 60 + IN_MS;
       const end = gathered + SETTLE_MS;
       let settling = false;
       const t0 = performance.now();

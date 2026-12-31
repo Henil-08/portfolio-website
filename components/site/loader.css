@@ -24,7 +24,7 @@
 .sq .ld-bg {
   position: absolute;
   inset: 0;
-  transition: opacity 520ms var(--sq-lay);
+  transition: opacity 320ms var(--sq-lay);
 }
 
 .sq .ld-mid {
@@ -64,9 +64,10 @@
 /* Tuck walks along the top of the name, at the edge of what's built */
 .sq .ld-tuck {
   position: absolute;
+  left: -70px;
   bottom: calc(100% - 0.1em);
   font-size: clamp(48px, 9.5vw, 128px);
-  transition: left 90ms linear;
+  transition: translate 90ms linear;
 }
 
 .sq .ld-pct {
@@ -85,7 +86,7 @@
 .sq .ld[data-phase="fly"] .ld-pct,
 .sq .ld[data-phase="fly"] .ld-foot {
   opacity: 0;
-  transition: opacity 420ms var(--sq-lay);
+  transition: opacity 320ms var(--sq-lay);
 }
 
 .sq .ld[data-phase="fly"] {

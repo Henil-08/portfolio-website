@@ -111,7 +111,17 @@ export default function Tuck({ ledgeSelector = "[data-ledge]", ledges: extraLedg
       const bottom = scrollY + innerHeight * 1.5;
       const out: TextLine[] = [];
       const seen = new Map<Element, boolean>();
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      // whole sections away from the window, and anything inert or drawn, are skipped unread
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, (n) => {
+        if (n.nodeType === Node.TEXT_NODE) return NodeFilter.FILTER_ACCEPT;
+        const e = n as Element;
+        if (e.hasAttribute("inert") || e.hasAttribute("hidden") || e.getAttribute("role") === "img" || e.tagName === "SCRIPT") return NodeFilter.FILTER_REJECT;
+        if (e.tagName === "SECTION") {
+          const r = e.getBoundingClientRect();
+          if (r.bottom + scrollY < top || r.top + scrollY > bottom) return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_SKIP;
+      });
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
         if (!n.nodeValue || !n.nodeValue.trim()) continue;
         const p = n.parentElement;
@@ -677,7 +687,19 @@ export default function Tuck({ ledgeSelector = "[data-ledge]", ledges: extraLedg
     let scanT = 0;
     let lastScrollY = scrollY;
 
+    // a section with its own Tuck is on screen and this one is faded out (home.css, story.css)
+    const html = document.documentElement;
+    const away = () => html.hasAttribute("data-hero") || html.hasAttribute("data-story") || html.hasAttribute("data-intro");
+
     const tick = (now: number) => {
+      if (away()) {
+        // nobody sees him: no scanning, no drawing, and a fresh look around when he's back
+        last = now;
+        lastScrollY = scrollY;
+        scanT = 0;
+        raf = requestAnimationFrame(tick);
+        return;
+      }
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       st.clock += dt;

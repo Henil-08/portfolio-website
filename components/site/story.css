@@ -25,8 +25,8 @@
   box-shadow: var(--sq-laid);
   overflow: hidden;
   transition:
-    background-color 450ms var(--sq-lay),
-    color 450ms var(--sq-lay);
+    background-color 260ms var(--sq-lay),
+    color 260ms var(--sq-lay);
 }
 
 /* the sheet flips to iron: card-coloured type on dark stock */
@@ -63,8 +63,8 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   transition:
-    opacity 400ms,
-    background-size 500ms var(--sq-lay);
+    opacity 220ms,
+    background-size 300ms var(--sq-lay);
 }
 
 .sq .st-phrase + .st-phrase::before {
@@ -131,7 +131,7 @@ html[data-story] .sq .sq-say {
 /* the story plays only with motion allowed: a tall section, the sheet stuck under the tabs */
 @media (prefers-reduced-motion: no-preference) {
   .sq .st {
-    height: calc(var(--n) * 62svh + 100svh);
+    height: calc(var(--n) * 42svh + 100svh);
   }
   .sq .st-stage {
     position: sticky;
