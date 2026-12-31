@@ -15,7 +15,7 @@ The site is in **Quicksilver** ([docs/identity/quicksilver.md](identity/quicksil
 
 When a section goes up, point its line in `lib/places.ts` at its anchor.
 
-- [ ] Projects: all ten, from content/projects.ts, with their screenshots (public/projects).
+- [ ] Projects: all ten, from content/projects.ts, with their screenshots (public/projects). **Three options are up for the owner to pick from** at /options/projects: A, ten names that open up; B, the result in metal; C, the terminal slab. Build the picked one into components/, then delete app/options.
 - [ ] Experience, education and skills: content/experience.ts, content/skills.ts.
 - [ ] Research: content/publications.ts, with live citation counts (lib/citations.ts).
 - [ ] About: his approved words are in content/intro.ts.
