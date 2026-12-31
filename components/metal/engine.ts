@@ -72,7 +72,7 @@ export async function createMetal({ hero, signal, onStep }: { hero: HTMLElement;
   if (signal.aborted) return null;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const els = [...document.querySelectorAll<HTMLElement>("[data-metal]")];
-  const chars = [...new Set(els.flatMap((e) => [...(e.dataset.metal ?? ""), ...(e.dataset.chars ?? "")].filter((c) => c !== " " && c !== "/")))];
+  const chars = [...new Set(els.flatMap((e) => [...(e.dataset.metal ?? "").replace(/[ /]/g, ""), ...(e.dataset.chars ?? "")]))];
 
   const cv = document.createElement("canvas");
   cv.className = "metal";
