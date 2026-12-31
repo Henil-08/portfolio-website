@@ -1,0 +1,42 @@
+# Quicksilver
+
+The identity since 2026-12-30. Henil Gajjar's initials are Hg, the symbol for mercury, so his name is made of it.
+
+It should read as a serious AI engineer in five seconds: precise, calm, premium. One crafted moment per screen, everything around it quiet.
+
+## Rules
+
+1. **Metal is the moment.** One piece of metal type per screen, big (letters about 100px tall or more). At small sizes the metal gets noisy: use the flat mark.
+2. **All the colour is in the metal.** The palette has none, and there is no accent. Graphite marks what you can press and what's on.
+3. **Loose for names and headlines, exact for reading.** Each letter in a loose word has its own width and weight. Body copy, labels, answers and buttons are always straight.
+4. **Two drops do the work.** They are the dots of the two j's in Gajjar. They leave the name and become whatever is needed: slider handles, the switch, thinking, a bullet, a full stop. There is only ever one pair.
+5. **It flows.** Metal melts, joins, splits and swings back. It never fades or snaps. Reduced motion shows the finished shape, still.
+6. No mascot, no paper, no pixels.
+
+## Colour
+
+| Name | Hex | Use |
+|---|---|---|
+| White | #FFFFFF | The page |
+| Silver | #ECECEE (light surfaces), #E7E8EA (swatch) | Fields, second buttons, the picked option |
+| Grey | #6B6E75 | Second-level text |
+| Graphite | #17181B | Text, main button |
+| Night | #101114 | A dark screen, used rarely |
+
+**The metal:** neutral silver. Shadows go slate and indigo, whites a touch lavender. Light splits where a reflection turns: blue and violet, plus a thin amber edge coming out of the dark. Guide, by area of the name: about 70% neutral, 25% cool, 5% warm. Yellow never fills a surface.
+
+## Type
+
+Archivo variable (width 62 to 125, weight 100 to 900). Loose letters pick from six settings, listed in `LOOSE` in metal.js. Reading text: width 100, weight 400 to 600.
+
+## Mark
+
+Hg, with a wide heavy H (125, 880) and a narrower g (75, 480). Flat in graphite, white or grey. In metal only when it's big.
+
+## Copy
+
+As before: short, plain, first person, no invented facts, no separator glyphs, project results only in Projects and Experience.
+
+## Where it lives
+
+Local previews (not in git): `public/_options/brand/quicksilver.html` (the language), `first-pages.html` (pages one and two), `metal.js` (the engine, WebGL2). The engine moves into the app when the owner approves the pages.

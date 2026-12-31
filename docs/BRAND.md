@@ -1,4 +1,9 @@
-# Brand: Squared
+# Brand: Quicksilver (Squared until the site is rebuilt)
+
+**Quicksilver is the identity since 2026-12-30:** [docs/identity/quicksilver.md](identity/quicksilver.md). New screens are designed in it.
+The live site still runs on Squared, described below, until the owner approves the new pages. Don't extend Squared, and don't restyle the live site before that approval.
+
+---
 
 The identity for the site, the résumé and everything Henil publishes. **Read this before any UI work.**
 
@@ -16,6 +21,7 @@ Everything before Squared (the 3D game, the Datasheet brand and the rejected ide
 
 | Date | Decision |
 |---|---|
+| 2026-12-30 | Owner reopened the whole identity: the site "feels like designed by 10 year old", first two pages 4/10, Apps I use 9/10, the rest 7/10. **Tuck is dropped.** From four languages (Mercury, Double J, Dial, Corpus) he took Mercury's metal, Dial's loose letters and Double J's two dots: **Quicksilver**. Blue and yellow live **inside the metal's reflections only**, mostly cool with thin warm edges, never in the palette. **No accent colour** ("NONE IS FINE"): graphite marks what you can press. First two pages are being designed in it as a preview; not approved yet. |
 | 2026-12-30 | Owner: the site "still feels sluggish and not polished", component libraries allowed if needed, and use the free Groq API in the env file for the AI parts. Done, awaiting his review: the loader, the story, the word change and the numbers are quicker; the paper grain is fainter; spacing pass on every section; screenshots open in place; the deck follows the finger; **Ask me answers any question with an AI**, from content/ only. No library was needed. |
 | 2026-12-21 | Owner: the nav tabs sit **behind the page** (cut off at the sheet's top edge, so a hovered tab never comes loose). **Tuck lives on the recruiters' card** right of its tabs: walking, saying hi, knocking, sitting, peeking, reacting to clicks (HeroTuck). The first page is laid **on the language**: squares of the paper and the spacing scale, no arbitrary values; the card no longer tilts (content stays square to its sheet). |
 | 2026-12-21 | Owner, angry: "you give me a mock, I pick one, and you keep the old." **A picked mock is built as the mock, replacing what was there.** The story is now the sentence mock (big pixel key word, sentence, Tuck on his line, squares, card/iron); the props are gone ("worthless"). The pixel word change is the **breaking** animation again (he never asked for a morph); only its hand-off is fixed: cells laid on the word's own box, then the print fades in under them. **Tuck stands on the recruiters' card, right of the tabs. Hiring for starts on AI engineer.** Intro: option 4, "Two countries, one thread" (India, USA, Next). |

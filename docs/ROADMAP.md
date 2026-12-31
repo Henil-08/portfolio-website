@@ -1,5 +1,12 @@
 # Roadmap: the Squared site
 
+> **2026-12-30: the identity is now Quicksilver** (docs/identity/quicksilver.md). What's below is the Squared site that is still live. Next, in order:
+>
+> - [x] Language agreed with the owner.
+> - [ ] First two pages (name, sentence) as a preview, for his review.
+> - [ ] The other sections in Quicksilver. "Apps I use" scored 9/10: keep its idea and change only its skin.
+> - [ ] Build it into the app: metal engine as a component, Squared and Tuck removed, Safari, Firefox and real phones checked.
+
 Started 2026-12-21. The old 3D game site is gone (commit 5860ed4) and this site is being built from scratch in **Squared**.
 
 - The spec is docs/identity/squared.md. The live reference is /docs/squared and the system code is components/squared/. Decisions are logged in docs/BRAND.md.
