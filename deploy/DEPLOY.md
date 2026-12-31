@@ -31,6 +31,7 @@ Create `~/portfolio/.env` on the VM (see `.env.example` in the repo root):
 ```bash
 NEXT_PUBLIC_SITE_URL=https://yourdomain.com
 DOMAIN=yourdomain.com      # or :80 if you have no domain yet
+GROQ_API_KEY=...           # the Ask me field; without it only the ready questions answer
 ```
 
 ## 3. Domain (optional but recommended)

@@ -2,7 +2,7 @@
 
 // Tuck's own spot on the recruiters' card, right of its tabs. He lives there on a loop: says hi,
 // wanders to the tabs and knocks on them, yawns, sits, peeks over the card's edge and jumps.
-// Click him and he reacts. While he's on screen the loose Tuck steps out (html[data-hero]).
+// Click him and he reacts; while Ask me is working on an answer he thinks (`thinking`). While he's on screen the loose Tuck steps out (html[data-hero]).
 // Reduced motion: he stands still and only answers clicks.
 import { useEffect, useRef, useState } from "react";
 import { Sprite, reduced } from "@/components/squared";
@@ -40,7 +40,7 @@ const posAt = (k: number) => {
   return 1;
 };
 
-export default function HeroTuck() {
+export default function HeroTuck({ thinking = false }: { thinking?: boolean }) {
   const stage = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState(0); // how far he can walk, in px
   const [still, setStill] = useState(false);
@@ -77,7 +77,8 @@ export default function HeroTuck() {
 
   // play the script: each beat waits out its time, a walk waits until he gets there
   useEffect(() => {
-    if (still || poke || !room) return;
+    const hold = thinking && !walking; // he finishes his walk first
+    if (still || poke || hold || !room) return;
     const t = setTimeout(
       () => {
         setFrom(null);
@@ -86,7 +87,7 @@ export default function HeroTuck() {
       walking ? move : (beat.dur ?? 1000),
     );
     return () => clearTimeout(t);
-  }, [i, poke, room, still, walking, move, beat.dur]);
+  }, [i, poke, room, still, walking, move, beat.dur, thinking]);
 
   useEffect(() => {
     if (!poke) return;
@@ -104,8 +105,9 @@ export default function HeroTuck() {
     setPoke(POKES[pokes.current++ % POKES.length]);
   };
 
-  const anim = still ? (poke ? "wave" : "idle") : poke ? "celebrate" : beat.anim;
-  const say = poke ?? (still ? null : beat.say);
+  const busy = thinking && !walking && !poke;
+  const anim = busy ? "think" : still ? (poke ? "wave" : "idle") : poke ? "celebrate" : beat.anim;
+  const say = poke ?? (still || busy ? null : beat.say);
   const steps = Math.max(1, Math.round(((move / 1000) * PX_S) / SCALE));
 
   return (
