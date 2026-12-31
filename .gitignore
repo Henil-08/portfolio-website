@@ -51,3 +51,6 @@ next-env.d.ts
 
 # graphify
 graphify-out/
+
+# The making-of journal (scripts/journal.mjs): his raw words, private until he publishes them
+/journal/
