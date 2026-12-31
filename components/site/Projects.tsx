@@ -5,12 +5,13 @@
 // project's own screenshots from its repo (or its specs, when the repo has none). "Details" opens
 // what I did in place (only where the pictures take that spot); a flip closes it.
 // Flip with the tabs (which also show the ones you've seen), Previous and Next, the arrow keys
-// while the deck is on screen, or a swipe. A flip is a quick paper move (200ms); under reduced
+// while the deck is on screen, or a swipe (the sheet follows the finger). A flip is a quick paper move (200ms); under reduced
 // motion the sheet is simply swapped. /#<slug> opens that project.
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Paper, PunchNumber, reduced, tuck } from "@/components/squared";
 import { projects, type Project } from "@/content/projects";
+import Lightbox from "./Lightbox";
 import { nudge } from "./nudge";
 import { Heading, NextUp, SectionHead } from "./Section";
 import "./home.css";
@@ -136,15 +137,35 @@ export default function Projects({ id, level = 2, next, deepLinks = false }: Pro
 
   // a sideways swipe on the sheet flips it; up and down stay the page's own scroll
   const onDown = (e: PointerEvent) => {
-    if (e.pointerType !== "mouse") swipe.current = { x: e.clientX, y: e.clientY, t: performance.now() };
+    if (e.pointerType !== "mouse" && !(e.target as Element).closest("dialog")) swipe.current = { x: e.clientX, y: e.clientY, t: performance.now() };
+  };
+  // the sheet goes with the finger; straight to its style, no render per move
+  const sheetOn = () => stage.current?.querySelector<HTMLElement>(".dk-sheet[data-on]") ?? null;
+  const onMove = (e: PointerEvent) => {
+    const s = swipe.current;
+    const el = sheetOn();
+    if (!s || !el || reduced()) return;
+    const dx = e.clientX - s.x;
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - s.y)) el.style.transform = `translateX(${Math.round(dx)}px) rotate(${(dx / 90).toFixed(2)}deg)`;
+  };
+  /** Let go of the sheet: it's laid back down, or, on a flip, slides away from where it is. */
+  const letGo = (flipped: boolean) => {
+    swipe.current = null;
+    const el = sheetOn();
+    const from = el?.style.transform;
+    if (!el || !from) return;
+    if (flipped) return void window.setTimeout(() => (el.style.transform = ""), FLIP_MS + 20);
+    el.style.transform = "";
+    el.animate([{ transform: from }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.3,1.5,.5,1)" });
   };
   const onUp = (e: PointerEvent) => {
     const s = swipe.current;
-    swipe.current = null;
     if (!s) return;
     const dx = e.clientX - s.x;
-    const dy = e.clientY - s.y;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5 && performance.now() - s.t < 700) go(cur + (dx < 0 ? 1 : -1));
+    const quick = performance.now() - s.t < 300;
+    const flips = Math.abs(dx) > (quick ? 40 : 96) && Math.abs(dx) > Math.abs(e.clientY - s.y) * 1.5;
+    letGo(flips);
+    if (flips) go(cur + (dx < 0 ? 1 : -1));
   };
 
   return (
@@ -178,7 +199,7 @@ export default function Projects({ id, level = 2, next, deepLinks = false }: Pro
         </div>
 
         <div className="dk-main">
-          <div className="dk-stage" ref={stage} data-ledge="the deck" onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => (swipe.current = null)}>
+          <div className="dk-stage" ref={stage} data-ledge="the deck" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => letGo(false)}>
             {projects.map((p, i) => {
               const on = i === cur;
               const out = leaving?.i === i;
@@ -198,7 +219,7 @@ export default function Projects({ id, level = 2, next, deepLinks = false }: Pro
                       <header className="dk-top">
                         {p.headline ? (
                           <div className="dk-num">
-                            <PunchNumber key={on ? `on-${shown}` : "off"} value={p.headline.value} cell={7} delay={250} />
+                            <PunchNumber key={on ? `on-${shown}` : "off"} value={p.headline.value} cell={7} delay={60} />
                             <p className="dk-num-label">{p.headline.label}</p>
                           </div>
                         ) : null}
@@ -285,9 +306,11 @@ function Points({ points }: { points: string[] }) {
 }
 
 /** The project's pictures from its repo: one screenshot at a time with a row of thumbnails, or, for
- * emoji, a few of them laid on the paper. A click on a screenshot opens it full size. */
+ * emoji, a few of them laid on the paper. They're all loaded with
+ * the sheet, so a thumbnail swaps at once. A click on a screenshot opens it full size (Lightbox). */
 function Shots({ p }: { p: Project }) {
   const [i, setI] = useState(0);
+  const [big, setBig] = useState(false);
   const shots = p.shots!;
   if (p.shotStyle === "sticker")
     return (
@@ -302,9 +325,12 @@ function Shots({ p }: { p: Project }) {
   const s = shots[i];
   return (
     <figure className="dk-shot">
-      <a className="dk-shot-frame" href={s.src} target="_blank" rel="noopener noreferrer" aria-label={`${s.alt}, full size`}>
-        <Image key={s.src} src={s.src} alt={s.alt} width={s.w} height={s.h} sizes="(max-width: 860px) 90vw, 480px" />
-      </a>
+      <button type="button" className="dk-shot-frame" onClick={() => setBig(true)} aria-label={`${s.alt}, full size`}>
+        {shots.map((t, k) => (
+          <Image key={t.src} src={t.src} alt="" width={t.w} height={t.h} sizes="(max-width: 860px) 90vw, 480px" data-on={k === i ? "1" : undefined} />
+        ))}
+      </button>
+      {big ? <Lightbox shots={shots} at={i} onAt={setI} onClose={() => setBig(false)} /> : null}
       <figcaption className="dk-shot-cap">{s.alt}</figcaption>
       {shots.length > 1 ? (
         <div className="dk-thumbs" role="group" aria-label="Screenshots">

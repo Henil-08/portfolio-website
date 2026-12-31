@@ -17,16 +17,18 @@ export type TimelineProps = {
   chapters?: Chapter[];
   /** px per month: one square of the paper. Default 10. */
   month?: number;
+  /** at least this many months of paper, so the sheet can fill its section */
+  minMonths?: number;
   /** the strip open on first render; default the first role */
   initial?: string | null;
 };
 
 /** Squared-paper career timeline with a "walk it with Tuck" tour. Works without Tuck: every strip is a button. */
-export default function Timeline({ now, spans, chapters, month: M = 10, initial = "r0" }: TimelineProps) {
+export default function Timeline({ now, spans, chapters, month: M = 10, minMonths = 0, initial = "r0" }: TimelineProps) {
   const all = spans ?? careerSpans();
   const first = Math.min(...all.map((s) => s.start));
   const x0 = yearOf(first) * 12;
-  const x1 = now + 3;
+  const x1 = Math.max(now + 3, x0 + minMonths);
   const W = x1 - x0;
   const px = (m: number) => (m - x0) * M;
   const years: number[] = [];
@@ -39,8 +41,8 @@ export default function Timeline({ now, spans, chapters, month: M = 10, initial 
   // on a narrow screen the paper scrolls sideways: start at the right-hand end, at now
   useEffect(() => {
     const p = pane.current;
-    if (p && p.scrollWidth > p.clientWidth) p.scrollLeft = p.scrollWidth;
-  }, []);
+    if (p && p.scrollWidth > p.clientWidth) p.scrollLeft = (now + 6 - x0) * M - p.clientWidth;
+  }, [now, x0, M]);
   const sel = all.find((s) => s.id === open) ?? null;
 
   const walk = () => {

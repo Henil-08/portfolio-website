@@ -14,7 +14,7 @@
 
 .sq .sec {
   position: relative;
-  padding: 64px 72px 48px;
+  padding: 72px 72px 48px;
 }
 
 .sq .sec-head {
@@ -37,13 +37,13 @@
   line-height: 1.4;
   color: var(--sq-ink-2);
   max-width: 52ch;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .sq .sec-next {
   display: flex;
   justify-content: flex-end;
-  margin-top: 28px;
+  margin-top: 24px;
   font-size: 18px;
 }
 
@@ -263,9 +263,6 @@
   box-shadow: var(--sq-lifted);
   opacity: 0;
   translate: -50% 4px;
-  transition:
-    opacity 0.12s var(--sq-frame),
-    translate 0.32s var(--sq-lay);
 }
 
 .sq .ht-say::after {
@@ -279,9 +276,11 @@
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
+/* it goes at once: his words are gone by then, and an empty slip shouldn't linger */
 .sq .ht-say[data-on="1"] {
   opacity: 1;
   translate: -50% 0;
+  transition: translate 0.32s var(--sq-lay);
 }
 
 /* the card's Tuck is the Tuck while the hero is on screen */
@@ -359,14 +358,94 @@ html[data-hero] .sq .sq-say {
   }
 }
 
+/* Ask me keeps the card's height whatever the answer: the slip takes what's left and scrolls */
+.sq .hc-ask {
+  display: grid;
+  grid-template-rows: 24px 44px minmax(96px, 1fr) auto;
+  gap: 12px;
+  height: 336px;
+}
+
+.sq .hc-ask-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sq .hc-ask-head .hc-title {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.sq .hc-ask-head .sq-tags {
+  flex-wrap: nowrap;
+  gap: 4px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.sq .hc-form {
+  display: flex;
+  gap: 8px;
+}
+
+.sq .hc-form textarea {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  /* one whole line at a time, so a long question never shows half of the next one */
+  padding: 0 12px;
+  font: 500 17px/44px var(--sq-print);
+  color: var(--sq-ink);
+  background: var(--sq-card);
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px rgba(var(--sq-shade), 0.4);
+  resize: none;
+  scrollbar-width: none;
+}
+
+.sq .hc-form textarea::placeholder {
+  font-style: italic;
+  color: var(--sq-ink-2);
+}
+
+.sq .hc-form button {
+  min-width: 60px;
+  height: 44px;
+  font: 700 17px/1 var(--sq-print);
+  color: var(--sq-card);
+  background: var(--sq-ink);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.sq .hc-form button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .sq .hc-slip {
-  min-height: 120px;
-  margin: 0 0 24px;
-  padding: 12px 18px;
-  font: 500 19px/24px var(--sq-pixel);
+  min-height: 0;
+  margin: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 12px;
+  font: 500 17px/22px var(--sq-pixel);
   color: var(--sq-card);
   background: var(--sq-ink);
   border-radius: 4px;
+}
+
+/* what was asked, on one line over the answer */
+.sq .hc-asked {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--sq-patina-lit);
 }
 
 .sq .hc-slip a {
@@ -389,9 +468,12 @@ html[data-hero] .sq .sq-say {
   }
 }
 
-.sq .hc-qs button {
+.sq .hc-qs :is(button, a) {
+  display: inline-flex;
+  align-items: center;
   min-height: 36px;
   padding: 0 14px;
+  text-decoration: none;
   font: 700 15px/1 var(--sq-print);
   color: var(--sq-ink);
   background: var(--sq-sticker);
@@ -404,8 +486,15 @@ html[data-hero] .sq .sq-say {
   transition: translate 0.2s var(--sq-lay);
 }
 
-.sq .hc-qs button:hover {
+.sq .hc-qs :is(button, a):hover {
   translate: 0 -1px;
+}
+
+.sq .hc-qs .hc-again {
+  background: none;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .sq .hc-qs button[aria-pressed="true"] {
@@ -615,7 +704,7 @@ html[data-intro] .sq .sq-say {
   display: grid;
   grid-template-columns: 272px minmax(0, 1fr);
   align-items: start;
-  margin-top: 36px;
+  margin-top: 48px;
 }
 
 .sq .dk-tabs {
@@ -719,13 +808,13 @@ html[data-intro] .sq .sq-say {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 32px 44px 36px;
+  padding: 48px;
   background: var(--sq-stock) var(--sq-grain);
   background-size: 200px;
   box-shadow: var(--sq-lifted);
   visibility: hidden;
-  /* shorter sheets sit centered on the stage the tallest one sets */
-  justify-content: center;
+  /* every sheet starts at the same line, so the number and the name stay put when you flip */
+  justify-content: flex-start;
 }
 
 .sq .dk-sheet[data-on] {
@@ -820,8 +909,8 @@ html[data-intro] .sq .sq-say {
 .sq .dk-face {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-  align-items: center;
-  gap: 28px 44px;
+  align-items: start;
+  gap: 24px 48px;
   width: 100%;
 }
 
@@ -895,26 +984,92 @@ html[data-intro] .sq .sq-say {
 }
 
 .sq .dk-shot-frame {
+  position: relative;
   display: block;
+  width: 100%;
   aspect-ratio: 3 / 2;
-  padding: 8px;
+  padding: 0;
+  border: 0;
   background: #fff;
   box-shadow: var(--sq-laid);
-  rotate: 0.5deg;
-  transition: rotate var(--sq-lift-time) var(--sq-lift), box-shadow var(--sq-lift-time) var(--sq-lift);
+  transition: translate var(--sq-lift-time) var(--sq-lift), box-shadow var(--sq-lift-time) var(--sq-lift);
   cursor: zoom-in;
 }
 
 .sq .dk-shot-frame:hover {
-  rotate: 0deg;
+  translate: 0 -2px;
   box-shadow: var(--sq-lifted);
 }
 
 .sq .dk-shot-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
   object-fit: contain;
+  visibility: hidden;
+}
+
+.sq .dk-sheet[data-on] .dk-shot-frame img[data-on] {
+  visibility: visible;
+}
+
+/* a screenshot full size, over the page */
+html:has(dialog.lb[open]) {
+  overflow: hidden;
+}
+
+.sq .lb {
+  width: fit-content;
+  max-width: 94vw;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 12px;
+  border: 0;
+  color: var(--sq-ink);
+  background: var(--sq-stock);
+  box-shadow: var(--sq-held);
+  animation: lb-lay 180ms var(--sq-lift) both;
+}
+
+.sq .lb::backdrop {
+  background: rgba(var(--sq-shade), 0.72);
+}
+
+@keyframes lb-lay {
+  from {
+    translate: 0 12px;
+  }
+}
+
+.sq .lb-in {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.sq .lb-in > img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(94vw - 24px);
+  max-height: calc(94dvh - 96px);
+}
+
+.sq .lb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sq .lb-cap {
+  flex: 1;
+  min-width: 180px;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--sq-ink-2);
 }
 
 .sq .dk-shot-cap {
@@ -1070,8 +1225,8 @@ html[data-intro] .sq .sq-say {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 16px;
-  margin-top: 22px;
+  gap: 12px;
+  margin-top: 24px;
 }
 
 .sq .dk-hint {
@@ -1102,7 +1257,12 @@ html[data-intro] .sq .sq-say {
 /* ------------------------------------------------------------ experience (S03) */
 
 .sq .exp .sq-tl {
-  margin-top: 32px;
+  margin-top: 48px;
+}
+
+/* the paper runs to the sheet's edge */
+.sq .exp .sq-tl-sheet {
+  min-width: calc(100% - 16px);
 }
 
 /* the roles below carry the detail, so the slip stays one line until a strip is picked */
@@ -1113,7 +1273,7 @@ html[data-intro] .sq .sq-say {
 .sq .exp-tabs {
   display: flex;
   gap: 2px;
-  margin-top: 40px;
+  margin-top: 48px;
 }
 
 .sq .exp-tabs button {
@@ -1150,7 +1310,7 @@ html[data-intro] .sq .sq-say {
 
 .sq .exp-pane {
   position: relative;
-  padding: 28px 32px 32px;
+  padding: 24px 24px 36px;
   background: var(--sq-stock) var(--sq-grain);
   background-size: 200px;
   box-shadow: var(--sq-laid);
@@ -1159,7 +1319,7 @@ html[data-intro] .sq .sq-say {
 .sq .exp-roles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 48px;
+  gap: 36px 48px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1233,13 +1393,15 @@ html[data-intro] .sq .sq-say {
 .sq .rsx-grid {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 32px 56px;
+  gap: 24px 48px;
   align-items: start;
 }
 
 .sq .rsx-side {
+  position: sticky;
+  top: 108px; /* the tab strip and two squares */
   display: grid;
-  gap: 32px;
+  gap: 24px;
 }
 
 .sq .rsx-h {
@@ -1261,7 +1423,7 @@ html[data-intro] .sq .sq-say {
 
 /* lined paper has its margin rule 48px in: everything starts right of it */
 .sq .ct-mail {
-  margin-top: 28px;
+  margin-top: 24px;
   font-weight: 800;
   font-size: clamp(22px, 4.2cqi, 50px);
   line-height: 1.15;
@@ -1274,7 +1436,7 @@ html[data-intro] .sq .sq-say {
 }
 
 .sq .ct-ctas {
-  margin-top: 28px;
+  margin-top: 24px;
 }
 
 .sq .ct-links {
@@ -1324,6 +1486,9 @@ html[data-intro] .sq .sq-say {
   }
   .sq .rsx-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .sq .rsx-side {
+    position: static;
   }
   /* the tabs go across the top of the stage and scroll sideways by themselves if they need to */
   .sq .dk {
@@ -1378,7 +1543,7 @@ html[data-intro] .sq .sq-say {
     padding: 48px 24px;
   }
   .sq .sec {
-    padding: 44px 20px 40px;
+    padding: 48px 24px;
   }
   .sq .sec-h {
     font-size: 40px;
@@ -1391,6 +1556,13 @@ html[data-intro] .sq .sq-say {
   }
   .sq .hc-body {
     min-height: 0;
+  }
+  .sq .hc-ask {
+    height: auto;
+    grid-template-rows: auto 44px 232px auto;
+  }
+  .sq .hc-model {
+    display: none;
   }
   .sq .gh-nums {
     width: 100%;
@@ -1458,8 +1630,8 @@ html[data-intro] .sq .sq-say {
 .sq .tools {
   display: grid;
   justify-items: center;
-  gap: 26px;
-  padding-block: 44px 48px;
+  gap: 24px;
+  padding-block: 48px;
 }
 
 .sq .tools-h {
@@ -1473,7 +1645,7 @@ html[data-intro] .sq .sq-say {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 18px 26px;
+  gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;

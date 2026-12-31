@@ -33,7 +33,8 @@ export default function Experience({ now, id, level = 2, next }: { now: number; 
   return (
     <Paper as="section" stock="card" className="site-sheet sec exp" id={id} aria-label="Experience">
       <SectionHead level={level} title="Experience" lede="Where I've worked and studied." />
-      <Timeline now={now} initial={null} />
+      {/* 103 months at 10px: the full width of the sheet */}
+      <Timeline now={now} initial={null} minMonths={103} />
 
       <div className="exp-tabs" role="tablist" aria-label="Experience in detail">
         {PANES.map((p) => (
