@@ -20,14 +20,14 @@ const INDEX = [
   `Jobs:\n${experience.map((r) => `- ${r.title}, ${r.company} (${r.kind}, ${r.dates}, ${r.place}): ${r.tags.join(", ")}`).join("\n")}`,
   `Education:\n${education.map((e) => `- ${e.degree}, ${e.school}, ${e.dates}, ${e.detail}`).join("\n")}`,
   `Skills: ${skills.map((g) => `${g.group}: ${g.items.join(", ")}`).join(". ")}.`,
-  `Projects, each with its REFS code in brackets:\n${projects.map((p) => `- ${p.name} [${p.slug}]. ${p.line} ${p.tags.join(", ")}`).join("\n")}`,
+  `Projects, separate from the jobs, each with its REFS code in brackets:\n${projects.map((p) => `- ${p.name} [${p.slug}]. ${p.line} ${p.tags.join(", ")}`).join("\n")}`,
   `Published papers (${papers.filter((p) => p.status === "Published").length}): ${papers.filter((p) => p.status === "Published").map((p) => `"${p.title}" (${p.venue}, ${p.date})`).join("; ")}. Under review, not published yet: ${papers.filter((p) => p.status !== "Published").map((p) => `"${p.title}" (${p.venue})`).join("; ")}. Patents (${patents.length}): ${patents.map((p) => `"${p.title}" (${p.office}, ${p.status ?? p.date})`).join("; ")}.`,
 ].join("\n\n");
 
 const DETAILS = [
   ...projects.map((p) => ({
     key: words(`${p.slug} ${p.name} ${p.short} ${p.line} ${p.tags.join(" ")} ${p.points.join(" ")}`),
-    text: `Project ${p.name} [${p.slug}]:\n${p.headline ? `- ${p.headline.value} ${p.headline.label}\n` : ""}${p.points.map((x) => `- ${x}`).join("\n")}`,
+    text: `Project ${p.name} [${p.slug}], not part of any job:\n${p.headline ? `- ${p.headline.value} ${p.headline.label}\n` : ""}${p.points.map((x) => `- ${x}`).join("\n")}`,
   })),
   ...experience.map((r) => ({
     key: words(`${r.company} ${r.title} ${r.tags.join(" ")} ${r.points.join(" ")}`),
