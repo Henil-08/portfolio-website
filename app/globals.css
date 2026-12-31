@@ -1,21 +1,163 @@
-/* Outside the Squared scope there is only <html>. Everything else (tokens, type, the parts) is
-   scoped to .sq, which is <body> (components/squared/tokens.css and squared.css). */
+/* Quicksilver (docs/identity/quicksilver.md): white, silver, grey, graphite. All the colour is in the metal. */
+:root {
+  --ink: #17181b;
+  --grey: #6b6e75;
+  --silver: #ececee;
+  --night: #101114;
+  --edge: 44px;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: #d8cfbc; /* chipboard, the desk, for overscroll */
-  /* the index tabs stay at the top of the window; a jump to a section lands just under them */
-  scroll-padding-top: 60px; /* the tab strip's height: the section's top edge meets the tabs */
+}
+body {
+  font-family: var(--font-archivo), sans-serif;
+  background: #fff;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+  font-size: 19px;
+  line-height: 1.42;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--grey);
+  outline-offset: 3px;
+}
+/* read out, not shown */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* jumps within the page glide; under reduced motion they're instant */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+/* loose letters: .v is one word of them. The mark is .f */
+.v {
+  white-space: nowrap;
+  display: inline-block;
+}
+.v span {
+  display: inline-block;
+}
+.f {
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.f b {
+  font-variation-settings:
+    "wdth" 125,
+    "wght" 880;
+}
+.f i {
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 75,
+    "wght" 480;
+}
+.mark {
+  font-size: 34px;
+}
+.nav {
+  position: fixed;
+  z-index: 6;
+  inset: 0 0 auto;
+  height: 76px;
+  padding: 0 var(--edge);
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 540;
+  font-size: 18px;
+}
+.nav div {
+  display: flex;
+  gap: 32px;
+}
+.nav a:hover {
+  opacity: 0.6;
+}
+.btn {
+  height: 56px;
+  padding: 0 26px;
+  border-radius: 28px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: padding 0.45s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.btn.l {
+  background: var(--silver);
+  color: var(--ink);
+}
+.btn:hover,
+.btn:focus-visible {
+  padding-left: 86px;
+}
+
+/* 404 and errors */
+.lost {
+  min-height: 100svh;
+  padding: 96px var(--edge) 40px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+.lost h1 {
+  font-size: clamp(36px, 5.6vw, 92px);
+  line-height: 1.02;
+  letter-spacing: -0.034em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.lost p {
+  color: var(--grey);
+  font-size: 21px;
+  margin: 18px 0 30px;
+}
+.lost button {
+  border: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 820px) {
+  :root {
+    --edge: 20px;
+  }
+  .nav {
+    height: 64px;
+    font-size: 17px;
+  }
+  .nav div {
+    gap: 16px;
+  }
+  .nav div a:nth-child(3) {
+    display: none;
   }
 }
-
-body {
-  margin: 0;
-  -webkit-tap-highlight-color: transparent;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

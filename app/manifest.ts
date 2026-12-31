@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
-import { INK } from "@/components/squared/tokens";
 import { profile } from "@/content/profile";
 
-// The web manifest: the mark on card for the home screen, card for the theme.
+// The web manifest: the mark on white.
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: profile.name,
@@ -10,12 +9,12 @@ export default function manifest(): MetadataRoute.Manifest {
     description: `${profile.oneLiner} ${profile.role} at ${profile.company}.`,
     start_url: "/",
     display: "browser",
-    background_color: INK.card,
-    theme_color: INK.card,
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     icons: [
       { src: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
-      { src: "/brand/squared/app-icon-card-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/brand/squared/app-icon-card-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
   };
 }

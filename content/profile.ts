@@ -5,7 +5,8 @@
 export const profile = {
   name: "Henil Gajjar",
   short: "Henil",
-  role: "Software Engineer, AI/ML",
+  /** Written the way I want it read; the résumés say "Software Engineer, AI/ML". */
+  role: "AI/ML Software Engineer",
   company: "Waters Corporation",
   location: "Boston, MA",
   relocation: "Open to relocation",
@@ -15,7 +16,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/henilgajjar/",
     scholar: "https://scholar.google.com/citations?user=RdSGiWYAAAAJ&hl=en",
   },
-  /** The Squared idea line (docs/identity/squared.md). Copy, not a claim. */
+  /** The pitch, in one line. Copy, not a claim. */
   oneLiner: "I build AI that works in the real world.",
 };
 
