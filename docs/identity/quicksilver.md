@@ -10,8 +10,9 @@ It should read as a serious AI engineer in five seconds: precise, calm, premium.
 2. **All the colour is in the metal.** The palette has none, and there is no accent. Graphite marks what you can press and what's on.
 3. **Loose for names and headlines, exact for reading.** Each letter in a loose word has its own width and weight. Body copy, labels, answers and buttons are always straight.
 4. **Two drops do the work.** They are the dots of the two j's in Gajjar. They leave the name and become whatever is needed: slider handles, the switch, thinking, a bullet, a full stop. There is only ever one pair.
-5. **It flows.** Metal melts, joins, splits and swings back. It never fades or snaps. Reduced motion shows the finished shape, still.
-6. No mascot, no paper, no pixels.
+5. **The metal is the word, not a picture of it.** When a sentence has a metal word in it, the rest of the sentence runs above and below. Never repeat the word in the text.
+6. **It flows.** Metal melts, joins, splits and swings back. It never fades or snaps. Reduced motion shows the finished shape, still.
+7. No mascot, no paper, no pixels.
 
 ## Colour
 
