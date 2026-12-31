@@ -1,26 +1,20 @@
-# Brand: Quicksilver (Squared until the site is rebuilt)
-
-**Quicksilver is the identity since 2026-12-30:** [docs/identity/quicksilver.md](identity/quicksilver.md). New screens are designed in it.
-The live site still runs on Squared, described below, until the owner approves the new pages. Don't extend Squared, and don't restyle the live site before that approval.
-
----
+# Brand: Quicksilver
 
 The identity for the site, the résumé and everything Henil publishes. **Read this before any UI work.**
 
-- **Spec (source of truth):** [docs/identity/squared.md](identity/squared.md)
-- **Live reference:** `/docs/squared` (the identity book; every specimen is live)
-- **System code:** `components/squared/` (tokens, fonts, Mark, Tuck, PunchNumber, Timeline, paper primitives)
-- **Assets:** `public/brand/squared/` (marks, icons, OG, LinkedIn, Tuck sprite sheet)
+- **Spec (source of truth):** [docs/identity/quicksilver.md](identity/quicksilver.md)
+- **Code:** `components/metal/` (the liquid metal), `lib/loose.ts` (the loose letters), `app/globals.css` (colours, type, buttons)
+- **Assets:** `public/brand/` (icons and the link preview)
 
-In one line: Tuck, a pixel creature, lives on real paper. Live things are pixels, settled things are print.
-The logo is Tuck's hood as a mark, and the inks are iron, patina and rhodamine on card.
+In one line: his initials are Hg, the symbol for mercury, so his name is made of it.
 
-Everything before Squared (the 3D game, the Datasheet brand and the rejected identity rounds) was deleted on 2026-12-21. It is in git history (last present in commit 689f68f).
+Squared (the pixel identity with Tuck) was the identity before this. Its code, book and spec were deleted on 2026-12-31 and are in git history, last present in commit 18438b6. Everything older was last present in 689f68f.
 
 ## Decision log (owner approvals, newest first)
 
 | Date | Decision |
 |---|---|
+| 2026-12-31 | Owner approved the opening ("Perfect") and asked to **delete the old code and put the new three pages and the opening in its place**. Done: `/` is now name, ask and story in Quicksilver, with the opening on a first visit only (`/?intro` replays it). Squared, Tuck, the book at /docs/squared and the old sections are deleted. Until the new sections exist, Projects leads to his GitHub, Experience to LinkedIn, Research to Scholar and Contact to his email. He also wants, eventually, **a "How I built this" page** (Adam Perlis's is the reference) **and a brand page** (why Hg, the two drops, the loose letters), so everything since the pixel identity is kept word for word in `journal/`, on his Mac only. |
 | 2026-12-31 | Owner on the opening: the typed line should be funny ("like claude build me a portfolio website make no mistake"), the mercury return key is out ("Adam's one is nice"), three circles top left to suggest a Mac window, and **no Skip or Play again** on the real site. Now it types `claude "build me a portfolio website. make no mistakes."` and answers "You're absolutely right!", "Deleting the purple gradients", "Making no mistakes". The key is a frosted bar, "Press return to run", with a metal-rimmed Run button. Still a preview on its own page, waiting for his approval. |
 | 2026-12-31 | Owner: the opening **never starts by itself; it waits for the run button**, which is **a Mac return key made of mercury** ("like mac enter / run button like adam"). The opening is finalised on **its own page first** (`public/_options/brand/opening.html`, code in `opening.js`), then moves into the main preview. |
 | 2026-12-31 | Owner: the opening starts with **a terminal that tells Claude to start**, "like adam", then the animation. A drop becomes a slab of dark metal, `claude "start henil gajjar"` types itself, return or the button runs it (it runs by itself after a moment, and Skip is always there), then the slab floods the page. His title is written **"AI/ML Software Engineer at Waters"**. The story must be smooth and stay in view: it is one sentence whose phrases glide with the scroll, never swapped text blocks. In the preview, awaiting his review. |

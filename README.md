@@ -1,8 +1,8 @@
 # Henil Gajjar
 
-My portfolio, being rebuilt from scratch.
+My portfolio. My initials are Hg, so my name is made of mercury.
 
-- Identity: **Squared**. The spec is [docs/identity/squared.md](docs/identity/squared.md), the live book is at `/docs/squared`, and the system code is in `components/squared/`.
+- Identity: **Quicksilver**, in [docs/identity/quicksilver.md](docs/identity/quicksilver.md).
 - Plan: [docs/ROADMAP.md](docs/ROADMAP.md). Decisions: [docs/BRAND.md](docs/BRAND.md).
 - Content: `content/`. Facts come from my résumés and my publications list only.
 
@@ -13,4 +13,4 @@ npm install
 npm run dev
 ```
 
-Brand assets are regenerated with `node scripts/brand/squared-assets.mjs`.
+Ask me needs a `GROQ_API_KEY` in `.env.local`. `/?intro` replays the opening.

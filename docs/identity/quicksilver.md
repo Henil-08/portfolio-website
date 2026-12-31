@@ -30,7 +30,7 @@ It should read as a serious AI engineer in five seconds: precise, calm, premium.
 
 ## Type
 
-Archivo variable (width 62 to 125, weight 100 to 900). Loose letters pick from six settings, listed in `LOOSE` in metal.js. Reading text: width 100, weight 400 to 600.
+Archivo variable (width 62 to 125, weight 100 to 900). Loose letters pick from six settings, listed in `LOOSE` in lib/loose.ts. Reading text: width 100, weight 400 to 600.
 
 ## Mark
 
@@ -40,6 +40,17 @@ Hg, with a wide heavy H (125, 880) and a narrower g (75, 480). Flat in graphite,
 
 As before: short, plain, first person, no invented facts, no separator glyphs, project results only in Projects and Experience.
 
+## The opening
+
+A drop lands and becomes a slab of dark metal with three Mac dots and a terminal. It types `claude "build me a portfolio website. make no mistakes."` and waits, for as long as it takes, for return or the Run button. Then Claude answers, the slab floods the page into a mirror, the name rises in it, and the metal tears and pulls back into the letters.
+
+- It never starts by itself, and there is no Skip or Play again. Escape skips it quietly.
+- First visit only. `/?intro` always plays it.
+- Reduced motion goes straight to the finished page.
+
 ## Where it lives
 
-Local previews (not in git): `public/_options/brand/quicksilver.html` (the language), `first-pages.html` (pages one and two), `metal.js` (the engine, WebGL2). The engine moves into the app when the owner approves the pages.
+- `components/metal/`: the engine (WebGL2). It draws every `[data-metal]` element. `atlas.ts` measures the letters, `shaders.ts` pours and lights them, `engine.ts` runs it.
+- `components/home/`: the three screens. `scene.ts` says where the metal and the two drops go, `opening.ts` is the opening.
+- Without WebGL or JavaScript the same words show in plain letters (`html.nometal`).
+- The first language page and all four routes that led here (Mercury, Double J, Dial, Corpus) are in `journal/previews/brand/`, on the owner's Mac only.

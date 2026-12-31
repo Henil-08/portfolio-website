@@ -6,7 +6,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Brand
 
-The identity is **Squared**: docs/BRAND.md points to the spec (docs/identity/squared.md), the live reference (/docs/squared) and the system code (components/squared/). Read it before touching any screen. The site is being rebuilt from scratch in Squared: work order and status are in docs/ROADMAP.md. Record every new owner approval in BRAND.md's decision log.
+The identity is **Quicksilver**: docs/BRAND.md points to the spec (docs/identity/quicksilver.md) and the code (components/metal/, components/home/). Read it before touching any screen. Work order and status are in docs/ROADMAP.md. Record every new owner approval in BRAND.md's decision log.
+
+# Journal
+
+The owner will write a "How I built this" page and a brand page from journal/ (local, git-ignored). At the end of every working session run `node scripts/journal.mjs <folder with this session's screenshots>`. Never delete journal/ and never commit it.
 
 # Browser & resource rules
 - Only launch a browser when you actually need to verify UI. Prefer unit tests,
