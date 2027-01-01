@@ -1,11 +1,10 @@
 "use client";
 
 // Research on the home page: one sentence anyone can read, with the things it's about standing in it in
-// metal. Pointing at one opens its paper underneath. The whole list has a page (Papers.tsx).
+// metal. Pointing at one opens its paper underneath.
 import { Fragment, useEffect, useState } from "react";
 import type { More } from "@/components/home/scene";
 import { drawAgain } from "@/components/metal/rig";
-import { RESEARCH } from "@/lib/places";
 import { objects } from "./objects";
 import type { Work } from "./works";
 import "./research.css";
@@ -64,9 +63,6 @@ export default function Sentence({ works }: { works: Work[] }) {
             ) : null}
           </p>
         </div>
-        <a className="btn" href={RESEARCH}>
-          See all my research
-        </a>
       </div>
     </section>
   );
@@ -76,12 +72,11 @@ export default function Sentence({ works }: { works: Work[] }) {
 export const sentence: More = (M) => {
   const section = document.getElementById("research")!;
   const stop = section.querySelector<HTMLElement>(".st-stop")!;
-  const button = section.querySelector(".btn")!;
   const stand = objects(M, [...section.querySelectorAll<HTMLElement>("[data-shape]")], (el, on) => (on ? 1.42 : 1.2) * parseFloat(getComputedStyle(el).fontSize));
   return (dt) => {
     stand(dt);
     const b = section.getBoundingClientRect();
-    if (b.top > innerHeight * 0.5 || b.bottom < innerHeight * 0.5 || button.matches(":hover, :focus-visible")) return null;
+    if (b.top > innerHeight * 0.5 || b.bottom < innerHeight * 0.5) return null;
     const s = stop.getBoundingClientRect();
     const em = parseFloat(getComputedStyle(stop).fontSize);
     const x = s.left + em * 0.185;
