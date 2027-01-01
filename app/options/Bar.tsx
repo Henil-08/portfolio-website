@@ -16,10 +16,15 @@ const SETS = [
     label: "Story",
     at: "experience",
     all: [
-      ["i", "First"],
-      ["j", "Drop"],
-      ["k", "Mirror"],
       ["l", "Words"],
+    ],
+  },
+  {
+    label: "Full timeline",
+    at: "details",
+    all: [
+      ["m", "Down"],
+      ["n", "Across"],
     ],
   },
 ];
