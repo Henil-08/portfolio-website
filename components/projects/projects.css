@@ -71,9 +71,12 @@
 .rows {
   position: relative;
   min-height: 100svh;
-  padding: 100px var(--edge) 36px calc(var(--edge) + 58px);
+  padding: 100px var(--edge) 32px calc(var(--edge) + 58px);
   display: grid;
   align-content: center;
+}
+.rows .title {
+  margin: 0 0 min(3svh, 30px) -58px;
 }
 .rows a {
   display: grid;
@@ -81,14 +84,14 @@
   column-gap: 22px;
   align-items: center;
   width: fit-content;
-  padding: min(0.72svh, 8px) 0;
+  padding: min(0.55svh, 7px) 0;
   transition: opacity 0.25s;
 }
 .rows a .mk {
-  width: clamp(38px, 6.1svh, 62px);
+  width: clamp(36px, 5.3svh, 58px);
 }
 .rows h3 {
-  font-size: clamp(28px, min(3vw, 5.6svh), 66px);
+  font-size: clamp(26px, min(2.5vw, 4.5svh), 54px);
   line-height: 1.12;
   letter-spacing: -0.03em;
   font-weight: 560;
@@ -358,6 +361,9 @@
   .rows {
     align-content: start;
     padding-left: var(--edge);
+  }
+  .rows .title {
+    margin: 0 0 20px;
   }
   .rows a {
     padding: 8px 0;

@@ -19,7 +19,9 @@ export default function List() {
   const open = projects[at];
   return (
     <section className="rows" id="projects" data-pick={pointing ? "" : undefined}>
-      <h2 className="sr">Projects</h2>
+      <h2 className="title">
+        <Loose text="Projects" />
+      </h2>
       <div onPointerLeave={() => setPointing(false)}>
         {projects.map((p, i) => (
           <Open
