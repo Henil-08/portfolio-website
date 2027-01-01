@@ -3,24 +3,20 @@ import { usePathname } from "next/navigation";
 
 const SETS = [
   {
-    label: "Title",
-    at: "titles",
+    label: "Title in the nav",
+    at: "flow",
     all: [
-      ["1", "Top"],
-      ["2", "Side"],
-      ["3", "Nav"],
-      ["4", "Corner"],
-      ["5", "Metal"],
+      ["a", "Slide"],
+      ["b", "Dock"],
+      ["c", "Turn"],
     ],
   },
   {
-    label: "Timeline",
+    label: "Experience",
     at: "experience",
     all: [
-      ["b", "Line"],
-      ["f", "Two lines"],
+      ["i", "Story"],
       ["g", "Down"],
-      ["h", "Glass"],
     ],
   },
 ];

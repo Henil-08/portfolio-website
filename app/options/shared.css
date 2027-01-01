@@ -1,6 +1,6 @@
 .switch {
   position: fixed;
-  z-index: 8;
+  z-index: 9;
   bottom: 14px;
   left: 50%;
   translate: -50% 0;
@@ -31,6 +31,10 @@
 .switch [aria-current] {
   background: #fff;
   color: var(--ink);
+}
+/* photos in metal are at 6, and here they pass under the nav */
+.nav {
+  z-index: 7;
 }
 #spare {
   position: fixed;
