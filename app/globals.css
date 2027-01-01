@@ -47,6 +47,15 @@ textarea {
   white-space: nowrap;
 }
 
+/* one page turns into the next. Both have to say so, so it is for all of them */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
 /* loose letters: .v is one word of them. The mark is .f */
 .v {
   white-space: nowrap;
@@ -168,6 +177,9 @@ textarea {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
   * {
     transition: none !important;
   }

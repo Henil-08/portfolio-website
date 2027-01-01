@@ -1,11 +1,4 @@
 /* what was pressed grows into the picture on the project's page */
-@view-transition {
-  navigation: auto;
-}
-::view-transition-group(*) {
-  animation-duration: 0.5s;
-  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
-}
 .read-pic .cv {
   view-transition-name: cover;
 }
@@ -394,9 +387,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
   .rows-kpis {
     animation: none;
   }

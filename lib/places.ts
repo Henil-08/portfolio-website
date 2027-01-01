@@ -1,11 +1,11 @@
-// Where the nav, the buttons and Ask me's answers lead. The Experience, Research and Contact
-// sections aren't built in Quicksilver yet, so for now each one leads to where that lives today.
-// When a section goes up, change its line here to its anchor, as Projects has, and nothing else.
+// Where the nav, the buttons and Ask me's answers lead. The Research and Contact sections
+// aren't built in Quicksilver yet, so for now each one leads to where that lives today. When one goes
+// up, change its line here to its address, as Projects has, and nothing else.
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 
 export const PROJECTS = "/#projects";
-export const EXPERIENCE = profile.links.linkedin;
+export const EXPERIENCE = "/experience";
 export const RESEARCH = profile.links.scholar;
 export const CONTACT = `mailto:${profile.email}`;
 

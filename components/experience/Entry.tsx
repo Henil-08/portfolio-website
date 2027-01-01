@@ -1,10 +1,10 @@
 import Loose from "@/components/home/Loose";
-import type { Full } from "./full";
+import type { Job } from "@/content/timeline";
 
-/** One job or school, with everything in it. */
-export default function Entry({ j }: { j: Full }) {
+/** One job, with everything in it. */
+export default function Entry({ j }: { j: Job }) {
   return (
-    <article className={j.school ? "en study" : "en"} id={j.id}>
+    <article className="en" id={j.id}>
       <header>
         <h3>
           <Loose text={j.name} />
@@ -31,14 +31,8 @@ export default function Entry({ j }: { j: Full }) {
             <li key={l}>{l}</li>
           ))}
         </ul>
-        {j.with ? <p className="en-with">Built with {j.with}.</p> : null}
+        <p className="en-with">Built with {j.with}.</p>
       </div>
     </article>
   );
 }
-
-export const Top = () => (
-  <a className="skip" href="/options/experience/l#experience">
-    Back to my story
-  </a>
-);

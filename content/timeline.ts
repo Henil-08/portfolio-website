@@ -1,12 +1,28 @@
-// Everything in content/experience.ts, said plainly, job by job. Every number is from there and is said
-// once: in `kpis` or in a line, never both. The teaching line is from the "Latest" résumé. When one
-// layout is picked, this moves into content/.
-import { type Job, jobs, schools } from "../experience/jobs";
+// The /experience page: content/experience.ts said plainly, job by job, newest first. Every number is from
+// there and is said once: in `kpis` or in a line, never both. When a fact changes, change it in both files.
+type Span = {
+  id: string;
+  name: string;
+  role: string;
+  place: string;
+  dates: string;
+  /** its first month and the one after its last, counted from January 2000 (no end: still there) */
+  from: number;
+  to?: number;
+};
+export type Job = Span & { kpis: [value: string, label: string][]; did: string[]; with: string };
+export type School = Span & { gpa: string; courses: string[]; taught?: string[]; also?: string };
 
-export type Full = Job & { kpis: [value: string, label: string][]; did: string[]; with?: string; courses?: string[]; taught?: string[] };
+const m = (year: number, month: number) => (year - 2000) * 12 + month - 1;
 
-const more: Record<string, Pick<Full, "kpis" | "did" | "with" | "courses" | "taught">> = {
-  waters: {
+export const jobs: Job[] = [
+  {
+    id: "waters",
+    name: "Waters",
+    role: "AI/ML Software Engineer",
+    place: "Milford, MA",
+    dates: "January 2026 to now",
+    from: m(2026, 1),
     kpis: [
       ["11h", "to update and check the SQL for our move to SAP S/4HANA. It used to take 50."],
       ["5+ days", "saved on every new customer that agents set up"],
@@ -22,7 +38,14 @@ const more: Record<string, Pick<Full, "kpis" | "did" | "with" | "courses" | "tau
     ],
     with: "LangGraph, Claude, MCP, SAP and SQL",
   },
-  "waters-intern": {
+  {
+    id: "waters-intern",
+    name: "Waters",
+    role: "GenAI and ML Intern",
+    place: "Milford, MA",
+    dates: "June to August 2025",
+    from: m(2025, 6),
+    to: m(2025, 9),
     kpis: [
       ["2K+", "test samples generated with Claude"],
       ["Half", "the time our experts needed to review"],
@@ -35,7 +58,14 @@ const more: Record<string, Pick<Full, "kpis" | "did" | "with" | "courses" | "tau
     ],
     with: "RAGAS, AWS Bedrock, OpenSearch and S3",
   },
-  edlight: {
+  {
+    id: "edlight",
+    name: "Edlight",
+    role: "Machine Learning Intern",
+    place: "Ventnor City, NJ",
+    dates: "September to December 2024",
+    from: m(2024, 9),
+    to: m(2025, 1),
     kpis: [
       ["180ms", "or less until it starts to answer, 95% of the time"],
       ["32.5%", "fewer hallucinations, from better search"],
@@ -50,7 +80,14 @@ const more: Record<string, Pick<Full, "kpis" | "did" | "with" | "courses" | "tau
     ],
     with: "LangGraph, FastAPI, AWS Lambda, PostgreSQL and ChromaDB",
   },
-  hyperlab: {
+  {
+    id: "hyperlab",
+    name: "Hyperlab",
+    role: "Founding ML Engineer",
+    place: "Gandhinagar, India",
+    dates: "January 2022 to August 2023",
+    from: m(2022, 1),
+    to: m(2023, 9),
     kpis: [
       ["50K+", "downloads of the app we launched"],
       ["20K+", "people using it every day"],
@@ -64,21 +101,31 @@ const more: Record<string, Pick<Full, "kpis" | "did" | "with" | "courses" | "tau
     ],
     with: "PyTorch, Ray, AWS Glue, Spark, Kinesis and CoreML",
   },
-  northeastern: {
-    kpis: [["4.0", "GPA, out of 4.0"]],
-    did: ["I studied MLOps, LLMOps and natural language processing.", "I was a teaching assistant for Data Modeling, ML and Data Mining II, and Artificial Intelligence."],
+];
+
+export const schools: School[] = [
+  {
+    id: "northeastern",
+    name: "Northeastern University",
+    role: "MS in Data Science",
+    place: "Boston, MA",
+    dates: "September 2023 to December 2025",
+    from: m(2023, 9),
+    to: m(2026, 1),
+    gpa: "4.0",
     courses: ["Machine Learning Operations", "Natural Language Processing", "Large Language Models"],
     taught: ["Data Modeling", "ML and Data Mining II", "Artificial Intelligence"],
   },
-  nirma: {
-    kpis: [["3.9", "GPA, out of 4.0"]],
-    did: ["I studied chip design, computer architecture, embedded systems and analog circuits.", "I captained our student team's solar electric car."],
+  {
+    id: "nirma",
+    name: "Nirma University",
+    role: "B.Tech in Electronics and Communication",
+    place: "Ahmedabad, India",
+    dates: "June 2019 to May 2023",
+    from: m(2019, 6),
+    to: m(2023, 6),
+    gpa: "3.9",
+    also: "I captained our student team's solar electric car.",
     courses: ["VLSI Design", "Computer Architecture", "Embedded Systems", "Analog Circuits"],
   },
-};
-const fill = (j: Job): Full => ({ ...j, ...more[j.id] });
-
-export const work = jobs.map(fill);
-export const study = schools.map(fill);
-/** Newest first. A school sits at the time it ended, just under the job that came after it. */
-export const both = [work[0], work[1], work[2], study[0], work[3], study[1]];
+];

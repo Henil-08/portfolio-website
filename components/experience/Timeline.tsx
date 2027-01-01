@@ -1,22 +1,22 @@
 "use client";
 
-// M and N in one. The line of my time is at the top and scrolls away with the page; pressing anything on
-// it takes you there. Under it the jobs run down the page, with one bar of metal beside the one you're
-// reading. The schools come last, mostly for what I studied.
+// Everything I did. The line of my time is at the top: metal is work, as long as it lasted, silver is what
+// I studied. Pressing anything on it takes you there. Under it the jobs run down the page, with one bar of
+// metal beside the one you're reading. The schools come last, mostly for what I studied.
 import { useEffect, useState } from "react";
 import Loose from "@/components/home/Loose";
 import { rig, twoDrops } from "@/components/metal/rig";
-import { jobs, schools } from "../../experience/jobs";
-import { drawAgain, pieces, tube } from "../../experience/melt";
-import Entry from "../Entry";
-import { type Full, study, work } from "../full";
-import { useReading } from "../useReading";
+import { drawAgain, pieces, tube } from "@/components/metal/melt";
+import { jobs, type School, schools } from "@/content/timeline";
+import Entry from "./Entry";
+import { useReading } from "./useReading";
+import "./experience.css";
 
 const START = Math.min(...schools.map((s) => s.from)) - 1;
 const END = jobs[0].from + 15;
 const pct = (month: number) => `${((month - START) / (END - START)) * 100}%`;
 const years = Array.from({ length: 7 }, (_, i) => 2020 + i);
-const ids = work.map((j) => j.id);
+const ids = jobs.map((j) => j.id);
 
 const Chips = ({ title, all }: { title: string; all?: string[] }) =>
   all ? (
@@ -30,7 +30,7 @@ const Chips = ({ title, all }: { title: string; all?: string[] }) =>
     </div>
   ) : null;
 
-const School = ({ j }: { j: Full }) => (
+const Study = ({ j }: { j: School }) => (
   <article className="sc" id={j.id}>
     <h3>
       <Loose text={j.name} />
@@ -43,17 +43,17 @@ const School = ({ j }: { j: Full }) => (
     </p>
     <p className="sc-gpa">
       <span>
-        <Loose text={j.kpis[0][0]} />
+        <Loose text={j.gpa} />
       </span>
-      {j.kpis[0][1]}
+      GPA, out of 4.0
     </p>
     <Chips title="Courses" all={j.courses} />
     <Chips title="Teaching assistant for" all={j.taught} />
-    {j.taught ? null : <p>{j.did[1]}</p>}
+    {j.also ? <p>{j.also}</p> : null}
   </article>
 );
 
-export default function Both() {
+export default function Timeline() {
   const at = useReading(ids, 0.5);
   const [over, setOver] = useState<string | null>(null);
   const big = over ?? at;
@@ -61,10 +61,10 @@ export default function Both() {
   useEffect(
     () =>
       rig("spare", (M) => {
-        const line = pieces(M, ".fa-job", 9, 21);
+        const line = pieces(M, ".ex-job", 9, 21);
         const bar = tube(M, 150);
         const drops = twoDrops(M, 1.3);
-        const list = document.querySelector<HTMLElement>(".fd-list")!;
+        const list = document.querySelector<HTMLElement>(".ex-list")!;
         let a: number | null = null;
         let z = 0;
         let va = 0;
@@ -102,22 +102,17 @@ export default function Both() {
   };
   const tell = (id: string) => ({ onPointerEnter: () => setOver(id), onPointerLeave: () => setOver(null), onFocus: () => setOver(id), onBlur: () => setOver(null), onClick: () => go(id) });
   return (
-    <section className="fd bo">
+    <section className="ex">
       <div id="spare" data-metal="o" />
-      <div className="bo-top">
-        <h1 className="title">
-          <Loose text="Everything I did" />
-        </h1>
-        <a className="skip" href="/options/experience/o">
-          Back to my story
-        </a>
-      </div>
-      <div className="fa-line">
+      <h1>
+        <Loose text="Everything I did" />
+      </h1>
+      <div className="ex-line">
         <div>
           {jobs.map((j) => (
             <button
               key={j.id}
-              className="fa-job"
+              className="ex-job"
               data-now={j.to ? undefined : ""}
               aria-pressed={j.id === big}
               aria-label={`${j.role} at ${j.name}, ${j.dates}`}
@@ -128,7 +123,7 @@ export default function Both() {
             </button>
           ))}
           {schools.map((j) => (
-            <button key={j.id} className="fa-school" aria-pressed={j.id === big} style={{ left: pct(j.from), width: `calc(${pct(j.to!)} - ${pct(j.from)} - 6px)` }} {...tell(j.id)}>
+            <button key={j.id} className="ex-school" aria-pressed={j.id === big} style={{ left: pct(j.from), width: `calc(${pct(j.to!)} - ${pct(j.from)} - 6px)` }} {...tell(j.id)}>
               {j.name}
             </button>
           ))}
@@ -139,17 +134,17 @@ export default function Both() {
           ))}
         </div>
       </div>
-      <div className="fd-list" data-at={at}>
-        {work.map((j) => (
+      <div className="ex-list" data-at={at}>
+        {jobs.map((j) => (
           <Entry key={j.id} j={j} />
         ))}
       </div>
-      <h2 className="title">
+      <h2>
         <Loose text="Education" />
       </h2>
-      <div className="bo-schools">
-        {study.map((j) => (
-          <School key={j.id} j={j} />
+      <div className="ex-schools">
+        {schools.map((j) => (
+          <Study key={j.id} j={j} />
         ))}
       </div>
     </section>

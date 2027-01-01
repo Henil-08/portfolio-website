@@ -1,4 +1,4 @@
-import type { Drop, Metal, Word } from "@/components/metal/engine";
+import type { Drop, Metal, Word } from "./engine";
 
 /** Where the two drops sit beside a line of text: x, y, radius, in page coordinates. */
 export const beside = (e: Element | null, M: Metal, r = 7): [number, number, number][] => {

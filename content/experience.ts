@@ -80,7 +80,8 @@ export const education = [
     grade: "4.0/4.0",
     detail: "GPA 4.0/4.0",
     dates: "Sep 2023 – Dec 2025",
-    courses: ["MLOps", "Natural Language Processing", "LLMOps", "Data Modeling", "ML and Data Mining II", "Artificial Intelligence (RL)"],
+    courses: ["MLOps", "Natural Language Processing", "LLMOps"],
+    assistant: ["Data Modeling", "ML and Data Mining II", "Artificial Intelligence (RL)"],
   },
   {
     school: "Nirma University",

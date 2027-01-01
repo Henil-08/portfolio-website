@@ -18,7 +18,7 @@ const INDEX = [
   `Name: ${profile.name}. Role: ${profile.role} at ${profile.company}. Based in ${profile.location}. ${profile.relocation}. Email: ${profile.email}.`,
   "Story: studied electronics at Nirma in Ahmedabad, India, and captained the student team's autonomous electric car, which is how machine learning came in. Founding ML engineer at Hyperlab in Gandhinagar; its sports app was on Shark Tank India. Moved to Boston in 2023 for the master's, interned at Edlight and Waters, stayed at Waters.",
   `Jobs:\n${experience.map((r) => `- ${r.title}, ${r.company} (${r.kind}, ${r.dates}, ${r.place}): ${r.tags.join(", ")}`).join("\n")}`,
-  `Education:\n${education.map((e) => `- ${e.degree}, ${e.school}, ${e.dates}, ${e.detail}`).join("\n")}`,
+  `Education:\n${education.map((e) => `- ${e.degree}, ${e.school}, ${e.dates}, ${e.detail}${e.assistant ? `. Teaching assistant there for ${e.assistant.join(", ")}` : ""}`).join("\n")}`,
   `Skills: ${skills.map((g) => `${g.group}: ${g.items.join(", ")}`).join(". ")}.`,
   `Projects, separate from the jobs, each with its REFS code in brackets:\n${projects.map((p) => `- ${p.name} [${p.slug}]. ${p.line} ${p.tags.join(", ")}`).join("\n")}`,
   `Published papers (${papers.filter((p) => p.status === "Published").length}): ${papers.filter((p) => p.status === "Published").map((p) => `"${p.title}" (${p.venue}, ${p.date})`).join("; ")}. Under review, not published yet: ${papers.filter((p) => p.status !== "Published").map((p) => `"${p.title}" (${p.venue})`).join("; ")}. Patents (${patents.length}): ${patents.map((p) => `"${p.title}" (${p.office}, ${p.status ?? p.date})`).join("; ")}.`,
