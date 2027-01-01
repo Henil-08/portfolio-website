@@ -3,9 +3,9 @@
 // layout is picked, this moves into content/.
 import { type Job, jobs, schools } from "../experience/jobs";
 
-export type Full = Job & { kpis: [value: string, label: string][]; did: string[]; with?: string };
+export type Full = Job & { kpis: [value: string, label: string][]; did: string[]; with?: string; courses?: string[]; taught?: string[] };
 
-const more: Record<string, Pick<Full, "kpis" | "did" | "with">> = {
+const more: Record<string, Pick<Full, "kpis" | "did" | "with" | "courses" | "taught">> = {
   waters: {
     kpis: [
       ["11h", "to update and check the SQL for our move to SAP S/4HANA. It used to take 50."],
@@ -67,10 +67,13 @@ const more: Record<string, Pick<Full, "kpis" | "did" | "with">> = {
   northeastern: {
     kpis: [["4.0", "GPA, out of 4.0"]],
     did: ["I studied MLOps, LLMOps and natural language processing.", "I was a teaching assistant for Data Modeling, ML and Data Mining II, and Artificial Intelligence."],
+    courses: ["Machine Learning Operations", "Natural Language Processing", "Large Language Models"],
+    taught: ["Data Modeling", "ML and Data Mining II", "Artificial Intelligence"],
   },
   nirma: {
     kpis: [["3.9", "GPA, out of 4.0"]],
     did: ["I studied chip design, computer architecture, embedded systems and analog circuits.", "I captained our student team's solar electric car."],
+    courses: ["VLSI Design", "Computer Architecture", "Embedded Systems", "Analog Circuits"],
   },
 };
 const fill = (j: Job): Full => ({ ...j, ...more[j.id] });
