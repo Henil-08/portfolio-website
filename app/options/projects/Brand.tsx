@@ -70,7 +70,8 @@ export function Open({ p, from, page, children, ...rest }: { p: Project; from?: 
         rest.onClick?.(e);
         if (e.defaultPrevented || !from) return;
         sessionStorage.setItem("from", from);
-        const el = document.getElementById("cover") ?? e.currentTarget.querySelector<HTMLElement>(".cv, .mk");
+        const cover = document.getElementById("cover");
+        const el = (cover?.offsetWidth ? cover : null) ?? e.currentTarget.querySelector<HTMLElement>(".cv, .mk");
         el?.style.setProperty("view-transition-name", "cover");
       }}
     >
