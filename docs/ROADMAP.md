@@ -45,8 +45,8 @@ The list and the pages are finished as a frame. What is in them is a first versi
 
 When a section goes up, point its line in `lib/places.ts` at its anchor.
 
-- [ ] Experience, education and skills: content/experience.ts, content/skills.ts. **Five options are at /options/experience, waiting for his pick.** Their short wording is in app/options/experience/jobs.ts and moves to content/ with the pick. B, C and E include his degrees; A and D do not. Skills are in none of them yet.
-- [x] A visible title on each section, in one style (`.title`). Projects has it.
+- [ ] Experience, education and skills: content/experience.ts, content/skills.ts. **He likes timelines and B; B, F, G and H wait for his pick at /options/experience** (A, C, D and E are still there by address). Education has to read as its own thing on the same screen. The short wording is in app/options/experience/jobs.ts and moves to content/ with the pick. Skills are in none of them yet.
+- [ ] A visible title on each section: five placements at /options/titles, waiting for his pick. The live page has none until then.
 - [ ] Research: content/publications.ts, with live citation counts (lib/citations.ts).
 - [ ] About: his approved words are in content/intro.ts.
 - [ ] Apps I use: scored 9/10 in Squared, so keep its idea and change only its skin. content/tools.ts.
