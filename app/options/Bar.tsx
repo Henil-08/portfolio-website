@@ -8,8 +8,6 @@ const SETS = [
     all: [
       ["r", "Rail"],
       ["u", "Hills"],
-      ["v", "Doors"],
-      ["w", "Full stop"],
     ],
   },
 ];

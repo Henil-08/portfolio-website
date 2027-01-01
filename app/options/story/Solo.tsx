@@ -8,8 +8,6 @@ import Drop, { dropStep } from "./Drop";
 import type { Homes } from "./metal";
 import Mirror, { mirrorStep } from "./Mirror";
 import Words, { wordsStep } from "./Words";
-import Doors, { doorsStep } from "./Doors";
-import FullStop, { stopStep } from "./FullStop";
 import Hills, { hillsStep } from "./Hills";
 import Rail, { railStep } from "./Rail";
 
@@ -20,8 +18,6 @@ const KINDS: Record<string, Kind> = {
   l: { Body: Words, step: wordsStep, hero: "w-nirma" },
   r: { Body: Rail, step: railStep, hero: "spare" },
   u: { Body: Hills, step: hillsStep, hero: "spare" },
-  v: { Body: Doors, step: doorsStep, hero: "spare" },
-  w: { Body: FullStop, step: stopStep, hero: "spare" },
 };
 const sections = [{ id: "experience", name: "Experience" }];
 
