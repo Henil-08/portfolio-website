@@ -12,7 +12,8 @@ const ROW = ["PyTorch", "LangGraph", "FastAPI", "MLflow", "FAISS", "Airflow", "M
 // everything a pasted job post is checked against: my own tags, nothing else
 const KNOWN = [...new Set([...ROW, ...content.flatMap((p) => p.tags)])];
 const SLOTS = 9;
-const has = (post: string, tool: string) => new RegExp(`(^|[^a-z0-9])${tool.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(post.toLowerCase());
+const has = (post: string, tool: string) =>
+  new RegExp(`(^|[^a-z0-9])${tool.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(post.toLowerCase());
 
 export default function Match() {
   const [tool, setTool] = useState(ROW[0]);
@@ -61,7 +62,10 @@ export default function Match() {
           M.layout(word);
           pour(open ? document.querySelector(".e-pic .media") : null, dt, t, { dk: document.querySelector(".e-pic [data-dark]") ? 1 : 0 });
           const well = document.querySelector(".e .d")!.getBoundingClientRect();
-          drops([-16, 16].map((o) => [well.left + well.width / 2 + o, well.top + well.height / 2 + M.sy, open ? 0 : 10]), dt);
+          drops(
+            [-16, 16].map((o) => [well.left + well.width / 2 + o, well.top + well.height / 2 + M.sy, open ? 0 : 10]),
+            dt,
+          );
         };
       }),
     [],
@@ -85,7 +89,20 @@ export default function Match() {
       <h2 className="sr">Projects</h2>
       <div className="e-left">
         <p className="e-head">{post ? (post.length ? "Your job post asks for" : "No tool of mine in that post") : "Things I've built with"}</p>
-        <div id="e-word" role="img" aria-label={tool} data-metal={"o".repeat(SLOTS)} data-chars={[...new Set(KNOWN.filter((t) => t.length <= SLOTS).join("").replace(/ /g, ""))].join("")} data-deep="" />
+        <div
+          id="e-word"
+          role="img"
+          aria-label={tool}
+          data-metal={"o".repeat(SLOTS)}
+          data-chars={[
+            ...new Set(
+              KNOWN.filter((t) => t.length <= SLOTS)
+                .join("")
+                .replace(/ /g, ""),
+            ),
+          ].join("")}
+          data-deep=""
+        />
         <form
           className="ask"
           onSubmit={(e) => {

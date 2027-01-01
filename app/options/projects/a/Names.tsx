@@ -36,7 +36,10 @@ export default function Names() {
           const r = name.getBoundingClientRect();
           const small = innerWidth <= 820;
           const y = r.top + r.height * 0.56 + M.sy;
-          drops([0, 1].map((i) => [r.right + (small ? 14 + i * 20 : 24 + i * 30), y, small ? 6.5 : 9.5]), dt);
+          drops(
+            [0, 1].map((i) => [r.right + (small ? 14 + i * 20 : 24 + i * 30), y, small ? 6.5 : 9.5]),
+            dt,
+          );
         };
       }),
     [],

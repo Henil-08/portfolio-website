@@ -59,7 +59,10 @@ export default function Results() {
           M.layout(num);
           pour(shot ? document.getElementById("b-media") : null, dt, t);
           const pill = document.querySelector(".b-names [aria-pressed=true]")!.getBoundingClientRect();
-          drops([0, 1].map((i) => [pill.left + 25 + i * 30, pill.top + pill.height / 2 + M.sy, 8.5]), dt);
+          drops(
+            [0, 1].map((i) => [pill.left + 25 + i * 30, pill.top + pill.height / 2 + M.sy, 8.5]),
+            dt,
+          );
         };
       }),
     [],
