@@ -8,6 +8,14 @@ export type Shot = { src: string; alt: string; w: number; h: number; video?: str
 
 export type Project = {
   slug: string;
+  /** A stand-in until the project has its own logo and colours (docs/ROADMAP.md): two letters on one colour. */
+  logo: { text: string; bg: string; fg: string };
+  /** From the repo: its first and last commits, and how many people committed. */
+  commits?: { began: string; latest?: string; people: number };
+  /** Only I can write these three. Until I do, visitors don't see them; on localhost a grey box marks the place. */
+  why?: string;
+  role?: string;
+  timeline?: [when: string, what: string][];
   name: string;
   /** For the tabs. */
   short: string;
@@ -29,6 +37,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "coverage-agent",
+    logo: { text: "Cv", bg: "#0f6b5f", fg: "#d9fff4" },
+    commits: { began: "October 2026", people: 1 },
     name: "AI Agent for Coverage-Guided Hardware Verification",
     short: "Coverage agent",
     line: "LLM agents that test SystemVerilog designs until coverage is closed.",
@@ -55,13 +65,14 @@ export const projects: Project[] = [
     links: [],
     shots: [
       { src: "/projects/coverage-agent/session.jpg", alt: "A live session: the agents' steps, coverage rings and the log", w: 1600, h: 1066 },
-      { src: "/projects/coverage-agent/mutants.jpg", alt: "Mutation testing: each planted bug marked caught or survived", w: 1600, h: 1066 },
       { src: "/projects/coverage-agent/waves.jpg", alt: "Waveforms of the design next to the reference model", w: 1600, h: 1066 },
       { src: "/projects/coverage-agent/design.jpg", alt: "A design's spec sheet with the run settings", w: 1600, h: 1066 },
     ],
   },
   {
     slug: "shopping-copilot",
+    logo: { text: "Sh", bg: "#ffc7dc", fg: "#7a0f3a" },
+    commits: { began: "November 2024", latest: "January 2026", people: 7 },
     name: "Personal Shopping Copilot",
     short: "Shopping copilot",
     line: "A shopping chatbot with four LLMs behind it.",
@@ -90,6 +101,8 @@ export const projects: Project[] = [
   },
   {
     slug: "appsage",
+    logo: { text: "As", bg: "#f26a1b", fg: "#ffffff" },
+    commits: { began: "July 2024", latest: "September 2025", people: 1 },
     name: "Privacy-First AI Resume Analyzer",
     short: "AppSageAI",
     line: "Checks your résumé against a job post, and keeps your data encrypted.",
@@ -120,6 +133,8 @@ export const projects: Project[] = [
   },
   {
     slug: "freemoji",
+    logo: { text: "Fm", bg: "#25d366", fg: "#06351a" },
+    commits: { began: "January 2025", latest: "October 2025", people: 1 },
     name: "Freemoji",
     short: "Freemoji",
     line: "Apple's Genmoji, for WhatsApp.",
@@ -159,6 +174,8 @@ export const projects: Project[] = [
   },
   {
     slug: "gpt-from-scratch",
+    logo: { text: "Gp", bg: "#17181b", fg: "#f4f4f5" },
+    commits: { began: "March 2026", people: 1 },
     name: "GPT from Scratch",
     short: "GPT from scratch",
     line: "A Transformer I wrote myself in PyTorch, trained to translate.",
@@ -185,6 +202,8 @@ export const projects: Project[] = [
   },
   {
     slug: "api-anomaly",
+    logo: { text: "An", bg: "#e5484d", fg: "#ffffff" },
+    commits: { began: "March 2026", people: 1 },
     name: "API Traffic Anomaly Detection",
     short: "API anomaly detection",
     line: "Finds latency spikes in API traffic, with retraining every week.",
@@ -211,6 +230,8 @@ export const projects: Project[] = [
   },
   {
     slug: "kidney-tumor",
+    logo: { text: "Kt", bg: "#c9dcf7", fg: "#123a75" },
+    commits: { began: "June 2024", people: 1 },
     name: "End-to-End Kidney Tumor Classification",
     short: "Kidney tumor classifier",
     line: "Looks at a kidney CT scan and says tumor or normal.",
@@ -240,6 +261,8 @@ export const projects: Project[] = [
   },
   {
     slug: "solar-vehicle",
+    logo: { text: "Sv", bg: "#ffe98a", fg: "#a84700" },
+    commits: { began: "August 2022", people: 1 },
     name: "Self-Driving Solar Vehicle",
     short: "Solar vehicle",
     line: "A solar car that follows a track of cones by itself.",
@@ -268,6 +291,7 @@ export const projects: Project[] = [
   },
   {
     slug: "frisbee-metrics",
+    logo: { text: "Fr", bg: "#7c5cff", fg: "#ffffff" },
     name: "Performance Metrics for Ultimate Frisbee Athletes",
     short: "Frisbee metrics",
     line: "Player ratings that account for who else was on the field.",
@@ -291,6 +315,7 @@ export const projects: Project[] = [
   },
   {
     slug: "verilog-image",
+    logo: { text: "Vl", bg: "#d6d3cb", fg: "#1c1b19" },
     name: "Neighborhood Image Processing in Verilog",
     short: "Verilog image filter",
     line: "An image filter built in hardware, checked pixel by pixel.",

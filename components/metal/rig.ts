@@ -1,11 +1,5 @@
-import { createMetal, type Drop, type Metal, type Sheet } from "@/components/metal/engine";
-import { projects as all, type Project } from "@/content/projects";
-
-// the mutation screenshot is of another design (9 of 10 caught), so it stays out next to 10/10
-export const projects: Project[] = all.map((p) => ({ ...p, shots: p.shots?.filter((s) => !s.src.includes("mutants")) }));
-export const builtWith = (p: Project) => `Built with ${p.tags.slice(0, -1).join(", ")} and ${p.tags[p.tags.length - 1]}.`;
-export const linksOf = (p: Project) => [...(p.repo ? [{ label: "GitHub", href: p.repo }] : []), ...p.links];
-export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+// A slab of metal around a picture. And for pages without a metal word of their own, a start and the two drops.
+import { createMetal, type Drop, type Metal } from "./engine";
 
 /** Starts the metal and hands every frame to `begin`'s step. */
 export function rig(heroId: string, begin: (M: Metal) => (dt: number, t: number) => void) {
@@ -13,7 +7,8 @@ export function rig(heroId: string, begin: (M: Metal) => (dt: number, t: number)
   document.documentElement.classList.remove("nometal");
   let step: ((dt: number, t: number) => void) | null = null;
   createMetal({ hero: document.getElementById(heroId)!, signal: stop.signal, onStep: (dt, t) => step?.(dt, t) }).then((M) => {
-    if (!M) return;
+    if (stop.signal.aborted) return;
+    if (!M) return document.documentElement.classList.add("nometal");
     step = begin(M);
     M.start();
   });
@@ -28,9 +23,8 @@ export function slab(M: Metal, rim: number) {
   const at = { x: 0, y: 0, w: 0, h: 0 };
   const v = { x: 0, y: 0, w: 0, h: 0 };
   let open = 0;
-  let dark = 0;
   let set = false;
-  return (el: Element | null, dt: number, t: number, look: { dk?: number; key?: Sheet["key"]; bar?: Sheet["bar"] } = {}) => {
+  return (el: Element | null, dt: number, t: number) => {
     const step = Math.min(dt, 0.02);
     if (el) {
       const r = el.getBoundingClientRect();
@@ -47,7 +41,6 @@ export function slab(M: Metal, rim: number) {
       set = true;
     }
     open = M.still ? +!!el : open + ((el ? 1 : 0) - open) * (1 - Math.exp(-dt * (el ? 6 : 14)));
-    dark = M.still || open < 0.02 ? (look.dk ?? 0) : dark + ((look.dk ?? 0) - dark) * (1 - Math.exp(-dt * 7));
     if (open < 0.015) {
       M.sheet = null;
       return;
@@ -61,9 +54,9 @@ export function slab(M: Metal, rim: number) {
       er: 0,
       t,
       emb: 0,
-      dk: dark,
-      key: look.key ?? null,
-      bar: look.bar ?? null,
+      dk: 0,
+      key: null,
+      bar: null,
     };
   };
 }
@@ -91,7 +84,3 @@ export function twoDrops(M: Metal, drag = 1) {
     });
   };
 }
-
-const text = (p: Project) => [p.name, ...p.tags, ...p.points].join(" ").toLowerCase();
-/** How many of these tools a project's own facts mention. */
-export const fit = (p: Project, tools: string[]) => tools.filter((t) => text(p).includes(t.toLowerCase())).length;

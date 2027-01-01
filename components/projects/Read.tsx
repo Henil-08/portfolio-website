@@ -1,11 +1,11 @@
 "use client";
 
-// Page 1. Made for reading: the picture in metal, then one calm column. The two drops keep your place.
+// A project's page: the picture in metal, then one calm column to read. The two drops keep your place.
 import { useEffect, useRef, useState } from "react";
 import Loose from "@/components/home/Loose";
+import { rig, slab, twoDrops } from "@/components/metal/rig";
 import type { Project } from "@/content/projects";
-import { Cover, Mark } from "../Brand";
-import { rig, slab, twoDrops } from "../rig";
+import { Cover, Mark } from "./Cover";
 import { Back, Links, Next, partsOf, Shot, shotsAfter } from "./parts";
 
 export default function Read({ p }: { p: Project }) {
@@ -53,7 +53,7 @@ export default function Read({ p }: { p: Project }) {
     [],
   );
   return (
-    <article className="read scrolls">
+    <article className="read">
       <div id="spare" data-metal="o" />
       <Back />
       <header>
@@ -95,7 +95,7 @@ export default function Read({ p }: { p: Project }) {
           ))}
         </div>
       </div>
-      <Next p={p} page={1} />
+      <Next p={p} />
     </article>
   );
 }

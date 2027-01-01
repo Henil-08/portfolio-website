@@ -1,12 +1,4 @@
-/* The three screens. The metal is a canvas over all of it (z 5); the nav sits above that. */
-.metal {
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
+/* The first three screens. */
 .hero {
   height: max(100svh, 480px);
   display: flex;
