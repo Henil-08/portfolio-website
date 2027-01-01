@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { rig, slab, twoDrops } from "@/components/metal/rig";
-import SectionTitle from "../../flow/SectionTitle";
+import Title from "@/components/home/Title";
 import Story, { storyStep } from "./Story";
 
 const sections = [{ id: "experience", name: "Experience" }];
@@ -23,7 +23,7 @@ export default function Page() {
   );
   return (
     <>
-      <SectionTitle v="a" sections={sections} />
+      <Title sections={sections} />
       <Story />
     </>
   );

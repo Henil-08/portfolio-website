@@ -6,7 +6,7 @@ import { LOOSE, settingsFor } from "@/lib/loose";
 import type { Metal, Word } from "@/components/metal/engine";
 import { clamp, type Homes, mix, newDrops, reader, smooth } from "./metal";
 import Picture from "./Picture";
-import { moments, today } from "./tale";
+import { FULL, moments, today } from "./tale";
 import "./story.css";
 
 const index = (text: string) => settingsFor(text).map((s) => LOOSE.findIndex(([w, g]) => s === `"wdth" ${w},"wght" ${g}`));
@@ -22,9 +22,6 @@ const Key = ({ w, id }: { w: string; id: string }) => (
     ))}
   </div>
 );
-
-/** Where the whole story is, in detail. */
-const FULL = "/options/details/m";
 
 export default function Words() {
   return (

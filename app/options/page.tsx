@@ -1,4 +1,4 @@
 import { redirect } from "next/navigation";
 export default function Page() {
-  redirect("/options/flow/a");
+  redirect("/options/experience/o");
 }

@@ -3,21 +3,28 @@
 import { useEffect } from "react";
 import type { Metal } from "@/components/metal/engine";
 import { rig, twoDrops } from "@/components/metal/rig";
-import SectionTitle from "../flow/SectionTitle";
+import Title from "@/components/home/Title";
 import Drop, { dropStep } from "./Drop";
 import type { Homes } from "./metal";
 import Mirror, { mirrorStep } from "./Mirror";
+import Letter, { letterStep } from "./Letter";
+import Strip, { stripStep } from "./Strip";
 import Words, { wordsStep } from "./Words";
+import Years, { yearsStep } from "./Years";
 
-const KINDS: Record<string, { Body: () => React.ReactNode; step: (M: Metal) => (dt: number, t: number) => Homes; hero: string }> = {
+type Kind = { Body: () => React.ReactNode; step: (M: Metal) => (dt: number, t: number) => Homes; hero: string };
+const KINDS: Record<string, Kind> = {
   j: { Body: Drop, step: dropStep, hero: "dr-word" },
   k: { Body: Mirror, step: mirrorStep, hero: "mr-word" },
   l: { Body: Words, step: wordsStep, hero: "w-nirma" },
+  o: { Body: Letter, step: letterStep, hero: "spare" },
+  p: { Body: Years, step: yearsStep, hero: "yr-num" },
+  q: { Body: Strip, step: stripStep, hero: "spare" },
 };
 const sections = [{ id: "experience", name: "Experience" }];
 
 /** One version of the story on a page of its own. */
-export default function Solo({ k }: { k: "j" | "k" | "l" }) {
+export default function Solo({ k }: { k: keyof typeof KINDS }) {
   const { Body, step, hero } = KINDS[k];
   useEffect(
     () =>
@@ -30,7 +37,7 @@ export default function Solo({ k }: { k: "j" | "k" | "l" }) {
   );
   return (
     <>
-      <SectionTitle v="c" sections={sections} />
+      <Title sections={sections} />
       <Body />
     </>
   );

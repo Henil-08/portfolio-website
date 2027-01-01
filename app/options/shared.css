@@ -32,10 +32,6 @@
   background: #fff;
   color: var(--ink);
 }
-/* photos in metal are at 6, and here they pass under the nav */
-.nav {
-  z-index: 7;
-}
 #spare {
   position: fixed;
   left: -900px;

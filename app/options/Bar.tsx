@@ -3,30 +3,16 @@ import { usePathname } from "next/navigation";
 
 const SETS = [
   {
-    label: "Title in the nav",
-    at: "flow",
-    all: [
-      ["a", "Slide"],
-      ["b", "Dock"],
-      ["c", "Turn"],
-      ["d", "Metal"],
-    ],
-  },
-  {
     label: "Story",
     at: "experience",
     all: [
+      ["o", "Letter"],
+      ["p", "Years"],
+      ["q", "Strip"],
       ["l", "Words"],
     ],
   },
-  {
-    label: "Full timeline",
-    at: "details",
-    all: [
-      ["m", "Down"],
-      ["n", "Across"],
-    ],
-  },
+  { label: "Full timeline", at: "details", all: [["both", "M and N"]] },
 ];
 
 /** For reviewing only. */
@@ -42,8 +28,8 @@ export default function Bar() {
             return (
               // a full load, so each option starts its own metal
               <a key={k} href={`/options/${s.at}/${k}`} title={label} aria-current={on ? "page" : undefined}>
-                {k.toUpperCase()}
-                {on ? ` ${label}` : ""}
+                {k.length > 1 ? label : k.toUpperCase()}
+                {on && k.length === 1 ? ` ${label}` : ""}
               </a>
             );
           })}

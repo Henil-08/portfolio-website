@@ -89,6 +89,9 @@ export const moments: Moment[] = [
   },
 ];
 
+/** Where everything is, in detail. */
+export const FULL = "/options/details/both";
+
 export const today = {
   before: "And since January 2026 I'm full time at",
   word: "Waters",
