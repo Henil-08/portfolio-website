@@ -44,6 +44,14 @@ export const THIGH = "\ue007";
 export const SHIN = "\ue008";
 export const BUBBLE = "\ue009";
 export const CASE = "\ue00a";
+export const BOLT = "\ue010";
+export const WAVE = "\ue011";
+export const SEDAN = "\ue012";
+export const HOUSE = "\ue013";
+export const BATTERY = "\ue014";
+export const PAD = "\ue015";
+export const STEER = "\ue016";
+export const QUOTE = "\ue017";
 
 /** The drop's radius. */
 export const BALL = 0.15;
@@ -168,5 +176,79 @@ export const SHAPES: Partial<Record<string, (c: Pen) => void>> = {
       bar(c, 0.026, [-0.4, 0.08], [-0.07, 0.08]);
       bar(c, 0.026, [0.07, 0.08], [0.4, 0.08]);
     });
+  },
+  // what the papers are about. They stand on the ground, 0.36 under their middle
+  [BOLT]: (c) => {
+    const p: At[] = [[0.1, -0.5], [-0.24, 0], [-0.03, 0], [-0.12, 0.34], [0.25, -0.12], [0.03, -0.12]];
+    fill(c, ...p);
+    bar(c, 0.05, ...p, p[0]);
+  },
+  [WAVE]: (c) => [0.2, 0.5, 0.76, 0.42, 0.24].forEach((h, i) => bar(c, 0.12, [-0.38 + i * 0.19, -0.03 - h / 2], [-0.38 + i * 0.19, -0.03 + h / 2])),
+  [SEDAN]: (c) => {
+    c.beginPath();
+    c.roundRect(-0.52, -0.06, 1.04, 0.27, [0.1, 0.14, 0.07, 0.07]);
+    c.fill();
+    const top: At[] = [[-0.32, -0.04], [-0.2, -0.27], [0.11, -0.27], [0.27, -0.04]];
+    fill(c, ...top);
+    bar(c, 0.07, ...top, top[0]);
+    ball(c, -0.29, 0.2, 0.155);
+    ball(c, 0.29, 0.2, 0.155);
+    cut(c, () => {
+      const glass: At[] = [[-0.2, -0.07], [-0.13, -0.19], [-0.07, -0.19], [-0.07, -0.07]];
+      const front: At[] = [[0.03, -0.07], [0.03, -0.19], [0.07, -0.19], [0.15, -0.07]];
+      for (const g of [glass, front]) {
+        fill(c, ...g);
+        bar(c, 0.03, ...g, g[0]);
+      }
+      ball(c, -0.29, 0.2, 0.045);
+      ball(c, 0.29, 0.2, 0.045);
+    });
+  },
+  [HOUSE]: (c) => {
+    const roof: At[] = [[-0.4, -0.06], [0, -0.42], [0.4, -0.06]];
+    fill(c, ...roof);
+    bar(c, 0.08, ...roof, roof[0]);
+    box(c, -0.31, -0.1, 0.62, 0.46, 0.04);
+    cut(c, () => c.fillRect(-0.085, 0.09, 0.17, 0.3));
+  },
+  [BATTERY]: (c) => {
+    box(c, -0.42, -0.2, 0.84, 0.56, 0.07);
+    box(c, -0.3, -0.32, 0.16, 0.16, 0.03);
+    box(c, 0.14, -0.32, 0.16, 0.16, 0.03);
+    cut(c, () => {
+      bar(c, 0.07, [-0.1, 0.08], [0.1, 0.08]);
+      bar(c, 0.07, [0, -0.02], [0, 0.18]);
+    });
+  },
+  [PAD]: (c) => {
+    box(c, -0.4, -0.18, 0.8, 0.32, 0.15);
+    bar(c, 0.2, [-0.3, 0], [-0.38, 0.24]);
+    bar(c, 0.2, [0.3, 0], [0.38, 0.24]);
+    cut(c, () => {
+      bar(c, 0.045, [-0.29, -0.03], [-0.15, -0.03]);
+      bar(c, 0.045, [-0.22, -0.1], [-0.22, 0.04]);
+      ball(c, 0.16, 0.0, 0.036);
+      ball(c, 0.27, -0.07, 0.036);
+    });
+  },
+  [STEER]: (c) => {
+    c.lineWidth = 0.1;
+    c.beginPath();
+    c.arc(0, -0.04, 0.35, 0, 7);
+    c.stroke();
+    ball(c, 0, -0.02, 0.11);
+    bar(c, 0.085, [-0.32, -0.06], [0.32, -0.06]);
+    bar(c, 0.085, [0, 0], [0, 0.3]);
+  },
+  // half of an opening quotation mark: a drop with its tail up
+  [QUOTE]: (c) => {
+    ball(c, 0, 0.12, 0.21);
+    c.beginPath();
+    c.moveTo(-0.21, 0.12);
+    c.bezierCurveTo(-0.22, -0.14, -0.08, -0.32, 0.14, -0.38);
+    c.quadraticCurveTo(0.2, -0.36, 0.17, -0.31);
+    c.bezierCurveTo(0.03, -0.22, -0.01, -0.12, 0.02, -0.04);
+    c.lineTo(0.05, 0.12);
+    c.fill();
   },
 };

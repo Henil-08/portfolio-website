@@ -16,6 +16,8 @@ const PARTS: [from: number, shape: string][] = [
   [6400, CASE],
   [7010, DROP],
 ];
+/** Every shape the metal has to know for this. */
+export const SHAPES = [DROP, ...PARTS.map(([, shape]) => shape), WHEEL, THIGH, SHIN].join("");
 /** How long a change takes, there and back. */
 const TURN = 80;
 /** Its size: pixels per em, at a scale of 1. */

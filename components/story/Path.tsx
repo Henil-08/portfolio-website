@@ -5,13 +5,12 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { More } from "@/components/home/scene";
-import { SHAPES } from "@/components/metal/shapes";
 import { Loop } from "@/components/projects/Cover";
 import { told } from "@/content/story";
 import { settingsFor } from "@/lib/loose";
 import { EXPERIENCE } from "@/lib/places";
 import { land, SEA } from "./land";
-import { pour, ride, years } from "./ride";
+import { pour, ride, SHAPES, years } from "./ride";
 import { goTo, light, sideways, useSideways } from "./sideways";
 import "./path.css";
 
@@ -126,7 +125,7 @@ export default function Path() {
                 </div>
                 {last ? (
                   <>
-                    <div className="big" data-metal="Waters" data-chars={Object.keys(SHAPES).join("")} aria-hidden="true" style={{ left: e + x * s, top: land(x) * H - big * 0.72 - 3, height: big * 0.72, width: big * 3.7, fontSize: big }} />
+                    <div className="big" data-metal="Waters" data-chars={SHAPES} aria-hidden="true" style={{ left: e + x * s, top: land(x) * H - big * 0.72 - 3, height: big * 0.72, width: big * 3.7, fontSize: big }} />
                     <a className="btn" href={EXPERIENCE} style={{ position: "absolute", left: e + x * s, top: land(x) * H }}>
                       See everything I did
                     </a>
