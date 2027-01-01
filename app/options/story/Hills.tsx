@@ -1,12 +1,12 @@
 "use client";
 
-// U. My story has a shape, and my car drives it: see land.ts for the ground and ride.ts for the car.
+// U. My story has a shape (land.ts), and a drop goes along it that becomes whatever each part is about (ride.ts).
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { Metal } from "@/components/metal/engine";
-import { CAR, DROP, PLANE, WHEEL } from "@/components/metal/shapes";
-import { flight, land, SEA } from "./land";
-import { type Homes, smooth } from "./metal";
+import { SHAPES } from "@/components/metal/shapes";
+import { land, line, SEA } from "./land";
+import type { Homes } from "./metal";
 import Picture from "./Picture";
 import { pour, ride, years } from "./ride";
 import { goTo, light, sideways, stops, useSideways } from "./sideways";
@@ -76,27 +76,20 @@ export default function Hills() {
     return () => removeEventListener("resize", fit);
   }, []);
   const { s, H, e, long, most, big } = see;
-  const ground = (from: number, to: number) => {
-    let d = "";
-    for (let x = from; x <= to; x += 6) d += `${d ? "L" : "M"}${(e + x * s).toFixed(1)} ${(land(Math.min(x, to - 0.01)) * H).toFixed(1)}`;
-    return d;
-  };
-  // the way the plane goes
-  let route = "";
-  for (let i = 2; i <= 198; i++) {
-    const [x, y] = flight(i / 200, s, most + 2 * e, H);
-    route += `${route ? "L" : "M"}${(e + x * s).toFixed(1)} ${(y - 50 * s * smooth(0, 0.2, i / 200) * smooth(1, 0.8, i / 200)).toFixed(1)}`;
+  // one line from the first day to the last, the flight included
+  let way = "";
+  for (let at = -e / s - 10; at <= long; at += at > SEA[0] - 9 && at < SEA[1] ? 3 : 6) {
+    const [x, y] = line(at, s, most + 2 * e, H);
+    way += `${way ? "L" : "M"}${(e + x * s).toFixed(1)} ${y.toFixed(1)}`;
   }
   return (
     <section className="tl hz hl" id="experience">
-      <div id="spare" data-metal="o" data-chars={DROP + CAR + WHEEL + PLANE} />
+      <div id="spare" data-metal="o" data-chars={Object.keys(SHAPES).join("")} />
       <h2 className="sr">Experience</h2>
       <div className="hz-pin">
         <div className="hz-row" style={{ width: long * s }}>
           <svg width={long * s} height={H} aria-hidden="true">
-            <path d={ground(-e / s - 10, SEA[0])} />
-            <path className="route" d={route} />
-            <path d={ground(SEA[1], long)} />
+            <path d={way} />
           </svg>
           {told.map((t) => {
             const { x, y, wide, size = 54, pics = [] } = SPOTS[t.id];

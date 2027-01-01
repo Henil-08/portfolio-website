@@ -158,11 +158,6 @@
 .hl-dev img {
   object-position: 50% 0;
 }
-.hl svg .route {
-  stroke: #c3c6cd;
-  stroke-dasharray: 0.1 11;
-  stroke-width: 4;
-}
 .hl .big {
   position: absolute;
 }
