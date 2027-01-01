@@ -73,13 +73,6 @@ textarea {
 .mark {
   font-size: 34px;
 }
-/* a section's name, the biggest type in it after the metal */
-.title {
-  font-size: clamp(44px, min(5.4vw, 9.4svh), 104px);
-  line-height: 1;
-  letter-spacing: -0.034em;
-  font-weight: 600;
-}
 .nav {
   position: fixed;
   z-index: 6;
