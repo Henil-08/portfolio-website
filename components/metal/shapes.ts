@@ -82,24 +82,26 @@ export const SHAPES: Partial<Record<string, (c: Pen) => void>> = {
       bar(c, 0.075, [0, 0], [Math.cos(a) * 0.26, Math.sin(a) * 0.26]);
     }
   },
-  // an airliner from above, banking a little towards you
+  // a charter plane from above, short and chubby: a round nose and swept wings
   [PLANE]: (c) => {
     c.beginPath();
-    c.moveTo(0.65, 0);
-    c.bezierCurveTo(0.63, -0.045, 0.54, -0.066, 0.44, -0.066);
-    c.lineTo(-0.3, -0.06);
-    c.quadraticCurveTo(-0.52, -0.05, -0.66, -0.012);
-    c.lineTo(-0.66, 0.012);
-    c.quadraticCurveTo(-0.52, 0.05, -0.3, 0.06);
-    c.lineTo(0.44, 0.066);
-    c.bezierCurveTo(0.54, 0.066, 0.63, 0.045, 0.65, 0);
+    c.moveTo(0.47, 0);
+    c.bezierCurveTo(0.47, -0.08, 0.38, -0.115, 0.26, -0.115);
+    c.lineTo(-0.1, -0.11);
+    c.bezierCurveTo(-0.26, -0.1, -0.38, -0.06, -0.48, -0.03);
+    c.lineTo(-0.48, 0.03);
+    c.bezierCurveTo(-0.38, 0.06, -0.26, 0.1, -0.1, 0.11);
+    c.lineTo(0.26, 0.115);
+    c.bezierCurveTo(0.38, 0.115, 0.47, 0.08, 0.47, 0);
     c.fill();
-    fill(c, [0.2, 0.03], [0.1, 0.09], [-0.24, 0.57], [-0.32, 0.57], [-0.12, 0.09], [-0.15, 0.03]);
-    fill(c, [0.2, -0.03], [0.11, -0.09], [-0.15, -0.47], [-0.22, -0.47], [-0.1, -0.09], [-0.13, -0.03]);
-    fill(c, [-0.42, 0.02], [-0.6, 0.21], [-0.67, 0.21], [-0.58, 0.02]);
-    fill(c, [-0.42, -0.02], [-0.57, -0.18], [-0.64, -0.18], [-0.58, -0.02]);
-    bar(c, 0.07, [0.1, 0.235], [0.0, 0.235]);
-    bar(c, 0.065, [0.1, -0.2], [0.01, -0.2]);
+    for (const d of [-1, 1]) {
+      const wing: At[] = [[0.17, d * 0.07], [-0.12, d * 0.46], [-0.19, d * 0.46], [-0.1, d * 0.07]];
+      fill(c, ...wing);
+      bar(c, 0.06, ...wing, wing[0]);
+      const tail: At[] = [[-0.33, d * 0.03], [-0.46, d * 0.19], [-0.5, d * 0.19], [-0.46, d * 0.03]];
+      fill(c, ...tail);
+      bar(c, 0.045, ...tail, tail[0]);
+    }
   },
   [CHIP]: (c) => {
     box(c, -0.205, -0.205, 0.41, 0.41, 0.05);
