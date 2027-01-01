@@ -5,10 +5,11 @@ export default function Switch() {
   const at = usePathname();
   return (
     <div className="switch">
-      {[["a", "A, Names"], ["b", "B, Results"], ["c", "C, Terminal"]].map(([k, label]) => (
+      {[["a", "Names"], ["b", "Results"], ["c", "Terminal"], ["d", "Drops"], ["e", "Match"]].map(([k, label]) => (
         // a full load, so each option starts its own metal
         <a key={k} href={`/options/projects/${k}`} aria-current={at.endsWith(`/${k}`) ? "page" : undefined}>
-          {label}
+          {k.toUpperCase()}
+          <span>, {label}</span>
         </a>
       ))}
     </div>

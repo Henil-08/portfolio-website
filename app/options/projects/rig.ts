@@ -84,3 +84,7 @@ export function twoDrops(M: Metal) {
       d.r += (r - d.r) * (1 - Math.exp(-dt * 8));
     });
 }
+
+const text = (p: Project) => [p.name, ...p.tags, ...p.points].join(" ").toLowerCase();
+/** How many of these tools a project's own facts mention. */
+export const fit = (p: Project, tools: string[]) => tools.filter((t) => text(p).includes(t.toLowerCase())).length;
