@@ -1,5 +1,6 @@
 // Every letter in every loose setting, as distances to its edge, packed into one texture.
 import { LOOSE } from "@/lib/loose";
+import { SHAPES } from "./shapes";
 
 /** letter size, tile width and height, left pad and baseline inside a tile, in pixels */
 export const E = 128;
@@ -75,7 +76,13 @@ export async function buildAtlas(chars: string[], family: string, signal: AbortS
 
   for (const [ci, ch] of chars.entries()) {
     glyphs[ch] = [];
+    const shape = SHAPES[ch];
     for (const [vi, setting] of LOOSE.entries()) {
+      // a shape has one setting
+      if (shape && vi) {
+        glyphs[ch].push(glyphs[ch][0]);
+        continue;
+      }
       if (performance.now() - since > 9) {
         await new Promise((r) => setTimeout(r));
         if (signal.aborted) return null;
@@ -83,8 +90,14 @@ export async function buildAtlas(chars: string[], family: string, signal: AbortS
       }
       x.clearRect(0, 0, TW, TH);
       x.font = fontOf(setting, E, family);
-      x.fillText(ch, PAD, BASE);
-      const adv = x.measureText(ch).width / E;
+      if (shape) {
+        x.save();
+        x.translate(PAD + E * 0.5, BASE - E * 0.36);
+        x.scale(E, E);
+        shape(x);
+        x.restore();
+      } else x.fillText(ch, PAD, BASE);
+      const adv = shape ? 1 : x.measureText(ch).width / E;
       const a = x.getImageData(0, 0, TW, TH).data;
 
       // the dots come off i and j: they are drops
@@ -120,7 +133,7 @@ export async function buildAtlas(chars: string[], family: string, signal: AbortS
       for (let i = 0; i < N; i++) S[i] = Math.sqrt(I[i]) - Math.sqrt(O[i]);
 
       // no corner on a liquid is sharp: shrink the letter, measure again, let it swell back
-      const R = (setting[1] < 600 ? 0.034 : 0.043) * E;
+      const R = (shape ? 0.012 : setting[1] < 600 ? 0.034 : 0.043) * E;
       for (let i = 0; i < N; i++) O[i] = outside(Math.max(0, Math.min(1, S[i] - R + 0.5)));
       edt(O, TW, TH);
       for (let i = 0; i < N; i++) {

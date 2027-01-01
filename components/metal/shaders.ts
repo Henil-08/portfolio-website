@@ -11,12 +11,12 @@ vec2 warp(vec2 p){vec2 d=p-poke.xy;p-=pv*exp(-dot(d,d)/(poke.z*poke.z));
   return p+poke.w*vec2(texture(wv,q+vec2(o.x,0)).r-texture(wv,q-vec2(o.x,0)).r,-(texture(wv,q+vec2(0,o.y)).r-texture(wv,q-vec2(0,o.y)).r));}`;
 export const LV = `#version 300 es
 layout(location=0)in vec4 a;layout(location=1)in vec4 b;layout(location=2)in vec3 c;uniform vec2 V;out vec2 l;out vec2 pg;flat out vec4 A;flat out vec4 B;flat out vec3 C;
-void main(){vec2 q=vec2(gl_VertexID&1,(gl_VertexID>>1)&1);float cur=a.w;vec2 lo=vec2(-.2,-1.05),hi=vec2(cur+.2,.46);l=mix(lo,hi,q);vec2 p=a.xy+l*a.z;pg=p;A=a;B=b;C=c;gl_Position=vec4(p.x/V.x*2.-1.,1.-p.y/V.y*2.,0.,1.);}`;
+void main(){vec2 q=vec2(gl_VertexID&1,(gl_VertexID>>1)&1);float cur=a.w;vec2 lo=vec2(-.2,-1.05),hi=vec2(cur+.2,.46);l=mix(lo,hi,q);vec2 m=vec2(cur*.5,-.36);float s=sin(c.z),k=cos(c.z);vec2 p=a.xy+(m+mat2(k,s,-s,k)*(l-m))*a.z;pg=p;A=a;B=b;C=c;gl_Position=vec4(p.x/V.x*2.-1.,1.-p.y/V.y*2.,0.,1.);}`;
 export const LF = `#version 300 es
 precision highp float;uniform sampler2D at;uniform vec2 AS;in vec2 l;in vec2 pg;flat in vec4 A;flat in vec4 B;flat in vec3 C;out vec4 o;${POKE}
 float sd(float tile,float adv,vec2 q){float x=q.x<0.?q.x:q.x>A.w?adv+q.x-A.w:q.x*adv/A.w;vec2 t=vec2(${PAD}.,${BASE}.)+vec2(x,q.y)*${E}.;t=clamp(t,vec2(1),vec2(${TW - 1}.,${TH - 1}.));
   float n=floor(AS.x/${TW}.);return texture(at,(t+vec2(mod(tile,n)*${TW}.,floor(tile/n)*${TH}.))/AS).r/${E}.;}
-void main(){vec2 q=(warp(pg)-A.xy)/A.z;float d=mix(sd(B.x,B.z,q),sd(B.y,B.w,q),C.x)*A.z+C.y;float w=exp(min(d/max(.012*A.z,.8),9.));o=vec4(w,0.,w*A.z,0.);}`;
+void main(){vec2 q=(warp(pg)-A.xy)/A.z;if(C.z!=0.){vec2 m=vec2(A.w*.5,-.36);float s=sin(C.z),k=cos(C.z);q=m+mat2(k,-s,s,k)*(q-m);}float d=mix(sd(B.x,B.z,q),sd(B.y,B.w,q),C.x)*A.z+C.y;float w=exp(min(d/max(.012*A.z,.8),9.));o=vec4(w,0.,w*A.z,0.);}`;
 export const DV = `#version 300 es
 layout(location=0)in vec4 a;layout(location=1)in vec2 b;uniform vec2 V;uniform float K;out vec2 p;flat out vec4 A;flat out vec2 B;
 void main(){vec2 q=vec2(gl_VertexID&1,(gl_VertexID>>1)&1)*2.-1.;p=a.xy+q*(a.z*1.8+K*9.);A=a;B=b;gl_Position=vec4(p.x/V.x*2.-1.,1.-p.y/V.y*2.,0.,1.);}`;

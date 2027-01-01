@@ -4,6 +4,7 @@
 //   data-metal="Henil/Gajjar"  the word, "/" starts a new line
 //   data-set="4,5,0"           fixed settings from LOOSE, so it never changes by itself
 //   data-chars="0123"          more characters it may have to turn into
+//   Characters in shapes.ts are pictures: a car, a plane. The scene puts them in M.pieces.
 //   data-deep                  leave room under the baseline (g, j)
 import { LOOSE } from "@/lib/loose";
 import { buildAtlas, fontOf } from "./atlas";
@@ -37,6 +38,9 @@ export type Letter = {
 };
 export type Word = { el: HTMLElement; letters: Letter[]; fixed: number[] | null; hero: boolean; r: Rect; em: number };
 export type Drop = { x: number; y: number; r: number; vx: number; vy: number };
+/** A shape (or letter) the scene moves and turns itself: where its middle is, in page coordinates, its
+ *  size in pixels per em, its turn in radians, and how far it has melted from `ch` into `cb`. */
+export type Piece = { ch: string; cb: string; t: number; x: number; y: number; em: number; turn: number };
 /** A sheet of metal over the page: it floods out from (x, y), tears at the holes and pulls back to the box. */
 export type Sheet = {
   x: number;
@@ -240,6 +244,7 @@ export async function createMetal({ hero, signal, onStep }: { hero: HTMLElement;
     words,
     /** drops the scene is free to move, in page coordinates */
     drops: [] as Drop[],
+    pieces: [] as Piece[],
     sheet: null as Sheet | null,
     /** the words are fixed to the window for now, so scrolling doesn't carry the liquid along */
     pinned: false,
@@ -357,6 +362,13 @@ export async function createMetal({ hero, signal, onStep }: { hero: HTMLElement;
         L.push(l.x, l.y - sy, g.em, l.w + 0.012, A.id, B.id, A.adv, B.adv, ease(l.t), -(1 - l.grow) * 0.2 * g.em, 0);
         if (l.dot?.r && !l.dot.free && l.grow > 0.02) D.push(l.dot.x, l.dot.y - sy, l.dot.r * Math.min(1, l.grow * 1.6), 0, 0, 0);
       }
+    }
+    for (const p of M.pieces) {
+      if (p.em < 2) continue;
+      const A = at.glyphs[p.ch][0];
+      const B = at.glyphs[p.cb][0];
+      const w = mix(A.adv, B.adv, p.t);
+      L.push(p.x - (w / 2) * p.em, p.y + 0.36 * p.em - sy, p.em, w, A.id, B.id, A.adv, B.adv, p.t, 0, p.turn);
     }
     for (const d of M.drops)
       if (d.r > 0.3) {
