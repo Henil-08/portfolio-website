@@ -6,6 +6,8 @@ The site is in **Quicksilver** ([docs/identity/quicksilver.md](identity/quicksil
 - One page for a visitor in a rush: skim first, depth in place.
 - The owner reviews each step before the next one starts.
 
+**Order of work, from the owner on 2027-01-01: finish the whole site first, then the details.** So: Research, About, Apps I use, Contact, then the two pages about the site and the launch checks. Everything marked HIGH PRIORITY below (his full story, photos, the drop's shapes, project identities) comes right after that.
+
 ## Done
 
 - [x] Quicksilver agreed (2026-12-30).
@@ -47,9 +49,9 @@ When a section goes up, point its line in `lib/places.ts` at its anchor.
 
 - [x] Experience and education in full: /experience, words in content/timeline.ts.
 - [ ] **HIGH PRIORITY. The shapes the drop takes in my story.** It becomes what each part is about (`PARTS` in components/story/ride.ts, drawings in components/metal/shapes.ts): chip, car, Helios, plane, husky, speech bubble, briefcase, drop. He named the car, the plane, the husky and "something" for Hyperlab; the chip, the bubble and the briefcase are guesses to confirm or swap. Helios is the weakest drawing. Revisit all of them once his full story is in.
-- [ ] **HIGH PRIORITY. My story, the rest of it.** It is live as the last section of the home page since 2027-01-01 (components/story/Path.tsx, land.ts, ride.ts). Needed from him: **his full story** (he'll share it; it replaces content/story.ts) and photos of Nirma, Boston and the internships, which are grey stand-ins on the live page now. Still open: whether E14 is also the solar car that steered by itself, how many interviews, when he was a TA, which research to name, and whether Hyperlab is fine with its clip and picture of Helios being here.
+- [ ] **HIGH PRIORITY. My story, the rest of it.** It is live on the home page, before Projects, since 2027-01-01 (components/story/Path.tsx, land.ts, ride.ts). Needed from him: **his full story** (he'll share it; it replaces content/story.ts) and photos of Nirma, Boston and the internships, which are grey stand-ins on the live page now. Still open: whether E14 is also the solar car that steered by itself, how many interviews, when he was a TA, which research to name, and whether Hyperlab is fine with its clip and picture of Helios being here.
 - [x] A visible title on each section: in the nav beside the Hg, its letters turning over (components/home/Title.tsx). Every new section goes in `sections` in app/page.tsx.
-- [ ] Research: content/publications.ts, with live citation counts (lib/citations.ts).
+- [ ] Research: content/publications.ts, with live citation counts (lib/citations.ts). **Waiting for his pick**: A Shelf, B Sentence or C Quoted at /options/research. When he picks: move it to components/research/, put it after Projects in app/page.tsx through the scene's `more`, add it to `sections`, point RESEARCH in lib/places.ts at /#research, and delete the others. To ask: whether HAEE is under review at MLSys (this site, his publications page) or ICML 2027 (his latest résumé), and whether the plain-word descriptions in things.ts are right.
 - [ ] About: his approved words are in content/intro.ts.
 - [ ] Apps I use: scored 9/10 in Squared, so keep its idea and change only its skin. content/tools.ts.
 - [ ] Contact.
