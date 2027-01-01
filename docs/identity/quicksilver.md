@@ -9,7 +9,7 @@ It should read as a serious AI engineer in five seconds: precise, calm, premium.
 1. **Metal is the moment.** One piece of metal type per screen, big (letters about 100px tall or more). At small sizes the metal gets noisy: use the flat mark.
 2. **All the colour is in the metal.** The palette has none, and there is no accent. Graphite marks what you can press and what's on.
 3. **Loose for names and headlines, exact for reading.** Each letter in a loose word has its own width and weight. Body copy, labels, answers and buttons are always straight.
-4. **Two drops do the work.** They are the dots of the two j's in Gajjar. They leave the name and become whatever is needed: slider handles, the switch, thinking, a bullet, a full stop. There is only ever one pair.
+4. **Two drops do the work.** They are the dots of the two j's in Gajjar. They leave the name and become whatever is needed: the switch, thinking, a full stop, the mark at the open project, your place on a page. There is only ever one pair.
 5. **The metal is the word, not a picture of it.** When a sentence has a metal word in it, the rest of the sentence runs above and below. Never repeat the word in the text.
 6. **It flows.** Metal melts, joins, splits and swings back. It never fades or snaps. Reduced motion shows the finished shape, still.
 7. **One thing per screen.** The first screen is the nav, his name and the pitch, nothing else.
@@ -51,6 +51,7 @@ A drop lands and becomes a slab of dark metal with three Mac dots and a terminal
 ## Where it lives
 
 - `components/metal/`: the engine (WebGL2). It draws every `[data-metal]` element. `atlas.ts` measures the letters, `shaders.ts` pours and lights them, `engine.ts` runs it.
-- `components/home/`: the three screens. `scene.ts` says where the metal and the two drops go, `opening.ts` is the opening.
+- `components/home/`: the home page. `scene.ts` says where the metal and the two drops go, `opening.ts` is the opening.
+- `components/projects/`: the list on the home page (`List.tsx`) and a project's page (`Read.tsx`, `parts.tsx`). `components/metal/rig.ts` pours metal around a picture.
 - Without WebGL or JavaScript the same words show in plain letters (`html.nometal`).
 - The first language page and all four routes that led here (Mercury, Double J, Dial, Corpus) are in `journal/previews/brand/`, on the owner's Mac only.
