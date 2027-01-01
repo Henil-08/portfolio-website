@@ -15,7 +15,7 @@ The site is in **Quicksilver** ([docs/identity/quicksilver.md](identity/quicksil
 
 When a section goes up, point its line in `lib/places.ts` at its anchor.
 
-- [ ] Projects: all ten, from content/projects.ts. A minimal list, and a page per project. Up for his pick at /options/projects: six lists (H pictures, I one at a time, J names, K logos, L strips, M list) and three pages (1 read, 2 poster, 3 one screen); any list goes with any page. Build the picked pair into components/, then delete app/options.
+- [ ] Projects: all ten, from content/projects.ts. A minimal list, and a page per project. He likes list M (/options/projects/m) with Page 1 (/options/projects/p/1/coverage-agent); M now has results under the picture and a project open at rest, waiting for his OK. Then build the pair into components/ and delete app/options.
 - [ ] A logo, colours and a voice for each project (stand-ins in app/options/projects/brands.ts).
 - [ ] From him, per project: why he built it, his role, the timeline. Pictures or short recordings for GPT from scratch, API anomaly detection, Frisbee metrics and the Verilog image filter.
 - [ ] Experience, education and skills: content/experience.ts, content/skills.ts.
