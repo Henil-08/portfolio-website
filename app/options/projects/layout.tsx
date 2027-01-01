@@ -3,7 +3,7 @@ import "@/components/home/home.css";
 import "./options.css";
 import Switch from "./Switch";
 
-export const metadata = { title: { absolute: "Projects, three options" }, robots: { index: false } };
+export const metadata = { title: { absolute: "Projects, options" }, robots: { index: false } };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
