@@ -30,7 +30,7 @@ export default function Solo({ k }: { k: "j" | "k" | "l" }) {
   );
   return (
     <>
-      <SectionTitle v="a" sections={sections} />
+      <SectionTitle v="c" sections={sections} />
       <Body />
     </>
   );

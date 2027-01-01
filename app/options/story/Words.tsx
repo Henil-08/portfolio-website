@@ -1,7 +1,7 @@
 "use client";
 
-// L. The story as sentences, each with one giant word. The words wait in silver type; the metal pours
-// down from one into the next and becomes it, and the one it left is type again.
+// L. The story as sentences, each with one giant word. There is one body of metal: it writes the word,
+// and when you go on it takes the word with it and pours down into the next. Nothing stays behind.
 import { LOOSE, settingsFor } from "@/lib/loose";
 import type { Metal, Word } from "@/components/metal/engine";
 import { clamp, type Homes, mix, newDrops, reader, smooth } from "./metal";
@@ -23,6 +23,9 @@ const Key = ({ w, id }: { w: string; id: string }) => (
   </div>
 );
 
+/** Where the whole story is, in detail. */
+const FULL = "/options/details/m";
+
 export default function Words() {
   return (
     <section className="tl wd" id="experience">
@@ -35,10 +38,20 @@ export default function Words() {
             <div>
               <p>{m.after}</p>
               {i ? null : (
-                <a className="skip" href="#w-today" style={{ marginTop: 26 }}>
-                  Skip to today
-                </a>
+                <div className="wd-go">
+                  <a className="skip" href="#w-today">
+                    Skip to today
+                  </a>
+                  <a className="skip" href={FULL}>
+                    Full timeline
+                  </a>
+                </div>
               )}
+              {m.more?.map(([id, label]) => (
+                <a className="skip wd-more" key={id} href={`${FULL}#${id}`}>
+                  {label}
+                </a>
+              ))}
             </div>
             <div className="wd-photo">
               <Picture m={m} />
@@ -50,7 +63,12 @@ export default function Words() {
         <p>{today.before}</p>
         <Key w={today.word} id="w-today" />
         <div className="wd-foot">
-          <p>{today.after}</p>
+          <div>
+            <p>{today.after}</p>
+            <a className="btn" href={FULL} style={{ marginTop: 34 }}>
+              See everything I did
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -66,8 +84,8 @@ export function wordsStep(M: Metal) {
   const photos = [...el.querySelectorAll<HTMLElement>(".wd-photo")];
   const drops = newDrops(M, N);
   const read = reader(M, 0.5);
-  const was = words.map(() => "");
   for (const w of words) for (const l of w.letters) l.grow = 0;
+  const inButton: Homes = [];
   let begun = M.still ? 1 : 0;
 
   return (dt: number): Homes => {
@@ -75,43 +93,34 @@ export function wordsStep(M: Metal) {
     const wide = innerWidth > 820;
     const R = read(dt);
     const sy = M.sy;
-    words.forEach((w, i) => {
+    words.forEach((w) => {
       const b = w.el.getBoundingClientRect();
       w.r = { x: b.left, y: b.top + sy, w: b.width, h: b.height };
       M.layout(w);
       // a short word starts at the left, as the sentence does
       w.r.w = Math.min(b.width, w.letters.reduce((n, l) => n + l.w, 0) * w.em + 1);
       M.layout(w);
-      // the type sits exactly where the metal will
-      const key = `${b.left} ${b.width} ${b.height}`;
-      if (key === was[i]) return;
-      was[i] = key;
-      w.el.dataset.setIn = "";
-      w.el.style.fontSize = `${w.em}px`;
-      w.letters.forEach((l, k) => {
-        const s = w.el.children[k] as HTMLElement;
-        s.style.left = `${l.x - b.left}px`;
-        s.style.top = `${l.y - w.r.y - w.em * 0.834}px`;
-      });
     });
+    const btn = el.querySelector(".btn:is(:hover,:focus-visible)")?.getBoundingClientRect();
+    if (btn) for (const k of [0, 1]) inButton[k] = [btn.left + 32 + k * 32, btn.top + btn.height / 2 + sy, 10];
     const c = words.map((w) => w.r.y + w.r.h / 2);
     if (c[0] < R + H * 0.3) begun = Math.min(1, begun + dt * 0.9);
-    // which pour we're in, and how far along it is
+    // which pour we're in, and how far along it is. It lets go of a word as that nears the top, when its sentence has been read
     let i = 0;
-    while (i < words.length - 1 && R > c[i + 1]) i++;
+    while (i < words.length - 1 && R > c[i + 1] - H * 0.12) i++;
     const A = words[i];
     const B = words[i + 1];
-    const u = B ? clamp((R - c[i] - H * 0.04) / (c[i + 1] - c[i] - H * 0.2)) : 0;
+    const go = A.r.y + H * (wide ? 0.27 : 0.33);
+    const u = B && !M.still ? clamp((R - go) / (c[i + 1] - H * 0.12 - go)) : 0;
     words.forEach((w, k) => {
       const n = w.letters.length;
       w.letters.forEach((l, j) => {
         const far = n > 1 ? j / (n - 1) : 0;
         // it leaves from the left and arrives from the right, where the stream comes down
-        if (k === i) l.grow = (i ? 1 : smooth(far * 0.4, far * 0.4 + 0.6, begun)) * (1 - smooth(far * 0.1, far * 0.1 + 0.16, u));
+        if (M.still) l.grow = 1;
+        else if (k === i) l.grow = (i ? 1 : smooth(far * 0.4, far * 0.4 + 0.6, begun)) * (1 - smooth(far * 0.1, far * 0.1 + 0.16, u));
         else if (k === i + 1) l.grow = smooth(0.62 + (1 - far) * 0.16, 0.84 + (1 - far) * 0.16, u);
         else l.grow = 0;
-        // no silver behind the metal
-        (w.el.children[j] as HTMLElement).style.opacity = String(1 - smooth(0.35, 0.8, l.grow));
       });
     });
     // in between it runs together into one heavy drop and falls, between the words and the picture
@@ -127,7 +136,7 @@ export function wordsStep(M: Metal) {
       const v = clamp((u - 0.04 - f * (wide ? 0.1 : 0.04)) / 0.84);
       const [x0, y0] = mid(from, A.em);
       const [x1, y1] = mid(into, B.em);
-      const gather = smooth(0, 0.36, v);
+      const gather = smooth(0, 0.27, v);
       const spread = smooth(0.66, 1, v);
       const fall = v < 0.18 ? 0 : clamp((v - 0.18) / 0.72) ** 1.5;
       const { x, y } = d;
@@ -148,6 +157,7 @@ export function wordsStep(M: Metal) {
     const full = z.grow;
     const em = Math.min(on.em, H * 0.5);
     const at: [number, number] = [z.x + z.w * on.em + em * 0.08, z.y - em * 0.06];
+    if (btn) return inButton;
     return u > 0.12 && u < 0.86
       ? [[lane - 8, drops[0].y - 104, wide ? 8 : 0], [lane + 9, drops[0].y - 138, wide ? 5.5 : 0]]
       : [[...at, em * 0.062 * full], [...at, em * 0.05 * full]];

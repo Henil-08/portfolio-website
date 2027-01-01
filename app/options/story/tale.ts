@@ -13,6 +13,8 @@ export type Moment = {
   /** the picture, until he sends his: a word set big, on silver or on night */
   stand: string;
   night?: true;
+  /** L: jobs on the full timeline it leads to */
+  more?: [id: string, label: string][];
   video?: { src: string; poster: string; alt: string };
 };
 
@@ -47,6 +49,7 @@ export const moments: Moment[] = [
     title: "I became a founding ML engineer",
     text: "I joined Hyperlab while still a student. Our sports app passed 50,000 downloads and got onto Shark Tank India.",
     stand: "Hyperlab",
+    more: [["hyperlab", "What I did at Hyperlab"]],
     night: true,
   },
   {
@@ -79,6 +82,10 @@ export const moments: Moment[] = [
     title: "A lot of interviews, two internships",
     text: "First at Edlight, and the summer after that at Waters.",
     stand: "Hired",
+    more: [
+      ["edlight", "What I did at Edlight"],
+      ["waters-intern", "What I did at Waters"],
+    ],
   },
 ];
 
