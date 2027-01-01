@@ -1,9 +1,9 @@
 // What goes through the story: a drop that becomes whatever each part is about, and pours itself into
 // the last word. And the years, where the one you're in is metal.
-import type { Metal, Piece } from "@/components/metal/engine";
+import type { Drop, Metal, Piece } from "@/components/metal/engine";
 import { AXLE, BALL, BUBBLE, CAR, CASE, CHIP, DROP, HELIOS, HUSKY, LEG, PLANE, SHIN, THIGH, WHEEL } from "@/components/metal/shapes";
 import { BUMPS, land, line, SEA } from "./land";
-import { clamp, mix, newDrops, smooth } from "./metal";
+import { clamp, mix, smooth } from "@/components/home/math";
 
 /** What it is from where on. In between it's the drop again. */
 const PARTS: [from: number, shape: string][] = [
@@ -43,7 +43,7 @@ export function ride(M: Metal) {
   let was: number | null = null;
   /** `at` is where it is in the story, `left` the page's x where the story starts, `top` the window's y.
    *  `gone`, 0 to 1, is how much of it has been poured out. */
-  return (at: number, left: number, top: number, s: number, H: number, gone: number, dt: number) => {
+  const go = (at: number, left: number, top: number, s: number, H: number, gone: number, dt: number): [number, number] => {
     const em = SIZE * s * Math.sqrt(1 - gone);
     const W = innerWidth;
     const first = was === null || M.still;
@@ -108,7 +108,7 @@ export function ride(M: Metal) {
       lean = near(lean + tip * step, p.turn, 0.12);
       to = { x: p.x, y: lift, turn: lean };
     } else if (shape === HELIOS) to = leaning(stand(0.2, FOOT), FOOT, 1);
-    else if (shape === PLANE) to = over(0.1);
+    else if (shape === PLANE) to = over(0.46);
     else if (shape === HUSKY) to = stand(0.2, FOOT);
     else if (shape === BUBBLE) {
       // one hop for every interview
@@ -159,12 +159,18 @@ export function ride(M: Metal) {
       for (const [w, x0, y0, x1, y1] of [[thigh, hx, hy, kx, ky], [shin, kx, ky, ex, ey]] as const)
         Object.assign(w, { x: left + mix(at0.x, (x0 + x1) / 2, grown), y: top + mix(at0.y, (y0 + y1) / 2, grown), turn: Math.atan2(y1 - y0, x1 - x0) - Math.PI / 2, em: em * grown });
     });
+    return [body.x, body.y];
   };
+  const hide = () => {
+    for (const p of [body, ...wheels, ...legs.flat()]) p.em = 0;
+  };
+  return Object.assign(go, { hide });
 }
 
 /** The last word rises out of the ground letter by letter, as far as `x` has come. Returns how much of it is there. */
 export function pour(M: Metal) {
   const g = M.words.find((w) => w.el.classList.contains("big"))!;
+  for (const l of g.letters) l.grow = 0;
   return (x: number, em: number) => {
     const b = g.el.getBoundingClientRect();
     const wide = g.letters.reduce((n, l) => n + l.w, 0);
@@ -181,7 +187,8 @@ export function pour(M: Metal) {
 /** The year you're in is metal. When the next one starts, the metal leaves it as a drop and jumps there. */
 export function years(M: Metal) {
   const all = M.words.filter((w) => w.el.parentElement?.classList.contains("hz-years"));
-  const [drop] = newDrops(M, 1);
+  const drop: Drop = { x: 0, y: 0, r: 0, vx: 0, vy: 0 };
+  M.drops.push(drop);
   const mid = (i: number): [number, number] => {
     const b = all[i].el.getBoundingClientRect();
     return [b.left + b.width / 2, b.top + b.height / 2 + M.sy];

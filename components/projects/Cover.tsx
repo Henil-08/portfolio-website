@@ -46,7 +46,7 @@ export function Cover({ p, id }: { p: Project; id?: string }) {
 }
 
 /** A silent loop that only runs while it can be seen. With reduced motion it stays on its first frame. */
-function Loop({ src, poster, alt }: { src: string; poster: string; alt: string }) {
+export function Loop({ src, poster, alt }: { src: string; poster: string; alt: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current!;

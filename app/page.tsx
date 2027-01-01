@@ -9,17 +9,21 @@ import Stage from "@/components/home/Stage";
 import Story from "@/components/home/Story";
 import Title, { type Named } from "@/components/home/Title";
 import List from "@/components/projects/List";
+import Path from "@/components/story/Path";
 import { profile } from "@/content/profile";
 import { getGitHub } from "@/lib/github";
 import { CONTACT, places, PROJECTS } from "@/lib/places";
 
-// In Quicksilver: my name, ask me (with my GitHub), one sentence about what I do, and my projects.
+// In Quicksilver: my name, ask me (with my GitHub), one sentence about what I do, my projects and my story.
 // [data-metal] is what the liquid metal draws (components/metal). Rebuilt at most once a day, so the
 // GitHub count keeps up.
 export const revalidate = 86400;
 
 /** The ones that say their name in the nav. */
-const sections: Named[] = [{ id: "projects", name: "Projects" }];
+const sections: Named[] = [
+  { id: "projects", name: "Projects" },
+  { id: "experience", name: "Experience" },
+];
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -61,6 +65,8 @@ export default async function Home() {
         <Story />
 
         <List />
+
+        <Path />
       </main>
     </>
   );

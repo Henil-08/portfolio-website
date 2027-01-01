@@ -1,7 +1,7 @@
 // The shape of my story: flat ground, a dip, a steep climb, a flight over the sea, a washboard of
 // interviews, and high ground at the end. x in units (a window is 800 of them high), y as a share of
 // the window's height.
-import { mix, smooth } from "./metal";
+import { mix, smooth } from "@/components/home/math";
 
 const LAND: [x: number, y: number][] = [[0, 0.76], [1830, 0.76], [2050, 0.85], [2540, 0.4], [3600, 0.4], [4800, 0.8], [5250, 0.8], [5650, 0.74], [6790, 0.74], [7130, 0.62], [9000, 0.62]];
 export const SEA = [3600, 4800] as const;
@@ -40,6 +40,6 @@ export const flight = (u: number, s: number, W: number, H: number): [number, num
   return [mid + r * Math.sin(a), low - r * s * (1 - Math.cos(a))];
 };
 
-/** The one line the story is drawn with, at `at`: the ground, and the way through the air. */
+/** Where the drop goes, at `at`: along the ground, and through the air. */
 export const line = (at: number, s: number, W: number, H: number): [number, number] =>
   at > SEA[0] && at < SEA[1] ? flight((at - SEA[0]) / (SEA[1] - SEA[0]), s, W, H) : [at, land(at) * H];
