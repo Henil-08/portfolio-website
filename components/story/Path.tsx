@@ -172,7 +172,7 @@ export const path: More = (M) => {
     light(u, ats);
     year(Math.max(0, ats.findLastIndex((a) => u >= a - 0.006)), dt);
     // the page's two drops go into the one that tells the story, and come back out for the button
-    if (b.top > innerHeight * 0.5 || button.matches(":hover, :focus-visible")) return null;
+    if (b.top > innerHeight * 0.5 || b.bottom < innerHeight * 0.5 || button.matches(":hover, :focus-visible")) return null;
     return [[...dot, 0], [...dot, 0]];
   };
 };

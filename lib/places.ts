@@ -10,8 +10,8 @@ export const RESEARCH = profile.links.scholar;
 export const CONTACT = `mailto:${profile.email}`;
 
 export const nav = [
-  { label: "Projects", href: PROJECTS },
   { label: "Experience", href: EXPERIENCE },
+  { label: "Projects", href: PROJECTS },
   { label: "Research", href: RESEARCH },
   { label: "Contact", href: CONTACT },
 ];

@@ -14,15 +14,15 @@ import { profile } from "@/content/profile";
 import { getGitHub } from "@/lib/github";
 import { CONTACT, places, PROJECTS } from "@/lib/places";
 
-// In Quicksilver: my name, ask me (with my GitHub), one sentence about what I do, my projects and my story.
+// In Quicksilver: my name, ask me (with my GitHub), one sentence about what I do, my story and my projects.
 // [data-metal] is what the liquid metal draws (components/metal). Rebuilt at most once a day, so the
 // GitHub count keeps up.
 export const revalidate = 86400;
 
 /** The ones that say their name in the nav. */
 const sections: Named[] = [
-  { id: "projects", name: "Projects" },
   { id: "experience", name: "Experience" },
+  { id: "projects", name: "Projects" },
 ];
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -64,9 +64,9 @@ export default async function Home() {
 
         <Story />
 
-        <List />
-
         <Path />
+
+        <List />
       </main>
     </>
   );
