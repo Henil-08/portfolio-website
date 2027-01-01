@@ -8,6 +8,42 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 The identity is **Quicksilver**: docs/BRAND.md points to the spec (docs/identity/quicksilver.md) and the code (components/metal/, components/home/). Read it before touching any screen. Work order and status are in docs/ROADMAP.md. Record every new owner approval in BRAND.md's decision log.
 
+# Code map
+
+Only agents read this code. Keep it small, keep one place for each thing, and keep this map true: change it in the same commit as the code.
+
+| Where | What |
+|---|---|
+| `app/page.tsx` | The home page: sections in order, and `sections`, the names shown in the nav |
+| `app/{experience,research,projects/[slug]}/page.tsx` | The pages of their own. Metadata only; the page itself is in components/ |
+| `app/api/ask/` | Ask me. Answers from content/ only, through lib/knowledge.ts |
+| `app/globals.css` | Colours, `.btn` (main button), `.pill` (small one), `.v` (loose word), the nav |
+| `components/site/` | Shared by every page: Nav, Title (section name in the nav), Back, Loose, useReading (what you're reading) |
+| `components/metal/` | The liquid metal. engine.ts draws; shapes.ts is what it can turn into; rig.ts starts it on pages other than home and has `slab` (around a picture) and `twoDrops`; tube.ts draws bars; Spare.tsx is for pages without a metal word |
+| `components/home/` | First screens, and scene.ts, which moves all the metal on the home page. opening.ts is the terminal opening |
+| `components/story/` | Experience on the home page (sideways): Path.tsx places it, land.ts is the ground, ride.ts what the drop becomes |
+| `components/experience/` | /experience |
+| `components/projects/` | List.tsx on the home page; Read.tsx and parts.tsx a project's page |
+| `components/research/` | Sentence.tsx on the home page; Papers.tsx is /research; works.ts is their data; objects.ts stands shapes on things |
+| `content/` | Every fact and word. Nothing is typed in a component if it's a fact. intro.ts and tools.ts wait for their sections |
+| `lib/places.ts` | Every address in the nav and buttons |
+| `scripts/` | shoot.mjs (screenshots), journal.mjs, ask-eval.mjs (checks Ask me's answers) |
+
+Rules the code depends on:
+- One `createMetal` per page, one pair of drops, one `M.sheet`. Positions are page coordinates (`getBoundingClientRect` plus `M.sy`).
+- A shape or character has to be in some `data-chars` or `data-metal` when the page loads, or the metal can't draw it.
+- Heights come from CSS, never from a script after load, or links like `/#research` land in the wrong place.
+- Every step handles `M.still` (reduced motion: the finished shape, no movement) and every page reads without the metal (`html.nometal`).
+- Canvas z-index 5, pictures in metal 6, nav 7, section name 8.
+
+Recipes:
+- **A section on the home page:** component in its own folder, `id` on its `<section>`, add it to app/page.tsx and to `sections` there, its address in lib/places.ts. If it moves metal, export a `More` (type in scene.ts) and add it to the list in Stage.tsx. Return null when it isn't the one on screen or its `.btn` is hovered.
+- **A page of its own:** copy app/research/page.tsx. Start with `<Back to="/#section">`, give it an absolute title, add it to app/sitemap.ts.
+- **A shape:** a private-use character and a drawing in shapes.ts, in ems around its middle, standing 0.36 under it. No bar thinner than 0.045.
+- **Something the owner has to pick:** a page per option under app/options/, deleted once he has picked. It never goes on the live page first.
+
+Before every commit: `npx tsc --noEmit; npx eslint app components lib content`. After adding or removing a page, `npx next typegen` first. For unused code: `npx knip`.
+
 # Journal
 
 The owner will write a "How I built this" page and a brand page from journal/ (local, git-ignored). At the end of every working session run `node scripts/journal.mjs <folder with this session's screenshots>`. Never delete journal/ and never commit it.

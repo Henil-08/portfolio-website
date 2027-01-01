@@ -50,8 +50,6 @@ A drop lands and becomes a slab of dark metal with three Mac dots and a terminal
 
 ## Where it lives
 
-- `components/metal/`: the engine (WebGL2). It draws every `[data-metal]` element. `atlas.ts` measures the letters, `shaders.ts` pours and lights them, `engine.ts` runs it.
-- `components/home/`: the home page. `scene.ts` says where the metal and the two drops go, `opening.ts` is the opening.
-- `components/projects/`: the list on the home page (`List.tsx`) and a project's page (`Read.tsx`, `parts.tsx`). `components/metal/rig.ts` pours metal around a picture.
+- The code map is in AGENTS.md.
 - Without WebGL or JavaScript the same words show in plain letters (`html.nometal`).
 - The first language page and all four routes that led here (Mercury, Double J, Dial, Corpus) are in `journal/previews/brand/`, on the owner's Mac only.

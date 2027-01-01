@@ -45,13 +45,13 @@ The list and the pages are finished as a frame. What is in them is a first versi
 
 ## Next: the rest of the page
 
-When a section goes up, point its line in `lib/places.ts` at its anchor.
+How to add a section is in AGENTS.md.
 
 - [x] Experience and education in full: /experience, words in content/timeline.ts.
 - [ ] **HIGH PRIORITY. The shapes the drop takes in my story.** It becomes what each part is about (`PARTS` in components/story/ride.ts, drawings in components/metal/shapes.ts): chip, car, Helios, plane, husky, speech bubble, briefcase, drop. He named the car, the plane, the husky and "something" for Hyperlab; the chip, the bubble and the briefcase are guesses to confirm or swap. Helios is the weakest drawing. Revisit all of them once his full story is in.
 - [ ] **HIGH PRIORITY. My story, the rest of it.** It is live on the home page, before Projects, since 2027-01-01 (components/story/Path.tsx, land.ts, ride.ts). Needed from him: **his full story** (he'll share it; it replaces content/story.ts) and photos of Nirma, Boston and the internships, which are grey stand-ins on the live page now. Still open: whether E14 is also the solar car that steered by itself, how many interviews, when he was a TA, which research to name, and whether Hyperlab is fine with its clip and picture of Helios being here.
-- [x] A visible title on each section: in the nav beside the Hg, its letters turning over (components/home/Title.tsx). Every new section goes in `sections` in app/page.tsx.
-- [ ] Research: content/publications.ts, with live citation counts (lib/citations.ts). **Waiting for his pick**: A Shelf, B Sentence or C Quoted at /options/research. When he picks: move it to components/research/, put it after Projects in app/page.tsx through the scene's `more`, add it to `sections`, point RESEARCH in lib/places.ts at /#research, and delete the others. To ask: whether HAEE is under review at MLSys (this site, his publications page) or ICML 2027 (his latest résumé), and whether the plain-word descriptions in things.ts are right.
+- [x] A visible title on each section: in the nav beside the Hg, its letters turning over (components/site/Title.tsx). Every new section goes in `sections` in app/page.tsx.
+- [x] Research: the sentence on the home page after Projects, and /research with every paper and patent. Live since 2027-01-01 (components/research/, words in content/publications.ts). To ask: whether HAEE is under review at MLSys (this site, his publications page) or ICML 2027 (his latest résumé), and whether `plain` and `about` say each paper right.
 - [ ] About: his approved words are in content/intro.ts.
 - [ ] Apps I use: scored 9/10 in Squared, so keep its idea and change only its skin. content/tools.ts.
 - [ ] Contact.
