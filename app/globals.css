@@ -75,7 +75,8 @@ textarea {
 }
 .nav {
   position: fixed;
-  z-index: 6;
+  /* pictures in metal are at 6, and pass under it */
+  z-index: 7;
   inset: 0 0 auto;
   height: 76px;
   padding: 0 var(--edge);

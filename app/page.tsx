@@ -7,6 +7,7 @@ import Loose from "@/components/home/Loose";
 import Nav from "@/components/home/Nav";
 import Stage from "@/components/home/Stage";
 import Story from "@/components/home/Story";
+import Title, { type Named } from "@/components/home/Title";
 import List from "@/components/projects/List";
 import { profile } from "@/content/profile";
 import { getGitHub } from "@/lib/github";
@@ -17,6 +18,9 @@ import { CONTACT, places, PROJECTS } from "@/lib/places";
 // GitHub count keeps up.
 export const revalidate = 86400;
 
+/** The ones that say their name in the nav. */
+const sections: Named[] = [{ id: "projects", name: "Projects" }];
+
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
@@ -25,6 +29,7 @@ export default async function Home() {
     <>
       <Stage />
       <Nav />
+      <Title sections={sections} />
       <main>
         <Hero />
 
