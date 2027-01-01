@@ -9,14 +9,17 @@ const SETS = [
       ["a", "Slide"],
       ["b", "Dock"],
       ["c", "Turn"],
+      ["d", "Metal"],
     ],
   },
   {
-    label: "Experience",
+    label: "Story",
     at: "experience",
     all: [
-      ["i", "Story"],
-      ["g", "Down"],
+      ["i", "First"],
+      ["j", "Drop"],
+      ["k", "Mirror"],
+      ["l", "Words"],
     ],
   },
 ];

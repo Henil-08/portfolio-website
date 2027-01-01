@@ -119,3 +119,114 @@
     background: #fff;
   }
 }
+
+/* d. the metal nav */
+body:has(.nm) > .nav {
+  display: none;
+}
+.flow-d #rows-pic {
+  top: 130px;
+}
+.nm-band {
+  position: fixed;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: 92px;
+  background: linear-gradient(#fff 86%, rgb(255 255 255 / 0%));
+}
+.nm {
+  position: fixed;
+  z-index: 7;
+  inset: 20px var(--edge) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nm-l,
+.nm-r {
+  height: 48px;
+  border-radius: 24px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+}
+.nm-l {
+  width: 84px;
+  padding-left: 18px;
+  overflow: hidden;
+}
+.nm .mark {
+  flex: none;
+  font-size: 31px;
+}
+.nm-names {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  margin-left: 13px;
+  clip-path: inset(0);
+  font-size: 30px;
+  line-height: 46px;
+  letter-spacing: -0.034em;
+}
+.nm-names > span {
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+  transform: translateX(-112%);
+  transition: transform 0.4s cubic-bezier(0.6, 0, 0.8, 0.3);
+}
+.nm-names > span > span {
+  display: inline-block;
+}
+.nm-names > [data-is="on"] {
+  transform: none;
+  transition: transform 0.7s 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nm-r {
+  gap: 30px;
+  padding: 0 26px;
+  font-weight: 540;
+  font-size: 18px;
+}
+.nm-r a {
+  transition: opacity 0.25s;
+}
+.nm-r:has([aria-current]) a:not([aria-current]) {
+  opacity: 0.55;
+}
+.nm-r a:hover {
+  opacity: 1 !important;
+}
+@media (max-width: 820px) {
+  .nm {
+    inset: 16px 14px auto;
+  }
+  .nm-l,
+  .nm-r {
+    height: 42px;
+  }
+  .nm-r {
+    gap: 13px;
+    padding: 0 15px;
+    font-size: 15px;
+  }
+  .nm-r a:nth-child(3),
+  /* the name has taken the room: only where you can go stays */
+  .nm:has([data-is="on"]) .nm-r a[aria-current] {
+    display: none;
+  }
+  .nm:has([data-is="on"]) .nm-r {
+    gap: 11px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .nm .mark,
+  .nm-names {
+    font-size: 21px;
+  }
+  .nm-names {
+    line-height: 41px;
+    margin-left: 9px;
+  }
+}
