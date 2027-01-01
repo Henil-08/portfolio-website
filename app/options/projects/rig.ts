@@ -68,21 +68,28 @@ export function slab(M: Metal, rim: number) {
   };
 }
 
-/** The two drops, on springs. */
-export function twoDrops(M: Metal) {
+/** The two drops, on springs. More `drag`, less bounce. Give `on`, the corner of what they sit on, and
+ *  they ride along with it when the page scrolls, so they only travel when their own place changes. */
+export function twoDrops(M: Metal, drag = 1) {
   const pair: Drop[] = [0, 1].map(() => ({ x: -500, y: -500, r: 0, vx: 0, vy: 0 }));
   M.drops.push(...pair);
-  return (homes: [number, number, number][], dt: number) =>
+  let was: [number, number] | null = null;
+  return (homes: [number, number, number][], dt: number, on?: [number, number]) => {
+    const [dx, dy] = on && was ? [on[0] - was[0], on[1] - was[1]] : [0, 0];
+    was = on ?? null;
     pair.forEach((d, i) => {
       const [x, y, r] = homes[i];
+      d.x += dx;
+      d.y += dy;
       if (d.x < -400 || M.still) Object.assign(d, { x, y, r });
       const k = i ? 130 : 180;
-      d.vx = spring(d.vx, x - d.x, dt, k, i ? 14 : 16);
-      d.vy = spring(d.vy, y - d.y, dt, k, i ? 14 : 16);
+      d.vx = spring(d.vx, x - d.x, dt, k, (i ? 14 : 16) * drag);
+      d.vy = spring(d.vy, y - d.y, dt, k, (i ? 14 : 16) * drag);
       d.x += d.vx * dt;
       d.y += d.vy * dt;
       d.r += (r - d.r) * (1 - Math.exp(-dt * 8));
     });
+  };
 }
 
 const text = (p: Project) => [p.name, ...p.tags, ...p.points].join(" ").toLowerCase();
