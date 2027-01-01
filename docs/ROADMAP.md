@@ -45,8 +45,8 @@ The list and the pages are finished as a frame. What is in them is a first versi
 
 When a section goes up, point its line in `lib/places.ts` at its anchor.
 
-- [ ] Experience, education and skills: content/experience.ts, content/skills.ts. **The story, /options/experience/i, is in review.** It runs oldest to newest, holds education too, and would take in most of About. Words in app/options/experience/i/chapters.ts. Needed from him: about 7 photos; which year he joined the car team; when he was a TA and which research projects to name; how many interviews, which internship they led to, and whether to name the companies. His full list of results (jobs.ts) still needs a place for recruiters who want detail. Skills have no place yet.
-- [ ] A visible title on each section: it goes in the nav beside the Hg. Three animations at /options/flow wait for his pick. When it goes live the nav has to sit above the photos (z-index), as in app/options/shared.css.
+- [ ] Experience, education and skills: content/experience.ts, content/skills.ts. **The story is in review: /options/experience/j (Drop), k (Mirror), l (Words); the first version, i, was too unpolished.** It runs oldest to newest, holds education too, and would take in most of About. Words in app/options/story/tale.ts; pictures there are stand-ins. Needed from him: about 7 photos; which year he joined the car team; when he was a TA and which research projects to name; how many interviews, which internship they led to, and whether to name the companies. His full list of results (jobs.ts) still needs a place for recruiters who want detail. Skills have no place yet.
+- [ ] A visible title on each section: it goes in the nav beside the Hg. Four versions at /options/flow wait for his pick: A Slide, B Dock, C Turn, D Metal (the nav itself is metal). When it goes live the nav has to sit above the photos (z-index), as in app/options/shared.css.
 - [ ] Research: content/publications.ts, with live citation counts (lib/citations.ts).
 - [ ] About: his approved words are in content/intro.ts.
 - [ ] Apps I use: scored 9/10 in Squared, so keep its idea and change only its skin. content/tools.ts.
