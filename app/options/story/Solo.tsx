@@ -10,7 +10,9 @@ import Mirror, { mirrorStep } from "./Mirror";
 import Letter, { letterStep } from "./Letter";
 import Strip, { stripStep } from "./Strip";
 import Words, { wordsStep } from "./Words";
-import Years, { yearsStep } from "./Years";
+import Rail, { railStep } from "./Rail";
+import Wire, { wireStep } from "./Wire";
+import Year, { yearStep } from "./Year";
 
 type Kind = { Body: () => React.ReactNode; step: (M: Metal) => (dt: number, t: number) => Homes; hero: string };
 const KINDS: Record<string, Kind> = {
@@ -18,8 +20,10 @@ const KINDS: Record<string, Kind> = {
   k: { Body: Mirror, step: mirrorStep, hero: "mr-word" },
   l: { Body: Words, step: wordsStep, hero: "w-nirma" },
   o: { Body: Letter, step: letterStep, hero: "spare" },
-  p: { Body: Years, step: yearsStep, hero: "yr-num" },
   q: { Body: Strip, step: stripStep, hero: "spare" },
+  r: { Body: Rail, step: railStep, hero: "spare" },
+  s: { Body: Wire, step: wireStep, hero: "spare" },
+  t: { Body: Year, step: yearStep, hero: "ty-num" },
 };
 const sections = [{ id: "experience", name: "Experience" }];
 

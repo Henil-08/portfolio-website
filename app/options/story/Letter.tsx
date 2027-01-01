@@ -5,7 +5,7 @@
 import { Fragment } from "react";
 import type { Metal } from "@/components/metal/engine";
 import { slab } from "@/components/metal/rig";
-import { tube } from "../experience/melt";
+import { tube } from "@/components/metal/melt";
 import { type Homes, smooth } from "./metal";
 import Picture from "./Picture";
 import { FULL, moments } from "./tale";

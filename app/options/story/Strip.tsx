@@ -4,7 +4,7 @@
 // you slide it with, a bar that stretches as it goes. The years over it are buttons.
 import { useEffect, useRef, useState } from "react";
 import type { Metal } from "@/components/metal/engine";
-import { drawAgain, tube } from "../experience/melt";
+import { drawAgain, tube } from "@/components/metal/melt";
 import type { Homes } from "./metal";
 import Picture from "./Picture";
 import { FULL, type Moment, moments } from "./tale";

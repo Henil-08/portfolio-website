@@ -6,13 +6,12 @@ const SETS = [
     label: "Story",
     at: "experience",
     all: [
-      ["o", "Letter"],
-      ["p", "Years"],
+      ["r", "Rail"],
+      ["s", "Wire"],
+      ["t", "Year"],
       ["q", "Strip"],
-      ["l", "Words"],
     ],
   },
-  { label: "Full timeline", at: "details", all: [["both", "M and N"]] },
 ];
 
 /** For reviewing only. */
@@ -28,8 +27,8 @@ export default function Bar() {
             return (
               // a full load, so each option starts its own metal
               <a key={k} href={`/options/${s.at}/${k}`} title={label} aria-current={on ? "page" : undefined}>
-                {k.length > 1 ? label : k.toUpperCase()}
-                {on && k.length === 1 ? ` ${label}` : ""}
+                {k.toUpperCase()}
+                {on ? ` ${label}` : ""}
               </a>
             );
           })}
