@@ -31,7 +31,7 @@ export type Letter = {
   x: number;
   y: number;
   w: number;
-  /** the dot of an i or a j; `free` means the scene moves it as a drop of its own */
+  /** the dot of an i or a j (r is 0 on other letters); `free` means the scene moves it as a drop of its own */
   dot: { x: number; y: number; r: number; free: boolean } | null;
   under: boolean;
 };
@@ -170,7 +170,7 @@ export async function createMetal({ hero, signal, onStep }: { hero: HTMLElement;
           prev = v;
           k++;
         }
-        const dot = !space && at.glyphs[ch][0].dot ? { x: 0, y: 0, r: 0, free: false } : null;
+        const dot = space ? null : { x: 0, y: 0, r: 0, free: false };
         letters.push({ ch, space, line, a: v, b: v, t: 1, dur: 1.05, grow: isHero && !still ? 0 : 1, k: 1, oy: 0, x: 0, y: 0, w: 0, dot, under: false });
       }
     });
@@ -211,8 +211,15 @@ export async function createMetal({ hero, signal, onStep }: { hero: HTMLElement;
       l.y = top + em * (0.7 + l.line * LEAD + l.oy);
       pen[l.line] += l.w * em;
       if (!l.dot) continue;
-      const A = at.glyphs[l.ch][l.a].dot!;
-      const B = at.glyphs[l.ch][l.b].dot!;
+      // turning into or out of an i, its dot grows or goes
+      const from = at.glyphs[l.ch][l.a].dot;
+      const to = at.glyphs[l.cb ?? l.ch][l.b].dot;
+      const A = from ?? (to && { ...to, r: 0 });
+      const B = to ?? (from && { ...from, r: 0 });
+      if (!A || !B) {
+        l.dot.r = 0;
+        continue;
+      }
       const t = ease(l.t);
       l.dot.x = l.x + mix(A.x, B.x, t) * em;
       l.dot.y = l.y + mix(A.y, B.y, t) * em - em * 0.012;
@@ -348,7 +355,7 @@ export async function createMetal({ hero, signal, onStep }: { hero: HTMLElement;
         const A = at.glyphs[l.ch][l.a];
         const B = at.glyphs[l.cb ?? l.ch][l.b];
         L.push(l.x, l.y - sy, g.em, l.w + 0.012, A.id, B.id, A.adv, B.adv, ease(l.t), -(1 - l.grow) * 0.2 * g.em, 0);
-        if (l.dot && !l.dot.free && l.grow > 0.02) D.push(l.dot.x, l.dot.y - sy, l.dot.r * Math.min(1, l.grow * 1.6), 0, 0, 0);
+        if (l.dot?.r && !l.dot.free && l.grow > 0.02) D.push(l.dot.x, l.dot.y - sy, l.dot.r * Math.min(1, l.grow * 1.6), 0, 0, 0);
       }
     }
     for (const d of M.drops)
@@ -532,6 +539,10 @@ export async function createMetal({ hero, signal, onStep }: { hero: HTMLElement;
     watch.observe(document.body);
     if (still) {
       addEventListener("scroll", () => requestAnimationFrame(settle), { passive: true, signal });
+      // nothing moves by itself, so draw again once what someone did has changed the page
+      let soon = 0;
+      const again = () => (clearTimeout(soon), (soon = window.setTimeout(() => !signal.aborted && settle(), 60)));
+      for (const e of ["click", "keyup", "pointerover", "focusin", "focusout"]) addEventListener(e, again, { passive: true, signal });
       return;
     }
     raf = requestAnimationFrame((now) => {
