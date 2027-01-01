@@ -15,7 +15,9 @@ The site is in **Quicksilver** ([docs/identity/quicksilver.md](identity/quicksil
 
 When a section goes up, point its line in `lib/places.ts` at its anchor.
 
-- [ ] Projects: all ten, from content/projects.ts. The owner wants **a video or picture slot with two or three result boxes per project** and no terminal. Up for his pick at /options/projects: **F**, one screen with a strip of all ten, and **G**, a wall to scroll (A, B, D and E are still there to compare). Build the picked one into components/, then delete app/options. Pictures or short screen recordings still needed from him: GPT from scratch, API anomaly detection, Frisbee metrics, Verilog image filter; until then the first result stands in the slot.
+- [ ] Projects: all ten, from content/projects.ts. A minimal list, and a page per project. Up for his pick at /options/projects: six lists (H pictures, I one at a time, J names, K logos, L strips, M list) and three pages (1 read, 2 poster, 3 one screen); any list goes with any page. Build the picked pair into components/, then delete app/options.
+- [ ] A logo, colours and a voice for each project (stand-ins in app/options/projects/brands.ts).
+- [ ] From him, per project: why he built it, his role, the timeline. Pictures or short recordings for GPT from scratch, API anomaly detection, Frisbee metrics and the Verilog image filter.
 - [ ] Experience, education and skills: content/experience.ts, content/skills.ts.
 - [ ] Research: content/publications.ts, with live citation counts (lib/citations.ts).
 - [ ] About: his approved words are in content/intro.ts.
