@@ -5,12 +5,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // A stray lockfile in a parent folder confuses root detection.
   turbopack: { root: process.cwd() },
-  // The site is one page now. The old separate pages land on their section of it.
+  // Addresses of the old site.
   async redirects() {
     return [
       { source: "/work", destination: "/#projects", permanent: true },
       { source: "/work/:slug", destination: "/#:slug", permanent: true },
-      { source: "/research", destination: "/#research", permanent: true },
     ];
   },
   async headers() {

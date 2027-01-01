@@ -4,12 +4,14 @@
 // I studied. Pressing anything on it takes you there. Under it the jobs run down the page, with one bar of
 // metal beside the one you're reading. The schools come last, mostly for what I studied.
 import { useEffect, useState } from "react";
-import Loose from "@/components/home/Loose";
-import { rig, twoDrops } from "@/components/metal/rig";
-import { drawAgain, pieces, tube } from "@/components/metal/melt";
+import Back from "@/components/site/Back";
+import Loose from "@/components/site/Loose";
+import { drawAgain, rig, twoDrops } from "@/components/metal/rig";
+import { Spare } from "@/components/metal/Spare";
+import { pieces, tube } from "@/components/metal/tube";
+import { useReading } from "@/components/site/useReading";
 import { jobs, type School, schools } from "@/content/timeline";
 import Entry from "./Entry";
-import { useReading } from "./useReading";
 import "./experience.css";
 
 const START = Math.min(...schools.map((s) => s.from)) - 1;
@@ -54,13 +56,13 @@ const Study = ({ j }: { j: School }) => (
 );
 
 export default function Timeline() {
-  const at = useReading(ids, 0.5);
+  const [at] = useReading(ids, 0.5);
   const [over, setOver] = useState<string | null>(null);
   const big = over ?? at;
   useEffect(drawAgain, [at, over]);
   useEffect(
     () =>
-      rig("spare", (M) => {
+      rig((M) => {
         const line = pieces(M, ".ex-job", 9, 21);
         const bar = tube(M, 150);
         const drops = twoDrops(M, 1.3);
@@ -103,7 +105,8 @@ export default function Timeline() {
   const tell = (id: string) => ({ onPointerEnter: () => setOver(id), onPointerLeave: () => setOver(null), onFocus: () => setOver(id), onBlur: () => setOver(null), onClick: () => go(id) });
   return (
     <section className="ex">
-      <div id="spare" data-metal="o" />
+      <Spare />
+      <Back to="/#experience">Back to home</Back>
       <h1>
         <Loose text="Everything I did" />
       </h1>

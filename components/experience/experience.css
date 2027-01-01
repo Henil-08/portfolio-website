@@ -11,14 +11,6 @@
 .ex h2 {
   margin: 130px 0 40px;
 }
-#spare {
-  position: fixed;
-  left: -900px;
-  top: 0;
-  width: 300px;
-  height: 190px;
-}
-
 /* the line of my time */
 .ex-line {
   position: relative;

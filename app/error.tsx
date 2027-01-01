@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import Loose from "@/components/home/Loose";
+import Loose from "@/components/site/Loose";
 
 export default function Error({ error, unstable_retry }: { error: Error & { digest?: string }; unstable_retry: () => void }) {
   useEffect(() => {

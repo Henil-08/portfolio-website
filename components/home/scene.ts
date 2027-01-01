@@ -4,7 +4,7 @@
 import { createMetal, type Drop, type Letter, type Metal, type Rect, type Word } from "@/components/metal/engine";
 import { slab } from "@/components/metal/rig";
 import { anySetting } from "@/lib/loose";
-import { clamp, mix, smooth } from "./math";
+import { clamp, mix, smooth } from "@/lib/math";
 import { opening } from "./opening";
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -23,11 +23,12 @@ type Place = { x: number; y: number; o: number };
 type Phrase = { word: string; part: number; metal: boolean; el: HTMLElement; at: Place[]; w: number; h: number };
 type Bead = Drop & { hx: number; hy: number; k: number; phase: number; full: number };
 
-/** A section with a step of its own: where it wants the two drops, or null when it isn't on screen. */
+/** A section with a step of its own. It runs on every frame and says where it wants the two drops,
+ *  or null when it isn't the one on screen. */
 export type More = (M: Metal) => (dt: number, t: number) => [number, number, number][] | null;
 
 /** Runs until `signal` aborts. Resolves once the page is alive (or can't be: then letters stay plain). */
-export async function start(signal: AbortSignal, more?: More) {
+export async function start(signal: AbortSignal, sections: More[]) {
   const root = document.documentElement;
   const wide = innerWidth > 820;
   const name = $("name");
@@ -60,7 +61,7 @@ export async function start(signal: AbortSignal, more?: More) {
     : [[0.2, -0.13, 0.05], [0.9, -0.07, 0.04]];
   const beads: Bead[] = spots.map(([hx, hy, k], i) => ({ ...drop(), hx, hy, k, phase: i * 2.1, full: 0 }));
   M.drops = [...pair, ...tail, ...beads, ...carry, ...bits, ...pour];
-  const extra = more?.(M);
+  const steps = sections.map((begin) => begin(M));
   for (const l of num?.letters ?? []) Object.assign(l, { grow: 0, dur: 0.5 });
 
   // ---- the story's words, and where each one rests in the three parts
@@ -374,7 +375,7 @@ export async function start(signal: AbortSignal, more?: More) {
     story(dt);
     github(dt);
     projects(dt, t);
-    const T = extra?.(dt, t) ?? homes(t);
+    const T = steps.map((run) => run(dt, t)).find((at) => at) ?? homes(t);
     if (M!.still) {
       T.forEach(([x, y, r], k) => Object.assign(pair[k], { x, y, r }));
       return;

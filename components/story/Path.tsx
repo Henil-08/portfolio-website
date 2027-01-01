@@ -11,9 +11,10 @@ import { settingsFor } from "@/lib/loose";
 import { EXPERIENCE } from "@/lib/places";
 import { land, SEA } from "./land";
 import { pour, ride, SHAPES, years } from "./ride";
-import { goTo, light, sideways, useSideways } from "./sideways";
+import { goTo, light, sideways } from "./sideways";
 import "./path.css";
 
+/** A pixel of scroll moves the story by this many. */
 const RATE = 1.7;
 const clip = (src: string, poster: string, alt: string) => <Loop src={src} poster={poster} alt={alt} />;
 
@@ -75,8 +76,10 @@ const scale = () => (innerWidth > 820 ? innerHeight / 800 : Math.min(0.74, inner
 const edgeOf = () => (innerWidth > 820 ? 44 : 20);
 /** Size of the last word, in pixels per em. */
 const bigOf = () => Math.min(250 * scale(), (innerWidth - 2 * edgeOf()) / 3.75);
+/** The width of the last part, in units. */
+const LAST = 1010;
 /** How long the land is: it ends with the last word wholly in the window. */
-const longOf = () => SPOTS.now.x + Math.min(1010, innerWidth / scale());
+const longOf = () => SPOTS.now.x + Math.min(LAST, innerWidth / scale());
 const atOf = (id: string) => {
   const s = scale();
   return (SPOTS[id].x * s) / (longOf() * s - 2 * edgeOf());
@@ -84,7 +87,6 @@ const atOf = (id: string) => {
 const tabs = told.filter((t) => t.tab);
 
 export default function Path() {
-  useSideways(RATE);
   const [see, setSee] = useState({ s: 1, H: 800, e: 44, long: 8200, most: 1192, big: 250 });
   useEffect(() => {
     const fit = () => setSee({ s: scale(), H: innerHeight, e: edgeOf(), long: longOf(), most: innerWidth - 2 * edgeOf(), big: bigOf() });
@@ -99,7 +101,7 @@ export default function Path() {
     return d;
   };
   return (
-    <section className="hz" id="experience">
+    <section className="hz" id="experience" style={{ "--rate": RATE, "--before": SPOTS.now.x, "--last": LAST } as React.CSSProperties}>
       <h2 className="sr">Experience</h2>
       <div className="hz-pin">
         <div className="hz-row" style={{ width: long * s }}>

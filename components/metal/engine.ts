@@ -3,9 +3,9 @@
 // part, and the pointer drags the surface. The scene that uses it moves the drops and the sheet.
 //   data-metal="Henil/Gajjar"  the word, "/" starts a new line
 //   data-set="4,5,0"           fixed settings from LOOSE, so it never changes by itself
-//   data-chars="0123"          more characters it may have to turn into
-//   Characters in shapes.ts are pictures: a car, a plane. The scene puts them in M.pieces.
 //   data-deep                  leave room under the baseline (g, j)
+//   data-chars="0123"          more characters the page will need, on any element. The ones in shapes.ts
+//                              are pictures: a car, a plane. The scene puts them in M.pieces.
 import { LOOSE } from "@/lib/loose";
 import { buildAtlas, fontOf } from "./atlas";
 import { DF, DV, HF, LF, LV, RF, SF, VS, WF } from "./shaders";
@@ -76,7 +76,8 @@ export async function createMetal({ hero, signal, onStep }: { hero: HTMLElement;
   if (signal.aborted) return null;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const els = [...document.querySelectorAll<HTMLElement>("[data-metal]")];
-  const chars = [...new Set(els.flatMap((e) => [...(e.dataset.metal ?? "").replace(/[ /]/g, ""), ...(e.dataset.chars ?? "")]))];
+  const more = [...document.querySelectorAll<HTMLElement>("[data-chars]")].map((e) => e.dataset.chars!);
+  const chars = [...new Set([...els.map((e) => e.dataset.metal!.replace(/[ /]/g, "")), ...more].join(""))];
 
   const cv = document.createElement("canvas");
   cv.className = "metal";

@@ -3,18 +3,21 @@ import Ask from "@/components/home/Ask";
 import GitHub from "@/components/home/GitHub";
 import Hero from "@/components/home/Hero";
 import Logos from "@/components/home/Logos";
-import Loose from "@/components/home/Loose";
-import Nav from "@/components/home/Nav";
+import Loose from "@/components/site/Loose";
+import Nav from "@/components/site/Nav";
 import Stage from "@/components/home/Stage";
 import Story from "@/components/home/Story";
-import Title, { type Named } from "@/components/home/Title";
+import Title, { type Named } from "@/components/site/Title";
 import List from "@/components/projects/List";
 import Path from "@/components/story/Path";
+import Sentence from "@/components/research/Sentence";
+import { getWorks } from "@/components/research/works";
 import { profile } from "@/content/profile";
 import { getGitHub } from "@/lib/github";
 import { CONTACT, places, PROJECTS } from "@/lib/places";
 
-// In Quicksilver: my name, ask me (with my GitHub), one sentence about what I do, my story and my projects.
+// In Quicksilver: my name, ask me (with my GitHub), one sentence about what I do, my story,
+// my projects and my research.
 // [data-metal] is what the liquid metal draws (components/metal). Rebuilt at most once a day, so the
 // GitHub count keeps up.
 export const revalidate = 86400;
@@ -23,12 +26,13 @@ export const revalidate = 86400;
 const sections: Named[] = [
   { id: "experience", name: "Experience" },
   { id: "projects", name: "Projects" },
+  { id: "research", name: "Research" },
 ];
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
-  const github = await getGitHub();
+  const [github, works] = await Promise.all([getGitHub(), getWorks()]);
   return (
     <>
       <Stage />
@@ -67,6 +71,8 @@ export default async function Home() {
         <Path />
 
         <List />
+
+        <Sentence works={works} />
       </main>
     </>
   );

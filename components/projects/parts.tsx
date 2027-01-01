@@ -1,8 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import Loose from "@/components/home/Loose";
+import Loose from "@/components/site/Loose";
 import { projects, type Project } from "@/content/projects";
-import { PROJECTS } from "@/lib/places";
 import { Mark, Open } from "./Cover";
 
 export type Part = { id: string; title: string; body: React.ReactNode };
@@ -94,12 +93,6 @@ export function Links({ p }: { p: Project }) {
     </div>
   ) : null;
 }
-
-export const Back = () => (
-  <a className="pill back" href={PROJECTS}>
-    All projects
-  </a>
-);
 
 export function Next({ p }: { p: Project }) {
   const next = projects[(projects.findIndex((q) => q.slug === p.slug) + 1) % projects.length];

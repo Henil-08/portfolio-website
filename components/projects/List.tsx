@@ -4,7 +4,7 @@
 // names, with the two drops at its name. The first one is open to begin with, and the last one you
 // pointed at stays open. components/home/scene.ts moves the picture, the metal and the drops.
 import { useState } from "react";
-import Loose from "@/components/home/Loose";
+import Loose from "@/components/site/Loose";
 import { projects } from "@/content/projects";
 import { Cover, Mark, Open } from "./Cover";
 import "./projects.css";

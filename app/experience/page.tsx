@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Timeline from "@/components/experience/Timeline";
-import Nav from "@/components/home/Nav";
+import Nav from "@/components/site/Nav";
 
-const title = "Experience";
+const title = "Where Henil Gajjar has worked";
 const description = "Every job I've had and what I did there, and what I studied.";
 const url = "/experience";
 const image = { url: "/brand/og.jpg", width: 1200, height: 630, alt: title };
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: { canonical: url },
   openGraph: { type: "article", title, description, url, images: [image] },

@@ -1,12 +1,11 @@
-// Where the nav, the buttons and Ask me's answers lead. The Research and Contact sections
-// aren't built in Quicksilver yet, so for now each one leads to where that lives today. When one goes
-// up, change its line here to its address, as Projects has, and nothing else.
+// Where the nav, the buttons and Ask me's answers lead. Contact has no section yet, so it opens an email.
+// When an address changes, change it here and nowhere else.
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 
 export const PROJECTS = "/#projects";
 export const EXPERIENCE = "/experience";
-export const RESEARCH = profile.links.scholar;
+export const RESEARCH = "/research";
 export const CONTACT = `mailto:${profile.email}`;
 
 export const nav = [

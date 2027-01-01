@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Nav from "@/components/home/Nav";
+import Nav from "@/components/site/Nav";
 import Read from "@/components/projects/Read";
 import { projects } from "@/content/projects";
 import "@/components/projects/projects.css";

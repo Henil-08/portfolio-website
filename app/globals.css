@@ -124,6 +124,30 @@ textarea {
 .btn:focus-visible {
   padding-left: 86px;
 }
+/* the smaller one: links, and the way back */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: var(--silver);
+  font-weight: 540;
+  font-size: 17px;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.pill:hover {
+  background: #dfe0e3;
+}
+.pill.on {
+  background: var(--ink);
+  color: #fff;
+}
+.back {
+  margin-bottom: 30px;
+}
 
 /* The metal is a canvas over everything (z 5); the nav sits above that. */
 .metal {
@@ -167,13 +191,10 @@ textarea {
   }
   .nav {
     height: 64px;
-    font-size: 17px;
+    font-size: clamp(13px, 3.8vw, 17px);
   }
   .nav div {
-    gap: 16px;
-  }
-  .nav div a:nth-child(3) {
-    display: none;
+    gap: 3.1vw;
   }
 }
 @media (prefers-reduced-motion: reduce) {

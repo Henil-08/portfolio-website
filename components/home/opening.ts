@@ -2,7 +2,7 @@
 // return is pressed, or Run. Then the slab floods the page into a mirror, the name rises in it, and
 // the metal tears and pulls back into the letters. Escape skips it without a word.
 import type { Drop, Metal, Word } from "@/components/metal/engine";
-import { clamp, mix, smooth } from "./math";
+import { clamp, mix, smooth } from "@/lib/math";
 
 const COMMAND = 'claude "build me a portfolio website. make no mistakes."';
 const REPLIES = ["You're absolutely right!", "Deleting the purple gradients", "Making no mistakes"];

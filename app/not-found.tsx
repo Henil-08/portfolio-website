@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Loose from "@/components/home/Loose";
-import Nav from "@/components/home/Nav";
+import Loose from "@/components/site/Loose";
+import Nav from "@/components/site/Nav";
 
 export const metadata: Metadata = { title: { absolute: "Not here" } };
 

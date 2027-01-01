@@ -51,7 +51,6 @@ export const HOUSE = "\ue013";
 export const BATTERY = "\ue014";
 export const PAD = "\ue015";
 export const STEER = "\ue016";
-export const QUOTE = "\ue017";
 
 /** The drop's radius. */
 export const BALL = 0.15;
@@ -239,16 +238,5 @@ export const SHAPES: Partial<Record<string, (c: Pen) => void>> = {
     ball(c, 0, -0.02, 0.11);
     bar(c, 0.085, [-0.32, -0.06], [0.32, -0.06]);
     bar(c, 0.085, [0, 0], [0, 0.3]);
-  },
-  // half of an opening quotation mark: a drop with its tail up
-  [QUOTE]: (c) => {
-    ball(c, 0, 0.12, 0.21);
-    c.beginPath();
-    c.moveTo(-0.21, 0.12);
-    c.bezierCurveTo(-0.22, -0.14, -0.08, -0.32, 0.14, -0.38);
-    c.quadraticCurveTo(0.2, -0.36, 0.17, -0.31);
-    c.bezierCurveTo(0.03, -0.22, -0.01, -0.12, 0.02, -0.04);
-    c.lineTo(0.05, 0.12);
-    c.fill();
   },
 };

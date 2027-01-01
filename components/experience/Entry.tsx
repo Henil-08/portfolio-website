@@ -1,4 +1,4 @@
-import Loose from "@/components/home/Loose";
+import Loose from "@/components/site/Loose";
 import type { Job } from "@/content/timeline";
 
 /** One job, with everything in it. */

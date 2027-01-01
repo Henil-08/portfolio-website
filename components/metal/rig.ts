@@ -1,12 +1,13 @@
-// A slab of metal around a picture. And for pages without a metal word of their own, a start and the two drops.
+// For pages without a metal word of their own: start the metal (rig, with <Spare /> on the page), and the
+// pieces they share, a slab around a picture and the two drops.
 import { createMetal, type Drop, type Metal } from "./engine";
 
 /** Starts the metal and hands every frame to `begin`'s step. */
-export function rig(heroId: string, begin: (M: Metal) => (dt: number, t: number) => void) {
+export function rig(begin: (M: Metal) => (dt: number, t: number) => void) {
   const stop = new AbortController();
   document.documentElement.classList.remove("nometal");
   let step: ((dt: number, t: number) => void) | null = null;
-  createMetal({ hero: document.getElementById(heroId)!, signal: stop.signal, onStep: (dt, t) => step?.(dt, t) }).then((M) => {
+  createMetal({ hero: document.getElementById("spare")!, signal: stop.signal, onStep: (dt, t) => step?.(dt, t) }).then((M) => {
     if (stop.signal.aborted) return;
     if (!M) return document.documentElement.classList.add("nometal");
     step = begin(M);
@@ -14,6 +15,12 @@ export function rig(heroId: string, begin: (M: Metal) => (dt: number, t: number)
   });
   return () => stop.abort();
 }
+
+/** With reduced motion the metal is drawn once per scroll. This draws it again after the page has changed. */
+export const drawAgain = () => {
+  const soon = requestAnimationFrame(() => dispatchEvent(new Event("scroll")));
+  return () => cancelAnimationFrame(soon);
+};
 
 const NO_HOLES = new Float32Array(48);
 const spring = (v: number, d: number, dt: number, k: number, c: number) => v + (d * k - v * c) * dt;

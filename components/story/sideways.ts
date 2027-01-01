@@ -1,8 +1,7 @@
 // You scroll down as always and the section goes by sideways. The piece of metal crosses the window from
 // left to right meanwhile, so it's always at the same point of the story as you are: the start at the
 // left edge, the end at the right one.
-import { useEffect } from "react";
-import { clamp } from "@/components/home/math";
+import { clamp } from "@/lib/math";
 
 const $ = (q: string) => document.querySelector<HTMLElement>(q)!;
 
@@ -14,23 +13,6 @@ export const goTo = (u: number) => {
     behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
   });
 };
-
-/** Makes the section as tall as the story is long. A pixel of scroll moves it by `rate` pixels. */
-export function useSideways(rate: number) {
-  useEffect(() => {
-    const fit = () => {
-      $(".hz").style.height = `${innerHeight + ($(".hz-row").scrollWidth - innerWidth) / rate}px`;
-    };
-    fit();
-    const watch = new ResizeObserver(fit);
-    watch.observe($(".hz-row"));
-    addEventListener("resize", fit);
-    return () => {
-      watch.disconnect();
-      removeEventListener("resize", fit);
-    };
-  }, [rate]);
-}
 
 /** Moves the row. Says how far along you are (0 to 1, and in pixels) and where the piece is. */
 export function sideways() {

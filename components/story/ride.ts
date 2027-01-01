@@ -3,7 +3,7 @@
 import type { Drop, Metal, Piece } from "@/components/metal/engine";
 import { AXLE, BALL, BUBBLE, CAR, CASE, CHIP, DROP, HELIOS, HUSKY, LEG, PLANE, SHIN, THIGH, WHEEL } from "@/components/metal/shapes";
 import { BUMPS, land, line, SEA } from "./land";
-import { clamp, mix, smooth } from "@/components/home/math";
+import { clamp, mix, smooth } from "@/lib/math";
 
 /** What it is from where on. In between it's the drop again. */
 const PARTS: [from: number, shape: string][] = [
