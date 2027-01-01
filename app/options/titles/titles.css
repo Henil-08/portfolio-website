@@ -1,0 +1,103 @@
+/* 1 and 5: above the list, which gives up a little size for it */
+.t1 .title,
+.t5 .title {
+  margin: 0 0 min(3svh, 30px) -58px;
+}
+.t1 a,
+.t5 a {
+  padding: min(0.55svh, 7px) 0;
+}
+.t1 a .mk,
+.t5 a .mk {
+  width: clamp(36px, 5.3svh, 58px);
+}
+.t1 h3,
+.t5 h3 {
+  font-size: clamp(26px, min(2.5vw, 4.5svh), 54px);
+}
+
+/* 2: up the left edge */
+.t2 {
+  padding-left: calc(var(--edge) + 16.5svh + 66px);
+}
+.t2 .title {
+  position: absolute;
+  left: calc(var(--edge) - 1svh);
+  bottom: 50%;
+  translate: 0 50%;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-size: min(18.4svh, 13vw);
+  line-height: 0.9;
+}
+.t2 .title .v span {
+  display: inline;
+}
+.t2 h3 {
+  font-size: clamp(28px, min(2.6vw, 5.6svh), 60px);
+}
+.t2 #rows-pic {
+  width: min(40vw, 74svh);
+}
+
+/* 3: in the nav, beside the Hg */
+.t3 .title {
+  position: fixed;
+  z-index: 7;
+  top: 19px;
+  left: calc(var(--edge) + 66px);
+  font-size: 34px;
+  line-height: 38px;
+}
+
+/* 4: big, under the picture */
+.t4 .title {
+  position: absolute;
+  right: calc(var(--edge) + 20px);
+  bottom: 54px;
+  font-size: min(9.6vw, 17svh);
+  line-height: 0.8;
+}
+.t4 #rows-pic {
+  top: 100px;
+  width: min(40vw, 62svh);
+}
+.t4 .rows-kpis {
+  margin-top: 34px;
+}
+
+/* 5: the whole screen first */
+.big-room {
+  height: 86svh;
+}
+.t5 > div {
+  opacity: var(--in, 1);
+}
+#big {
+  position: fixed;
+  inset: 24svh 7vw 20svh;
+}
+.nometal .t5 .title {
+  opacity: 1 !important;
+}
+
+@media (max-width: 820px) {
+  .rows .title {
+    position: static;
+    writing-mode: initial;
+    rotate: none;
+    translate: none;
+    font-size: 44px;
+    line-height: 1;
+    margin: 0 0 20px;
+  }
+  .rows {
+    padding-left: var(--edge);
+  }
+  .t3 .title {
+    display: none;
+  }
+  .t2 .title .v span {
+    display: inline-block;
+  }
+}
