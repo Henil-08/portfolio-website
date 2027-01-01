@@ -833,7 +833,8 @@ button.btn {
   padding: 120px calc(var(--edge) + 16px) 120px;
 }
 /* the nav stays readable while pictures pass under it */
-.w::before {
+.w::before,
+.scrolls::before {
   content: "";
   position: fixed;
   z-index: 7;
@@ -841,7 +842,7 @@ button.btn {
   height: 92px;
   background: linear-gradient(#fff 76%, transparent);
 }
-body:has(.w) .nav {
+body:has(.w, .scrolls) .nav {
   z-index: 8;
 }
 .w > h2 {

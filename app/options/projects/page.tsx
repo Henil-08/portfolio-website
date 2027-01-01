@@ -1,4 +1,4 @@
 import { redirect } from "next/navigation";
 export default function Page() {
-  redirect("/options/projects/a");
+  redirect("/options/projects/h");
 }
