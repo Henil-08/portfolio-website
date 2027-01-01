@@ -2,7 +2,9 @@
 // show them. Facts come from the résumés and the projects' own repos; the coverage agent's 10/10
 // is my number for the 4-bit adder run. Images are copied from each repo into public/projects/.
 
-export type Shot = { src: string; alt: string; w: number; h: number };
+/** A picture, or with `video` a silent loop that has the picture as its first frame.
+ *  With `bg` it is shown whole, on that colour, instead of filling the slot. */
+export type Shot = { src: string; alt: string; w: number; h: number; video?: string; bg?: string };
 
 export type Project = {
   slug: string;
@@ -12,6 +14,8 @@ export type Project = {
   /** One plain line. */
   line: string;
   headline?: { value: string; label: string };
+  /** The two or three results in the boxes: what it is, in a few words. The first one leads. */
+  kpis: [value: string, label: string][];
   tags: string[];
   points: string[];
   specs: [string, string][];
@@ -29,6 +33,10 @@ export const projects: Project[] = [
     short: "Coverage agent",
     line: "LLM agents that test SystemVerilog designs until coverage is closed.",
     headline: { value: "10/10", label: "planted bugs caught" },
+    kpis: [
+      ["10/10", "planted bugs caught"],
+      ["4", "kinds of coverage: functional, toggle, branch and expression"],
+    ],
     tags: ["SystemVerilog", "Verilator", "LangGraph", "MCP", "React"],
     points: [
       "Built agents that run the verification flow on RTL: read the spec, plan, write the testbench and assertions, then generate tests for whatever is still uncovered",
@@ -58,6 +66,11 @@ export const projects: Project[] = [
     short: "Shopping copilot",
     line: "A shopping chatbot with four LLMs behind it.",
     headline: { value: "20K", label: "queries a second" },
+    kpis: [
+      ["20K", "queries a second"],
+      ["250ms", "p95 to the first token"],
+      ["0.87", "answer relevancy"],
+    ],
     tags: ["LangGraph", "FAISS", "BigQuery", "FastAPI", "Redis", "Cloud Run"],
     points: [
       "Built a multi-agent RAG chatbot on 4 LLMs with LangGraph, Guardrails, FAISS and BigQuery",
@@ -81,6 +94,11 @@ export const projects: Project[] = [
     short: "AppSageAI",
     line: "Checks your résumé against a job post, and keeps your data encrypted.",
     headline: { value: "<1s", label: "p99 to the first token" },
+    kpis: [
+      ["20K+", "chats a day"],
+      ["600+", "daily users"],
+      ["<1s", "p99 to the first token"],
+    ],
     tags: ["Gemini", "RAG", "FAISS", "TypeScript", "FastAPI", "Firebase"],
     points: [
       "Connected Gemini 2.5 Pro on Vertex AI to a RAG pipeline (FAISS and Hugging Face embeddings) handling 20K+ chats a day",
@@ -106,6 +124,10 @@ export const projects: Project[] = [
     short: "Freemoji",
     line: "Apple's Genmoji, for WhatsApp.",
     headline: { value: "+40%", label: "inference speed" },
+    kpis: [
+      ["1,646", "emojis it learned from"],
+      ["+40%", "inference speed"],
+    ],
     tags: ["Flux.1", "LoRA", "DeepSpeed", "vLLM", "MLX"],
     points: [
       "Fine-tuned Flux.1-dev on 1,646 WhatsApp emojis with LoRA and DeepSpeed ZeRO-2 on 2 A100 GPUs, down to a loss of 0.245",
@@ -141,6 +163,10 @@ export const projects: Project[] = [
     short: "GPT from scratch",
     line: "A Transformer I wrote myself in PyTorch, trained to translate.",
     headline: { value: "38.5", label: "BLEU" },
+    kpis: [
+      ["38.5", "BLEU, English to Italian"],
+      ["2", "ways to decode: beam search and greedy"],
+    ],
     tags: ["PyTorch", "Transformers", "WandB", "AWS EC2", "Streamlit"],
     points: [
       "Wrote a sequence-to-sequence Transformer in PyTorch: multi-head self-attention, causal masking and positional embeddings",
@@ -163,6 +189,11 @@ export const projects: Project[] = [
     short: "API anomaly detection",
     line: "Finds latency spikes in API traffic, with retraining every week.",
     headline: { value: "0.94", label: "ROC-AUC" },
+    kpis: [
+      ["0.94", "ROC-AUC"],
+      ["50M+", "log lines a day"],
+      ["40%", "less prep time"],
+    ],
     tags: ["PyTorch", "LSTM", "SQL", "Airflow", "MLflow"],
     points: [
       "Built a time-series anomaly detector with an LSTM autoencoder that flags API latency spikes, at 0.94 ROC-AUC",
@@ -184,6 +215,10 @@ export const projects: Project[] = [
     short: "Kidney tumor classifier",
     line: "Looks at a kidney CT scan and says tumor or normal.",
     headline: { value: "0.96", label: "F1 score" },
+    kpis: [
+      ["0.96", "F1 score"],
+      ["VGG16", "the network I modified"],
+    ],
     tags: ["PyTorch", "VGG16", "Airflow", "DVC", "Docker", "AWS EC2"],
     points: [
       "Built an image classification pipeline on a modified VGG16 in PyTorch, at an F1 score of 0.96",
@@ -199,8 +234,8 @@ export const projects: Project[] = [
     repo: "https://github.com/Henil-08/end-to-end-kidney-tumor-classification",
     links: [],
     shots: [
-      { src: "/projects/kidney-tumor/tumor.jpg", alt: "The app classifying a CT scan as tumor", w: 1600, h: 719 },
-      { src: "/projects/kidney-tumor/home.jpg", alt: "The app's upload page", w: 1600, h: 700 },
+      { src: "/projects/kidney-tumor/tumor.jpg", alt: "The app classifying a CT scan as tumor", w: 1600, h: 719, bg: "#eef3fa" },
+      { src: "/projects/kidney-tumor/home.jpg", alt: "The app's upload page", w: 1600, h: 700, bg: "#eef3fa" },
     ],
   },
   {
@@ -209,6 +244,11 @@ export const projects: Project[] = [
     short: "Solar vehicle",
     line: "A solar car that follows a track of cones by itself.",
     headline: { value: "96.7%", label: "navigation accuracy" },
+    kpis: [
+      ["96.7%", "navigation accuracy"],
+      ["24 FPS", "steering"],
+      ["120ms", "latency"],
+    ],
     tags: ["TensorFlow", "OpenCV", "CNN", "Jetson Nano"],
     points: [
       "Built a track-following solar vehicle that tells 2 kinds of cones apart with OpenCV and a custom CNN",
@@ -222,7 +262,9 @@ export const projects: Project[] = [
       ["Latency", "120ms"],
       ["Navigation accuracy", "96.7%"],
     ],
+    repo: "https://github.com/Henil-08/Traffic-Cone-Detector",
     links: [{ label: "Patent", href: "https://drive.google.com/file/d/1PHsbRP8XvvJiKLJOHzhg9wW9EBXtglZS/view?usp=drive_link" }],
+    shots: [{ src: "/projects/solar-vehicle/cones.jpg", video: "/projects/solar-vehicle/cones.mp4", alt: "The detector boxing cones on the test track", w: 1280, h: 720 }],
   },
   {
     slug: "frisbee-metrics",
@@ -230,6 +272,10 @@ export const projects: Project[] = [
     short: "Frisbee metrics",
     line: "Player ratings that account for who else was on the field.",
     headline: { value: "+20%", label: "predictive accuracy" },
+    kpis: [
+      ["+20%", "predictive accuracy"],
+      ["+15%", "ranking robustness"],
+    ],
     tags: ["XGBoost", "Bayesian", "DVC", "MLflow"],
     points: [
       "Built player rating models that combine XGBoost with mixed-effects linear models",
@@ -248,6 +294,10 @@ export const projects: Project[] = [
     name: "Neighborhood Image Processing in Verilog",
     short: "Verilog image filter",
     line: "An image filter built in hardware, checked pixel by pixel.",
+    kpis: [
+      ["Edge detection", "and convolution, in hardware"],
+      ["Python", "the model I checked every pixel against"],
+    ],
     tags: ["Verilog", "ModelSim", "Python"],
     points: [
       "Designed a hardware neighborhood filter for convolution and edge detection in Verilog",
