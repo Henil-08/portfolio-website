@@ -13,7 +13,7 @@ export default function NotFound() {
         <h1>
           <Loose text="Nothing at this address" />
         </h1>
-        <p>This link is old. Everything is on one page now.</p>
+        <p>This link is old.</p>
         <Link className="btn" href="/">
           Home
         </Link>

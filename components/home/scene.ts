@@ -1,7 +1,8 @@
-// The three screens, choreographed. The metal draws; this says where everything goes on each frame:
+// The home page, choreographed. The metal draws; this says where everything goes on each frame:
 // the two drops (the dots of the j's in Gajjar) that leave the name and become whatever is needed,
-// the GitHub number, and the story, which follows the scroll.
+// the GitHub number, the story, which follows the scroll, and the project that is open in the list.
 import { createMetal, type Drop, type Letter, type Rect, type Word } from "@/components/metal/engine";
+import { slab } from "@/components/metal/rig";
 import { anySetting } from "@/lib/loose";
 import { clamp, mix, smooth } from "./math";
 import { opening } from "./opening";
@@ -136,12 +137,12 @@ export async function start(signal: AbortSignal) {
     const st = $("story").getBoundingClientRect();
     const W = innerWidth;
     const H = innerHeight;
-    near = st.top < H * 0.5;
+    near = st.top < H * 0.5 && st.bottom > H * 0.5;
     const raw = -st.top / (st.height - H);
     glide = glide === null || M!.still || Math.abs(raw - glide) > 0.5 ? raw : glide + (raw - glide) * follow(dt, 10);
     const p = (progress = glide);
     M!.pinned = raw > 0 && raw < 1;
-    if (st.top > H * 1.5) {
+    if (st.top > H * 1.5 || st.bottom < 0) {
       nav.style.background = "";
       for (const e of tabs) e.style.color = "";
       return;
@@ -281,6 +282,28 @@ export async function start(signal: AbortSignal) {
     });
   }
 
+  // ---- the projects: metal around the open one's picture, which follows its name down the list
+  const list = $("projects");
+  const pic = $("rows-pic");
+  const pourPic = slab(M, 15);
+  let listed = false; // the list is what's on screen
+  let picY: number | null = null;
+  function projects(dt: number, t: number) {
+    const all = list.getBoundingClientRect();
+    const H = innerHeight;
+    listed = all.top < H * 0.5 && all.bottom > H * 0.5;
+    const seen = pic.offsetWidth > 0 && all.top < H * 0.6 && all.bottom > H * 0.3;
+    if (seen) {
+      const row = list.querySelector("[data-on]")!.getBoundingClientRect();
+      const top = pic.offsetTop;
+      const h = pic.offsetHeight;
+      const to = Math.max(0, Math.min(all.height - h - 24, row.top - all.top + row.height / 2 - h / 2) - top);
+      picY = picY === null || M!.still ? to : picY + (to - picY) * follow(dt, 9);
+      pic.style.transform = `translateY(${picY}px)`;
+    }
+    pourPic(seen ? $("cover") : null, dt, t);
+  }
+
   // ---- where the two drops belong right now: x, y, radius
   function homes(t: number): [number, number, number][] {
     if (near) {
@@ -309,6 +332,11 @@ export async function start(signal: AbortSignal) {
         [x + em * 0.13 * (1 - g), y - em * 0.2 * (1 - g), em * 0.085],
         [x, y, em * 0.085 * (1 - g * 0.4)],
       ];
+    }
+    if (listed) {
+      // beside the open project's name. A phone has no picture to mark, so there they shrink away
+      const r = pageRect(list.querySelector("[data-on]")!);
+      return [0, 1].map((i) => [r.x - 46 + i * 26, r.y + r.h / 2, wide ? 7 : 0]);
     }
     if (button?.matches(":hover,:focus-visible")) {
       const r = pageRect(button);
@@ -341,6 +369,7 @@ export async function start(signal: AbortSignal) {
     if (!arrived && !intro!(t, dt)) return;
     story(dt);
     github(dt);
+    projects(dt, t);
     const T = homes(t);
     if (M!.still) {
       T.forEach(([x, y, r], k) => Object.assign(pair[k], { x, y, r }));
@@ -365,7 +394,7 @@ export async function start(signal: AbortSignal) {
         ty += (sY - ty) * pull;
       }
       const s = near ? 260 : k ? 120 : 165;
-      const c = near ? 26 : k ? 13.5 : 15.5;
+      const c = near ? 26 : (k ? 13.5 : 15.5) * (listed ? 1.4 : 1);
       d.vx += ((tx - d.x) * s - d.vx * c) * dt;
       d.vy += ((ty - d.y) * s - d.vy * c) * dt;
       d.x += d.vx * dt;

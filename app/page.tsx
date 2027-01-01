@@ -6,11 +6,12 @@ import Logos from "@/components/home/Logos";
 import Loose from "@/components/home/Loose";
 import Nav from "@/components/home/Nav";
 import Stage from "@/components/home/Stage";
+import List from "@/components/projects/List";
 import { profile } from "@/content/profile";
 import { getGitHub } from "@/lib/github";
 import { CONTACT, places, PROJECTS } from "@/lib/places";
 
-// Three screens in Quicksilver: my name, ask me (with my GitHub), and one sentence about what I do.
+// In Quicksilver: my name, ask me (with my GitHub), one sentence about what I do, and my projects.
 // [data-metal] is what the liquid metal draws (components/metal). Rebuilt at most once a day, so the
 // GitHub count keeps up.
 export const revalidate = 86400;
@@ -49,7 +50,7 @@ export default async function Home() {
             </Ask>
             <div className="me">
               <div className="cta">
-                <a className="btn" href={PROJECTS} target="_blank" rel="noopener">
+                <a className="btn" href={PROJECTS}>
                   See my projects
                 </a>
                 <a className="btn l" href={CONTACT}>
@@ -73,6 +74,8 @@ export default async function Home() {
             <div className="live" id="live" />
           </div>
         </section>
+
+        <List />
       </main>
     </>
   );

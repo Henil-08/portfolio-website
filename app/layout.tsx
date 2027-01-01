@@ -26,7 +26,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // .nometal is the page without JavaScript or WebGL; components/home/Stage.tsx takes it off
   return (
-    <html lang="en" className={`${archivo.variable} nometal`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} nometal`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
