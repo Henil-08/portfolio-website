@@ -1,5 +1,5 @@
 import Solo from "../../story/Solo";
 
 export default function Page() {
-  return <Solo k="t" />;
+  return <Solo k="u" />;
 }

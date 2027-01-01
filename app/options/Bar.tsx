@@ -7,9 +7,9 @@ const SETS = [
     at: "experience",
     all: [
       ["r", "Rail"],
-      ["s", "Wire"],
-      ["t", "Year"],
-      ["q", "Strip"],
+      ["u", "Hills"],
+      ["v", "Doors"],
+      ["w", "Full stop"],
     ],
   },
 ];

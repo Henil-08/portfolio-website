@@ -7,23 +7,21 @@ import Title from "@/components/home/Title";
 import Drop, { dropStep } from "./Drop";
 import type { Homes } from "./metal";
 import Mirror, { mirrorStep } from "./Mirror";
-import Letter, { letterStep } from "./Letter";
-import Strip, { stripStep } from "./Strip";
 import Words, { wordsStep } from "./Words";
+import Doors, { doorsStep } from "./Doors";
+import FullStop, { stopStep } from "./FullStop";
+import Hills, { hillsStep } from "./Hills";
 import Rail, { railStep } from "./Rail";
-import Wire, { wireStep } from "./Wire";
-import Year, { yearStep } from "./Year";
 
 type Kind = { Body: () => React.ReactNode; step: (M: Metal) => (dt: number, t: number) => Homes; hero: string };
 const KINDS: Record<string, Kind> = {
   j: { Body: Drop, step: dropStep, hero: "dr-word" },
   k: { Body: Mirror, step: mirrorStep, hero: "mr-word" },
   l: { Body: Words, step: wordsStep, hero: "w-nirma" },
-  o: { Body: Letter, step: letterStep, hero: "spare" },
-  q: { Body: Strip, step: stripStep, hero: "spare" },
   r: { Body: Rail, step: railStep, hero: "spare" },
-  s: { Body: Wire, step: wireStep, hero: "spare" },
-  t: { Body: Year, step: yearStep, hero: "ty-num" },
+  u: { Body: Hills, step: hillsStep, hero: "spare" },
+  v: { Body: Doors, step: doorsStep, hero: "spare" },
+  w: { Body: FullStop, step: stopStep, hero: "spare" },
 };
 const sections = [{ id: "experience", name: "Experience" }];
 
