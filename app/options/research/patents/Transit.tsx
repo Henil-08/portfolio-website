@@ -3,7 +3,7 @@
 // HAEE as a subway: every question is a train. The supervisor puts the easy ones on the express and the
 // hard ones on the local, which stops to search, read and write. The board keeps up with them.
 import { useEffect, useRef, useState } from "react";
-import { play } from "../art/wheel";
+import { play } from "./wheel";
 
 const ASKED = [
   { q: "Is it waterproof?", hard: false },

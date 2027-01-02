@@ -3,7 +3,7 @@
 // The steering patent as the cockpit of a solar racer. Hands off: the sun is out, the motor and its belt
 // turn the wheel. Take it, and the colours swap, the belt drops, and the car goes where you steer.
 import { useEffect, useRef } from "react";
-import { belt, bendAt, play, turn, type useWheel, wheel } from "../art/wheel";
+import { belt, bendAt, play, turn, type useWheel, wheel } from "./wheel";
 
 const [CX, CY] = [292, 268];
 const MOTOR = { x: 556, y: 438, r: 46 };

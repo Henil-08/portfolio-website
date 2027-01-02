@@ -5,12 +5,7 @@ const SETS = [
   {
     label: "Research page",
     at: "research",
-    all: [
-      ["h", "Metal"],
-      ["i", "Screens"],
-      ["j", "Machines"],
-      ["k", "Identities"],
-    ],
+    all: [["l", "Films"]],
   },
 ];
 
