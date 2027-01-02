@@ -1,0 +1,441 @@
+/* a paper's box with its picture in the corner */
+.wl.wl-id article {
+  position: relative;
+  overflow: hidden;
+  padding-top: 196px;
+}
+.wl-id article > :not(.id) {
+  position: relative;
+}
+.id {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 88%;
+  height: 262px;
+  -webkit-mask: linear-gradient(to right, transparent 2%, rgb(0 0 0 / 0.3) 16%, #000 42%), linear-gradient(to top, transparent 4%, rgb(0 0 0 / 0.3) 20%, #000 44%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(to right, transparent 2%, rgb(0 0 0 / 0.3) 16%, #000 42%), linear-gradient(to top, transparent 4%, rgb(0 0 0 / 0.3) 20%, #000 44%);
+  mask-composite: intersect;
+}
+.id canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* it loses focus before it goes */
+.wl .id i {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  -webkit-mask: linear-gradient(to right, #000 14%, transparent 38%), linear-gradient(to top, #000 18%, transparent 42%);
+  mask: linear-gradient(to right, #000 14%, transparent 38%), linear-gradient(to top, #000 18%, transparent 42%);
+}
+.wl .id-name,
+.pn .id-name {
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.wl .id-name {
+  margin-bottom: 6px;
+}
+.id-name .id-stop {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+/* a patent's panel */
+.pt.pt-id {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pn {
+  border-radius: 34px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  min-height: 600px;
+}
+.pn-say {
+  padding: 42px 0 42px 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.pt .pn h3 {
+  margin: auto 0 12px;
+  padding-top: 40px;
+  font-size: clamp(24px, 2.1vw, 38px);
+}
+.pn button {
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+}
+
+/* HAEE, a subway */
+.pn-haee {
+  background: #f4eee0;
+  color: #111;
+}
+.pn-haee .id-name {
+  font-size: clamp(84px, 10.5vw, 190px);
+  letter-spacing: -0.065em;
+  line-height: 0.8;
+}
+.pn-haee .pn-say > p:not(.id-name, .pn-sign) {
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 400;
+  max-width: 27em;
+}
+.pn-sign {
+  margin-top: 24px;
+  background: #111;
+  color: #fff;
+  font-size: 27px;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  padding: 21px 22px 16px;
+  border-radius: 5px;
+  box-shadow: inset 0 7px #111, inset 0 10px #fff;
+}
+.tr {
+  padding: 42px 42px 42px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  justify-content: space-between;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.tr-board {
+  background: #111;
+  color: #fff;
+  border-radius: 10px;
+  padding: 6px 20px;
+  list-style: none;
+  font-size: clamp(18px, 1.65vw, 28px);
+  line-height: 1.2;
+}
+.tr-board li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 2.15em;
+  border-bottom: 1px solid #3b3b3b;
+  white-space: pre;
+  transition: opacity 0.4s;
+}
+.tr-board li:last-child {
+  border: 0;
+}
+.tr-board span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tr-board em {
+  flex: none;
+  margin-left: auto;
+  font-style: normal;
+  color: #ffd23e;
+}
+.tr-board [data-done] em {
+  color: #8b8b8b;
+}
+:is(.tr-e, .tr-l) {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.86em;
+  color: #fff;
+}
+.tr-e {
+  background: #f0381e;
+}
+.tr-l {
+  background: #1454e0;
+}
+.tr svg {
+  display: block;
+  width: 100%;
+}
+.tr svg path {
+  fill: none;
+  stroke: #f0381e;
+  stroke-width: 14;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.tr svg #tr-hard {
+  stroke: #1454e0;
+}
+.tr svg text {
+  font-size: 21px;
+}
+.tr-hub {
+  fill: #fff;
+  stroke: #111;
+  stroke-width: 5;
+}
+.tr-car {
+  transition: opacity 0.3s;
+}
+.tr-car rect + rect {
+  fill: #fff;
+}
+.tr-ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tr-ask button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: #fff;
+  border-radius: 30px;
+  padding: 8px 20px 8px 8px;
+  font-weight: 700;
+  font-size: 19px;
+  transition: scale 0.2s;
+}
+.tr-ask button:active {
+  scale: 0.95;
+}
+
+/* the steering system, a solar racer */
+.pn-steer {
+  --a: #ffc400;
+  --b: #15120a;
+  background: var(--a);
+  color: var(--b);
+}
+.pn-steer[data-mine] {
+  --a: #15120a;
+  --b: #ffc400;
+}
+.pn-steer,
+.pn-steer * {
+  transition:
+    background-color 0.35s,
+    color 0.35s,
+    fill 0.35s,
+    stroke 0.35s;
+}
+.pn-steer .id-name {
+  font-size: clamp(46px, 5.5vw, 102px);
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+  white-space: normal;
+}
+.pn-steer .id-name span {
+  display: inline-block;
+  animation: swap 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@keyframes swap {
+  from {
+    translate: 0 0.35em;
+    rotate: 8deg;
+    opacity: 0;
+  }
+}
+.pn-steer .pn-say > p:not(.id-name, .pn-plate) {
+  max-width: 27em;
+}
+.pn-plate {
+  margin-top: 24px;
+  display: grid;
+  gap: 5px;
+  background: var(--b);
+  color: var(--a);
+  border-radius: 18px;
+  padding: 16px 22px 17px;
+  line-height: 1.15;
+}
+.pn-plate b {
+  font-weight: inherit;
+  font-size: 23px;
+  letter-spacing: -0.04em;
+}
+.pn-plate span {
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 500;
+  font-size: 17px;
+}
+.hn {
+  position: relative;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  display: grid;
+  align-items: center;
+}
+.hn:active {
+  cursor: grabbing;
+}
+.hn > svg {
+  display: block;
+  width: 100%;
+  max-height: 640px;
+  overflow: visible;
+}
+.hn-lamps circle {
+  fill: var(--b);
+  fill-opacity: 0.16;
+}
+.hn-lamps [data-on] {
+  fill: #fff;
+  fill-opacity: 1;
+}
+.hn-pulley circle,
+.hn-small circle {
+  fill: #fff;
+}
+.hn circle.hn-hole {
+  fill: var(--a);
+}
+.hn-motor {
+  fill: var(--b);
+}
+.hn-belt path {
+  fill: none;
+  stroke: var(--b);
+  stroke-width: 15;
+}
+.hn-belt .hn-teeth {
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-dasharray: 3 11;
+}
+.hn-rim,
+.hn-spoke,
+.hn-grip {
+  fill: none;
+  stroke: var(--b);
+  stroke-width: 34;
+  stroke-linejoin: round;
+}
+.hn-spoke {
+  stroke-width: 24;
+}
+.hn-grip {
+  stroke: #fff;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+.hn-hub {
+  fill: var(--b);
+}
+.hn-deg {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  fill: var(--a);
+}
+.hn-screen {
+  fill: var(--a);
+}
+.hn-road,
+.hn-mid {
+  fill: none;
+  stroke: var(--b);
+  stroke-width: 40;
+  stroke-linejoin: round;
+}
+.hn-mid {
+  stroke: var(--a);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 7;
+}
+.hn-car rect {
+  fill: #fff;
+}
+.hn-car path {
+  fill: none;
+  stroke: #15120a;
+  stroke-width: 1.6;
+}
+.pn .hn-switch {
+  position: absolute;
+  z-index: 6;
+  right: 34px;
+  top: 34px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--b);
+  border-radius: 34px;
+  padding: 6px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--a);
+}
+.hn-switch span {
+  position: relative;
+  padding: 11px 20px;
+}
+.hn-switch::before {
+  content: "";
+  position: absolute;
+  inset: 6px 50% 6px 6px;
+  border-radius: 28px;
+  background: var(--a);
+  transition: translate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.hn-switch[aria-checked="true"]::before {
+  translate: 100% 0;
+}
+.hn-switch[aria-checked="false"] span:first-child,
+.hn-switch[aria-checked="true"] span:last-child {
+  color: var(--b);
+}
+
+@media (max-width: 1080px) {
+  .pn {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+}
+@media (max-width: 820px) {
+  .wl.wl-id article {
+    padding-top: 186px;
+  }
+  .pn-say {
+    padding: 26px 22px 0;
+  }
+  .pt .pn h3 {
+    padding-top: 22px;
+  }
+  .tr {
+    padding: 26px 16px 18px;
+  }
+  .tr-board {
+    padding: 4px 12px;
+    font-size: 15px;
+  }
+  .tr-board li {
+    gap: 9px;
+  }
+  .tr svg text {
+    font-size: 22px;
+  }
+  .hn {
+    padding: 92px 0 20px;
+  }
+  .pn .hn-switch {
+    right: 22px;
+    top: 22px;
+  }
+}

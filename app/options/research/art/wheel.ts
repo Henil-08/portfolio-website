@@ -7,10 +7,13 @@ import { useEffect, useRef, useState } from "react";
 /** `a` is its angle in radians, `off` how far the belt has come off, `bend` the road it is following. */
 export const wheel = { a: 0, v: 0, to: 0, off: 0, mine: false, bend: 0 };
 
+/** How much the road bends at a moment, -1 to 1. */
+export const bendAt = (t: number) => Math.sin(t * 0.62) * 0.62 + Math.sin(t * 1.43 + 1) * 0.38;
+
 /** Call once a frame. */
 export function turn(dt: number, t: number, still = false) {
   const w = wheel;
-  w.bend = Math.sin(t * 0.62) * 0.62 + Math.sin(t * 1.43 + 1) * 0.38;
+  w.bend = bendAt(t);
   if (still) return Object.assign(w, { a: w.mine ? w.to : 0.35, v: 0, off: +w.mine, bend: 0.3 });
   const step = Math.min(dt, 0.02);
   w.v += (((w.mine ? w.to : w.bend * 1.25) - w.a) * 70 - w.v * 12) * step;
