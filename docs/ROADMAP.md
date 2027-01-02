@@ -6,7 +6,7 @@ The site is in **Quicksilver** ([docs/identity/quicksilver.md](identity/quicksil
 - One page for a visitor in a rush: skim first, depth in place.
 - The owner reviews each step before the next one starts.
 
-**Order of work, from the owner on 2027-01-01: finish the whole site first, then the details.** So: Research, About, Apps I use, Contact, then the two pages about the site and the launch checks. Everything marked HIGH PRIORITY below (his full story, photos, the drop's shapes, project identities) comes right after that.
+**Order of work, from the owner on 2027-01-01: finish the whole site first, then the details.** So: Research, Apps I use, Contact (no About: the story does it, 2027-01-02), then the two pages about the site and the launch checks. Everything marked HIGH PRIORITY below (his full story, photos, the drop's shapes, project identities) comes right after that.
 
 ## Done
 
@@ -54,9 +54,8 @@ How to add a section is in AGENTS.md.
 - [x] Research on the home page: the sentence, after Projects (components/research/, words in content/publications.ts).
 - [x] Research, its own page: /research, live since 2027-01-02 (components/research/Wall.tsx, films in scripts/films/).
 - [ ] From him for Research: whether the numbers in the HAEE and cricket papers may be shown while they are under review. The ideas are on the page, the numbers are not.
-- [ ] About: his approved words are in content/intro.ts.
-- [ ] Apps I use: scored 9/10 in Squared, so keep its idea and change only its skin. content/tools.ts.
-- [ ] Contact.
+- [ ] Apps I use: four options at /options/apps/a to d, waiting for his pick. Scored 9/10 in Squared, so its idea stays (seven real icons with their names, each leaning a little until you point at it). content/tools.ts.
+- [ ] Contact: four options at /options/contact/e to h, waiting for his pick. Then CONTACT in lib/places.ts becomes /#contact.
 
 ## Then: two pages about the site
 

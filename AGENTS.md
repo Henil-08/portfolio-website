@@ -26,11 +26,11 @@ Only agents read this code. Keep it small, keep one place for each thing, and ke
 | `components/projects/` | List.tsx on the home page; Read.tsx and parts.tsx a project's page |
 | `components/research/` | Sentence.tsx on the home page. /research: Wall.tsx (the page), Top.tsx (name, citations, the strip), Film.tsx (a film in a box), Patent.tsx. works.ts is the data of both; objects.ts stands shapes on things |
 | `app/options/` | Only what the owner is choosing between now; not there when there's nothing to choose. Not in the nav or the sitemap |
-| `content/` | Every fact and word. Nothing is typed in a component if it's a fact. intro.ts and tools.ts wait for their sections |
+| `content/` | Every fact and word. Nothing is typed in a component if it's a fact. tools.ts waits for its section; intro.ts has approved words that no section uses |
 | `lib/schema.ts`, `lib/markdown.ts` | The site for machines: structured data on every page, and /index.md, which "/" answers with when asked for text/markdown. Both built from content/. lib/site.ts makes full addresses |
 | `lib/citations.ts`, `lib/scholar.ts` | Citations from my Google Scholar page, once a day. When Scholar says no, content/scholar.json, which `node scripts/scholar.mjs` saves again |
 | `lib/places.ts` | Every address in the nav and buttons |
-| `scripts/` | shoot.mjs (screenshots), journal.mjs, ask-eval.mjs (checks Ask me's answers), scholar.mjs (saves my citations). `films/`: the 3D films of the papers and the patents, made in Blender. studio.py is the light, the materials and the car; sets.py is one function per film; film.py renders (`only=0.3` for a still); encode.sh writes public/research/ |
+| `scripts/` | shoot.mjs (screenshots), journal.mjs, ask-eval.mjs (checks Ask me's answers), scholar.mjs (saves my citations). `films/`: the 3D films of the papers and the patents, made in Blender. studio.py is the light, the materials and the car; sets.py is one function per film; film.py renders (`only=0.3` for a still); encode.sh writes public/research/. keys.py is the keypad of Apps option D |
 
 Rules the code depends on:
 - One `createMetal` per page, one pair of drops, one `M.sheet`. Positions are page coordinates (`getBoundingClientRect` plus `M.sy`).
