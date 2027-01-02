@@ -12,8 +12,19 @@ const nextConfig: NextConfig = {
       { source: "/work/:slug", destination: "/#:slug", permanent: true },
     ];
   },
+  // An AI agent that asks for markdown gets the site as text (app/index.md)
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }], destination: "/index.md" }], afterFiles: [], fallback: [] };
+  },
   async headers() {
     return [
+      {
+        source: "/",
+        headers: [
+          { key: "Link", value: '</index.md>; rel="describedby"; type="text/markdown"' },
+          { key: "Vary", value: "Accept" },
+        ],
+      },
       {
         source: "/(.*)",
         headers: [

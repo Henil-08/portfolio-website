@@ -7,6 +7,7 @@ import Loose from "@/components/site/Loose";
 import Nav from "@/components/site/Nav";
 import Stage from "@/components/home/Stage";
 import Story from "@/components/home/Story";
+import Schema from "@/components/site/Schema";
 import Title, { type Named } from "@/components/site/Title";
 import List from "@/components/projects/List";
 import Path from "@/components/story/Path";
@@ -14,6 +15,7 @@ import Sentence from "@/components/research/Sentence";
 import { getWorks } from "@/components/research/works";
 import { profile } from "@/content/profile";
 import { getGitHub } from "@/lib/github";
+import { homeSchema } from "@/lib/schema";
 import { CONTACT, places, PROJECTS } from "@/lib/places";
 
 // In Quicksilver: my name, ask me (with my GitHub), one sentence about what I do, my story,
@@ -36,6 +38,7 @@ export default async function Home() {
   return (
     <>
       <Stage />
+      <Schema graph={homeSchema(works)} />
       <Nav />
       <Title sections={sections} />
       <main>

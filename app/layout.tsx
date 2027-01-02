@@ -8,17 +8,18 @@ import "./globals.css";
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-const description = `${profile.oneLiner} ${profile.role} at ${profile.company}, ${profile.location}.`;
+const title = `${profile.name}, ${profile.role}`;
+const description = `${profile.name} is an ${profile.role} at ${profile.company} in ${profile.location}. AI agents, machine learning projects, papers and patents.`;
 const image = { url: "/brand/og.jpg", width: 1200, height: 630, alt: `${profile.name}. ${profile.oneLiner}` };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { template: `%s by ${profile.name}`, default: profile.name },
+  title: { template: `%s by ${profile.name}`, default: title },
   description,
   applicationName: profile.name,
   authors: [{ name: profile.name }],
-  openGraph: { type: "website", siteName: profile.name, title: profile.name, description, url: "/", images: [image] },
-  twitter: { card: "summary_large_image", title: profile.name, description, images: [image] },
+  openGraph: { type: "website", siteName: profile.name, title, description, url: "/", images: [image] },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };

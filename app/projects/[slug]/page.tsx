@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Nav from "@/components/site/Nav";
+import Schema from "@/components/site/Schema";
+import { projectSchema } from "@/lib/schema";
 import Read from "@/components/projects/Read";
 import { projects } from "@/content/projects";
 import "@/components/projects/projects.css";
@@ -31,6 +33,7 @@ export default async function Page({ params }: PageProps<"/projects/[slug]">) {
   if (!p) notFound();
   return (
     <>
+      <Schema graph={projectSchema(p)} />
       <Nav />
       <main>
         <Read key={p.slug} p={p} />
