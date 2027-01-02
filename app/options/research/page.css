@@ -1,0 +1,584 @@
+.rp {
+  position: relative;
+  padding: 118px var(--edge) 120px;
+}
+.rp-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 4vw;
+  align-items: end;
+}
+.rp-top > div {
+  align-self: start;
+}
+.rp h1 {
+  font-size: clamp(44px, min(5.2vw, 9.4svh), 100px);
+  line-height: 1;
+  letter-spacing: -0.034em;
+  font-weight: 600;
+}
+.rp-top p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+.rp-total {
+  text-align: right;
+  font-size: 19px;
+  font-weight: 560;
+  line-height: 24px;
+}
+.rp-total b {
+  display: block;
+  font-size: clamp(84px, 11vw, 200px);
+  line-height: 0.76;
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+}
+/* my citations year by year. The columns are metal */
+.rp-years {
+  display: flex;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: 17px;
+  line-height: 24px;
+}
+.rp-years li {
+  width: 48px;
+  height: 196px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+}
+.rp-years i {
+  width: 24px;
+  height: calc(var(--n) * 132px);
+  margin: 9px 0 11px;
+  border-radius: 12px;
+}
+.nometal .rp-years i {
+  background: var(--ink);
+}
+.rp-years b {
+  font-weight: 620;
+}
+.rp-years span {
+  color: var(--grey);
+}
+/* under the nav once you scroll: the part you're in, and the total */
+.rp-strip {
+  position: fixed;
+  z-index: 7;
+  inset: 75px 0 auto;
+  height: 54px;
+  padding: 0 var(--edge) 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  font-size: 26px;
+  letter-spacing: -0.034em;
+  opacity: 0;
+  translate: 0 -14px;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    translate 0.4s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.rp-strip a {
+  margin-left: auto;
+  letter-spacing: 0;
+}
+.rp-strip[data-on] {
+  opacity: 1;
+  translate: none;
+  pointer-events: auto;
+}
+.rp-facts {
+  font-size: 16px;
+  color: var(--grey);
+}
+
+/* the wall: every box is as tall as the tallest one */
+.wl {
+  margin-top: 54px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 18px;
+}
+.wl h2,
+.pt h2 {
+  scroll-margin-top: 150px;
+  font-size: clamp(44px, 5.2vw, 100px);
+  line-height: 0.98;
+  letter-spacing: -0.036em;
+  font-weight: 600;
+}
+.wl h2 {
+  padding: 24px 0 0;
+}
+.wl article {
+  border-radius: 34px;
+  background: var(--silver);
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.wl i {
+  width: 1.14em;
+  height: 126px;
+  margin-bottom: 14px;
+  font-size: 128px;
+}
+.wl h3 {
+  font-size: 23px;
+  font-weight: 620;
+  line-height: 1.16;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.wl p {
+  font-size: 18px;
+}
+.wl .rp-facts {
+  font-size: 16px;
+}
+.wl-end {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 50px;
+}
+.wl-end b {
+  font-weight: 620;
+}
+
+/* the patents */
+.pt {
+  margin-top: 96px;
+  scroll-margin-top: 120px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px 18px;
+}
+.pt h2 {
+  grid-column: 1 / -1;
+}
+.pt h3 {
+  margin: 30px 0 10px;
+  font-size: clamp(24px, 2.2vw, 40px);
+  font-weight: 620;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.pt article > p {
+  max-width: 34em;
+}
+.pt .pt-tag {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  color: var(--grey);
+}
+.pt-tag b {
+  background: var(--ink);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 620;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  border-radius: 30px;
+  padding: 15px 22px;
+}
+.art {
+  position: relative;
+  aspect-ratio: 620 / 440;
+  border-radius: 34px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.art > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.art > button {
+  position: absolute;
+  z-index: 6;
+  right: 22px;
+  top: 22px;
+  border: 0;
+  cursor: pointer;
+}
+:is(.sm, .ss, .sx) {
+  cursor: grab;
+  touch-action: pan-y;
+}
+:is(.sm, .ss, .sx):active {
+  cursor: grabbing;
+}
+
+/* H. Metal */
+.hm {
+  background: var(--silver);
+}
+.hm-way {
+  fill: none;
+  stroke: #d8dade;
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+.hm-page rect {
+  fill: #fff;
+  transition: fill 0.25s;
+}
+.hm-page path {
+  stroke: #c3c6cc;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.hm-page[data-on] rect {
+  fill: var(--ink);
+}
+.hm text {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  fill: var(--ink);
+}
+.hm .hm-say {
+  font-size: 54px;
+  letter-spacing: -0.04em;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.hm .hm-say + .hm-say {
+  font-size: 38px;
+}
+.hm-say[data-on] {
+  opacity: 1;
+}
+.sm {
+  background: var(--ink);
+}
+#sm-belt path {
+  fill: none;
+  stroke: #44474f;
+  stroke-width: 17;
+}
+#sm-belt .teeth {
+  stroke: #878b94;
+  stroke-width: 17;
+  stroke-dasharray: 4 11;
+}
+
+/* I. Screens */
+.hs {
+  background: var(--silver);
+  padding: 22px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 16px;
+}
+.hs-way {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border-radius: 32px;
+  padding: 6px;
+  text-align: center;
+  font-size: 21px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  color: var(--grey);
+}
+.hs-way::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  right: 50%;
+  border-radius: 26px;
+  background: var(--ink);
+  opacity: 0;
+  translate: 50% 0;
+  transition:
+    translate 0.5s cubic-bezier(0.2, 1.4, 0.4, 1),
+    opacity 0.2s;
+}
+.hs-way[data-way]::before {
+  opacity: 1;
+  translate: 0 0;
+}
+.hs-way[data-way="1"]::before {
+  translate: 100% 0;
+}
+.hs-way span {
+  position: relative;
+  padding: 11px 0;
+  transition: color 0.25s;
+}
+.hs-way[data-way="0"] span:first-child,
+.hs-way[data-way="1"] span:last-child {
+  color: #fff;
+}
+.hs-talk {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  font-size: clamp(20px, 1.75vw, 30px);
+  line-height: 1.22;
+  font-weight: 560;
+  letter-spacing: -0.024em;
+}
+.hs-q,
+.hs-a {
+  max-width: 78%;
+  padding: 15px 22px;
+  border-radius: 28px;
+  animation: said 0.4s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.hs-q {
+  align-self: flex-end;
+  background: var(--ink);
+  color: #fff;
+  transform-origin: 100% 100%;
+}
+.hs-a {
+  align-self: flex-start;
+  background: #fff;
+  transform-origin: 0 100%;
+}
+@keyframes said {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+.hs-read {
+  display: flex;
+  gap: 7px;
+  padding-left: 6px;
+}
+.hs-read i {
+  width: 27px;
+  height: 36px;
+  border-radius: 6px;
+  background: linear-gradient(#b9bcc3 0 0) 50% 9px / 15px 3px no-repeat, linear-gradient(#b9bcc3 0 0) 50% 16px / 15px 3px no-repeat, linear-gradient(#b9bcc3 0 0) 50% 23px / 15px 3px no-repeat, #fff;
+  animation: read 0.5s both;
+}
+.hs-read[data-done] i {
+  background-color: var(--ink);
+  animation: none;
+}
+@keyframes read {
+  0% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 0 -12px;
+  }
+  100% {
+    translate: 0 0;
+    background-color: var(--ink);
+  }
+}
+.hs-ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hs-ask button {
+  border: 0;
+  cursor: pointer;
+  background: #fff;
+}
+.ss canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ss > svg {
+  position: absolute;
+  left: 50%;
+  bottom: -26%;
+  width: 64%;
+  height: auto;
+  translate: -50% 0;
+  overflow: visible;
+}
+.ss g {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 27;
+}
+.ss rect {
+  fill: var(--ink);
+}
+
+/* J. Machines. These two have colours of their own */
+.hx {
+  background: #ff5a26;
+}
+.hx-way {
+  fill: none;
+}
+.hx-run {
+  fill: none;
+  stroke: #1b1412;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+.hx-ball {
+  fill: #fff;
+}
+.hx-page rect {
+  fill: #ffd9c9;
+}
+.hx-page path {
+  stroke: #ff5a26;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.hx-page circle,
+.hx-gate + circle {
+  fill: #1b1412;
+}
+.hx-gate path {
+  stroke: #1b1412;
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+.hx text {
+  font-size: 44px;
+  font-weight: 640;
+  letter-spacing: -0.04em;
+  fill: #1b1412;
+}
+.sx {
+  background: #ffe9a3;
+}
+.sx path,
+.sx-wheel circle {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sx .sx-frame {
+  stroke: #1f8f4e;
+  stroke-width: 26;
+}
+.sx .sx-rail {
+  stroke: #f5b800;
+  stroke-width: 24;
+}
+.sx .sx-column {
+  stroke: #7d8290;
+  stroke-width: 16;
+}
+.sx .sx-motor {
+  stroke: #17181b;
+  stroke-width: 58;
+  stroke-linecap: butt;
+}
+.sx-side {
+  fill: #0b0c0e;
+}
+.sx-face {
+  fill: #33363d;
+}
+.sx-hole {
+  fill: #ffe9a3;
+}
+.sx-belt path {
+  stroke: #fff;
+  stroke-width: 13;
+}
+.sx-belt .sx-teeth {
+  stroke: #b9bcc4;
+  stroke-dasharray: 4 9;
+  stroke-linecap: butt;
+}
+.sx-wheel > * {
+  stroke: #d8371f;
+  stroke-width: 20;
+}
+.sx-wheel .sx-hub {
+  fill: #d8371f;
+}
+
+@media (max-width: 1080px) {
+  .wl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rp-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .rp-top > div {
+    grid-area: 1 / 1;
+  }
+  .rp-total {
+    grid-area: 1 / 2;
+    align-self: start;
+  }
+  .rp-years {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 820px) {
+  .rp {
+    padding-top: 92px;
+  }
+  .rp-top {
+    gap: 28px 12px;
+  }
+  .rp-total {
+    font-size: 16px;
+  }
+  .rp-total b {
+    font-size: 78px;
+    margin-bottom: 8px;
+  }
+  .rp-years {
+    justify-content: space-between;
+  }
+  .rp-strip {
+    top: 63px;
+    font-size: 21px;
+  }
+  .wl,
+  .pt {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+  .art > button {
+    right: 12px;
+    top: 12px;
+    height: 36px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+  .pt article + article {
+    margin-top: 24px;
+  }
+  .hs {
+    padding: 14px;
+    gap: 10px;
+    aspect-ratio: 1 / 1.08;
+  }
+}
