@@ -37,7 +37,8 @@ export type Letter = {
   under: boolean;
 };
 export type Word = { el: HTMLElement; letters: Letter[]; fixed: number[] | null; hero: boolean; r: Rect; em: number };
-export type Drop = { x: number; y: number; r: number; vx: number; vy: number };
+/** `calm`: it keeps its round shape when it moves fast, so two that travel side by side don't touch. */
+export type Drop = { x: number; y: number; r: number; vx: number; vy: number; calm?: boolean };
 /** A shape (or letter) the scene moves and turns itself: where its middle is, in page coordinates, its
  *  size in pixels per em, its turn in radians, and how far it has melted from `ch` into `cb`. */
 export type Piece = { ch: string; cb: string; t: number; x: number; y: number; em: number; turn: number };
@@ -376,7 +377,7 @@ export async function createMetal({ hero, signal, onStep }: { hero: HTMLElement;
     for (const d of M.drops)
       if (d.r > 0.3) {
         const v = Math.hypot(d.vx, d.vy);
-        const k = still ? 0 : Math.min(0.42, v / 3600) / (v + 1e-3);
+        const k = still ? 0 : Math.min(d.calm ? 0.06 : 0.42, v / 3600) / (v + 1e-3);
         D.push(d.x, d.y - sy, d.r, 0, d.vx * k, d.vy * k);
       }
     gl.enable(gl.BLEND);

@@ -2,7 +2,7 @@
 // the two drops (the dots of the j's in Gajjar) that leave the name and become whatever is needed,
 // the GitHub number, the story, which follows the scroll, and the project that is open in the list.
 import { createMetal, type Drop, type Letter, type Metal, type Rect, type Word } from "@/components/metal/engine";
-import { slab } from "@/components/metal/rig";
+import { sideBySide, slab } from "@/components/metal/rig";
 import { anySetting } from "@/lib/loose";
 import { clamp, mix, smooth } from "@/lib/math";
 import { opening } from "./opening";
@@ -386,8 +386,12 @@ export async function start(signal: AbortSignal, sections: More[]) {
 
     const sx = M!.pointer.x;
     const sY = M!.pointer.y + M!.sy;
+    // Going to sit side by side (a button, the field), they travel as one: same pace, round, nothing trailing.
+    // At a pace of their own they run into each other on the way, stick, and come apart again.
+    const calm = sideBySide(T);
     pair.forEach((d, k) => {
       const [hx, hy, r] = T[k];
+      d.calm = calm;
       let tx = hx;
       let ty = hy;
       if (d.x < -400) Object.assign(d, { x: tx, y: ty });
@@ -398,8 +402,8 @@ export async function start(signal: AbortSignal, sections: More[]) {
         tx += (sx - tx) * pull;
         ty += (sY - ty) * pull;
       }
-      const s = near ? 260 : k ? 120 : 165;
-      const c = near ? 26 : (k ? 13.5 : 15.5) * (listed ? 1.4 : 1);
+      const s = near ? 260 : calm ? 150 : k ? 120 : 165;
+      const c = near ? 26 : calm ? 21 : (k ? 13.5 : 15.5) * (listed ? 1.4 : 1);
       d.vx += ((tx - d.x) * s - d.vx * c) * dt;
       d.vy += ((ty - d.y) * s - d.vy * c) * dt;
       d.x += d.vx * dt;
@@ -413,7 +417,7 @@ export async function start(signal: AbortSignal, sections: More[]) {
         q.y += (lead.y - q.y) * follow(dt, j ? 13 : 17);
         q.vx = ((q.x - x) / dt) * 0.5;
         q.vy = ((q.y - y) / dt) * 0.5;
-        q.r = d.r * (j ? 0.5 : 0.72) * Math.min(1, Math.hypot(q.x - d.x, q.y - d.y) / (d.r * 0.8));
+        q.r = calm ? q.r * (1 - follow(dt, 30)) : d.r * (j ? 0.5 : 0.72) * Math.min(1, Math.hypot(q.x - d.x, q.y - d.y) / (d.r * 0.8));
       }
       const v = Math.hypot(d.vx, d.vy);
       if (fast[k] && v < 500 && Math.hypot(tx - d.x, ty - d.y) < d.r) M!.hit(d.x, d.y - M!.sy, d.r * 1.6, 0.3);

@@ -68,6 +68,9 @@ export function slab(M: Metal, rim: number) {
   };
 }
 
+/** Are the two drops small and next to each other where they're going? */
+export const sideBySide = ([a, b]: [number, number, number][]) => Math.max(a[2], b[2]) < 14 && Math.hypot(a[0] - b[0], a[1] - b[1]) < 60;
+
 /** The two drops, on springs. More `drag`, less bounce. Give `on`, the corner of what they sit on, and
  *  they ride along with it when the page scrolls, so they only travel when their own place changes. */
 export function twoDrops(M: Metal, drag = 1) {
@@ -77,14 +80,17 @@ export function twoDrops(M: Metal, drag = 1) {
   return (homes: [number, number, number][], dt: number, on?: [number, number]) => {
     const [dx, dy] = on && was ? [on[0] - was[0], on[1] - was[1]] : [0, 0];
     was = on ?? null;
+    const calm = sideBySide(homes);
     pair.forEach((d, i) => {
       const [x, y, r] = homes[i];
+      d.calm = calm;
       d.x += dx;
       d.y += dy;
       if (d.x < -400 || M.still) Object.assign(d, { x, y, r });
-      const k = i ? 130 : 180;
-      d.vx = spring(d.vx, x - d.x, dt, k, (i ? 14 : 16) * drag);
-      d.vy = spring(d.vy, y - d.y, dt, k, (i ? 14 : 16) * drag);
+      const k = calm ? 150 : i ? 130 : 180;
+      const c = (calm ? 15 : i ? 14 : 16) * drag;
+      d.vx = spring(d.vx, x - d.x, dt, k, c);
+      d.vy = spring(d.vy, y - d.y, dt, k, c);
       d.x += d.vx * dt;
       d.y += d.vy * dt;
       d.r += (r - d.r) * (1 - Math.exp(-dt * 8));
