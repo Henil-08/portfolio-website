@@ -185,17 +185,21 @@
   margin-left: 12px;
 }
 .lg {
-  display: flex;
+  display: grid;
+  grid-template-columns: 24px 0fr;
   align-items: center;
   height: 56px;
-  min-width: 56px;
   padding: 0 16px;
   border-radius: 28px;
+  overflow: hidden;
   background: var(--silver);
   font-weight: 600;
   font-size: 17px;
   white-space: nowrap;
   transition:
+    grid-template-columns 0.6s cubic-bezier(0.5, 0, 0.15, 1),
+    column-gap 0.6s cubic-bezier(0.5, 0, 0.15, 1),
+    padding 0.6s cubic-bezier(0.5, 0, 0.15, 1),
     background 0.4s,
     color 0.4s;
 }
@@ -203,31 +207,26 @@
   width: 24px;
   height: 24px;
   fill: currentColor;
-  flex: none;
 }
-/* They all open by the same width, in the same time: as one closes the next opens, and the row never moves
-   away from under the pointer. */
+/* Each opens to its own name. The names are about as long as each other, so as one closes and the next opens
+   the row stays under the pointer. */
 .lg span {
-  width: 0;
-  overflow: hidden;
+  min-width: 0;
   opacity: 0;
-  transition:
-    width 0.6s cubic-bezier(0.5, 0, 0.15, 1),
-    margin 0.6s cubic-bezier(0.5, 0, 0.15, 1),
-    opacity 0.2s;
+  transition: opacity 0.2s;
 }
 .lg:hover,
 .lg:focus-visible {
+  grid-template-columns: 24px 1fr;
+  column-gap: 10px;
+  padding-right: 19px;
   background: var(--ink);
   color: #fff;
 }
 .lg:hover span,
 .lg:focus-visible span {
-  width: 4.3em;
   opacity: 1;
-  margin: 0 2px 0 10px;
-  transition-duration: 0.6s, 0.6s, 0.35s;
-  transition-delay: 0s, 0s, 0.18s;
+  transition: opacity 0.35s 0.18s;
 }
 .cta {
   display: flex;
@@ -270,7 +269,7 @@
   height: 52px;
   flex: none;
 }
-.ask button:not(.key) {
+.ask button {
   height: 52px;
   padding: 0 24px;
   border-radius: 26px;
@@ -429,7 +428,7 @@
   .ask .d {
     width: 70px;
   }
-  .ask button:not(.key) {
+  .ask button {
     height: 46px;
   }
   .ask textarea {
@@ -442,9 +441,10 @@
   .me ul {
     margin: 0;
   }
-  .lg:hover span {
-    width: 0;
-    margin: 0;
+  .lg:hover {
+    grid-template-columns: 24px 0fr;
+    column-gap: 0;
+    padding-right: 16px;
   }
   #num {
     height: 38vw;
