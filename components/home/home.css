@@ -196,8 +196,8 @@
   font-size: 17px;
   white-space: nowrap;
   transition:
-    background 0.25s,
-    color 0.25s;
+    background 0.4s,
+    color 0.4s;
 }
 .lg svg {
   width: 24px;
@@ -205,14 +205,16 @@
   fill: currentColor;
   flex: none;
 }
+/* They all open by the same width, in the same time: as one closes the next opens, and the row never moves
+   away from under the pointer. */
 .lg span {
-  max-width: 0;
+  width: 0;
   overflow: hidden;
   opacity: 0;
   transition:
-    max-width 0.5s cubic-bezier(0.2, 0.9, 0.2, 1),
-    opacity 0.25s,
-    margin 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+    width 0.6s cubic-bezier(0.5, 0, 0.15, 1),
+    margin 0.6s cubic-bezier(0.5, 0, 0.15, 1),
+    opacity 0.2s;
 }
 .lg:hover,
 .lg:focus-visible {
@@ -221,9 +223,11 @@
 }
 .lg:hover span,
 .lg:focus-visible span {
-  max-width: 190px;
+  width: 4.3em;
   opacity: 1;
-  margin: 0 4px 0 11px;
+  margin: 0 2px 0 10px;
+  transition-duration: 0.6s, 0.6s, 0.35s;
+  transition-delay: 0s, 0s, 0.18s;
 }
 .cta {
   display: flex;
@@ -439,7 +443,7 @@
     margin: 0;
   }
   .lg:hover span {
-    max-width: 0;
+    width: 0;
     margin: 0;
   }
   #num {

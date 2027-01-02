@@ -1,4 +1,5 @@
-// GitHub, LinkedIn and Google Scholar as round buttons that open to their name.
+// GitHub, LinkedIn and Google Scholar as round buttons that open to their name. The names are short, and about as
+// long as each other (.lg in home.css).
 import { profile } from "@/content/profile";
 
 const LOGOS = [
@@ -14,6 +15,7 @@ const LOGOS = [
   },
   {
     name: "Google Scholar",
+    short: "Scholar",
     href: profile.links.scholar,
     d: "M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z",
   },
@@ -28,7 +30,7 @@ export default function Logos({ repos }: { repos?: number }) {
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d={l.d} />
             </svg>
-            <span>{l.name === "GitHub" && repos ? `${repos} repos on GitHub` : l.name}</span>
+            <span>{l.name === "GitHub" && repos ? `${repos} repos` : (l.short ?? l.name)}</span>
           </a>
         </li>
       ))}
