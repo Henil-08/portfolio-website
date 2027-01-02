@@ -5,6 +5,7 @@ import { education, experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { skills } from "@/content/skills";
+import { tools } from "@/content/tools";
 import { at } from "@/lib/site";
 
 export async function markdown() {
@@ -37,5 +38,9 @@ ${list(works.map((w) => [`"${w.title}"`, w.patent, w.where, w.about.replace(/\.$
 ## Skills
 
 ${list(skills.map((g) => `${g.group}: ${g.items.join(", ")}`))}
+
+## Apps I use every day
+
+${tools.map((a) => a.name).join(", ")}.
 `;
 }

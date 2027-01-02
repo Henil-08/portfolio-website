@@ -19,8 +19,8 @@ export default function Stage() {
     const stop = new AbortController();
     // arriving from another page of mine, the script below hasn't run
     document.documentElement.classList.remove("nometal");
-    Promise.all([import("./scene"), import("@/components/story/Path"), import("@/components/research/Sentence")])
-      .then(([scene, { path }, { sentence }]) => scene.start(stop.signal, [path, sentence]))
+    Promise.all([import("./scene"), import("@/components/story/Path"), import("@/components/research/Sentence"), import("@/components/apps/Dock")])
+      .then(([scene, { path }, { sentence }, { dock }]) => scene.start(stop.signal, [path, sentence, dock]))
       .catch((e) => {
         if (stop.signal.aborted) return;
         console.error(e);
