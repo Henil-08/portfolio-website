@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 
 const SETS = [
-  { label: "Contact", at: "contact", all: [["e", "Address"], ["f", "Message"], ["g", "Two drops"], ["h", "Mirror"]] },
+  { label: "Contact", at: "contact", all: [["i", "Sentence"], ["j", "Calendar"]] },
 ];
 
 /** For reviewing only. */
