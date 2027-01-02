@@ -1,4 +1,4 @@
-"""Renders the films in the corners of the papers' boxes.
+"""Renders the films of the papers and, wider, of the patents (size=1152x720 samples=16; frames=480 or 600).
 blender -b --factory-startup -P scripts/films/film.py -- <set> <folder> [frames=300] [size=768x576] [samples=24] [only=0,0.4]
 `only` renders stills at those moments. scripts/films/encode.sh makes the videos."""
 import os
@@ -50,6 +50,10 @@ for file, u in todo:
     if "only" not in opt and os.path.exists(path):
         continue
     pose(u)
+    # an object with no size at all breaks every picture after it
+    for o in s.objects:
+        if 0 in o.scale:
+            o.scale = [v or 0.001 for v in o.scale]
     s.render.filepath = path
     bpy.ops.render.render(write_still=True)
 print(f"{name}: {len(todo)} pictures, {(time.time() - start) / len(todo):.2f}s each")

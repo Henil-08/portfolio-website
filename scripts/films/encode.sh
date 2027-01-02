@@ -8,7 +8,7 @@ mkdir -p "$out"
 for dir in "$1"/*/; do
   n=$(basename "$dir")
   all=$(ls "$dir" | wc -l)
-  case $n in cricket) at=45 ;; m5) at=50 ;; haee) at=12 ;; cnn-sim) at=36 ;; atv) at=6 ;; *) at=0 ;; esac
+  case $n in cricket) at=66 ;; m5) at=50 ;; haee) at=12 ;; cnn-sim) at=36 ;; atv) at=6 ;; *) at=0 ;; esac
   from=$((all * at / 100))
   loop="[0]trim=start_frame=$from,setpts=PTS-STARTPTS[a];[0]trim=end_frame=$((from > 0 ? from : 1)),setpts=PTS-STARTPTS[b];[a][b]concat"
   [ "$from" = 0 ] && loop="null"

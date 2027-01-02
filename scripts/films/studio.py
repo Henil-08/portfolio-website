@@ -1,7 +1,8 @@
-"""What the seven films share: a studio with soft light, materials, rounded things, paths and a small car.
+"""What the films share: a studio with soft light, materials, rounded things, paths and a small car.
 One unit is roughly a hand wide. A film is a function that builds its set and returns pose(u), which puts
 everything where it is at u, from 0 to 1. pose(0) and pose(1) have to be the same, so the film loops."""
 import math
+import os
 import random
 
 import bmesh
@@ -205,6 +206,28 @@ def plate(outline, thick, r, mat, parent=None, shut=True, holes=()):
         s.use_cyclic_u = shut
         s.use_smooth = True
     return add(c, "plate", mat, parent)
+
+
+def words(text, size, mat, at=(0, 0, 0), parent=None, align="LEFT", thick=0.006):
+    """Text in the site's own typeface, lying on the ground. `at` is its left end (or middle) on the line."""
+    c = bpy.data.curves.new("words", "FONT")
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "archivo.ttf")
+    c.font = bpy.data.fonts.load(path, check_existing=True)
+    c.body, c.size, c.align_x, c.extrude, c.space_character = text, size, align, thick, 0.97
+    o = add(c, "words", mat, parent)
+    o.location = at
+    return o
+
+
+def tint(m, colour, glow=None):
+    """A material in another colour, given as light (linear)."""
+    socket(m, "Base Color").default_value = socket(m, "Emission Color").default_value = (*colour, 1)
+    if glow is not None:
+        socket(m, "Emission Strength").default_value = glow
+
+
+def blend(a, b, u):
+    return [mix(x, y, u) for x, y in zip(a, b)]
 
 
 def strip(name, mat):

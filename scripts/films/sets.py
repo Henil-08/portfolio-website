@@ -1,4 +1,4 @@
-"""The seven sets. Each function builds one and returns pose(u). The subject stands in the right two thirds:
+"""The sets, one for each paper and each patent. Each function builds one and returns pose(u). The subject stands in the right two thirds:
 the left and the bottom of the picture fade into the box it's in."""
 from studio import *
 
@@ -67,21 +67,22 @@ def haee():
     return pose
 
 
-# Cricket: a delivery the way the umpires see it again. Its path so far, where it will go, and the stumps.
+# Cricket: the same player in the three formats, a pitch each. Test and one-day are played; the third, T20, is
+# predicted first and then goes just that way.
 def cricket():
     studio(key=1000, fill=420, world="#f2fff4", sky_=0.6)
-    turf = material("turf", "#2f9b4e", 0.9)
-    floor(turf)
+    floor(material("turf", "#2f9b4e", 0.9))
+    rows = (2.3, 0.0, -2.3)
+    wide = 0.62
     # short grass, every blade a triangle
-    n = 260000
     v, f = [], []
-    for i in range(n):
+    for i in range(340000):
         # thinner on the ground and bigger far away, where it's out of focus
         far = i % 4 == 0
-        x, y = (random.uniform(-7, 26), random.uniform(5, 34)) if far else (random.uniform(-5, 7), random.uniform(-2.6, 7))
-        if abs(y) < 0.78:
+        x, y = (random.uniform(-9, 30), random.uniform(6, 38)) if far else (random.uniform(-6, 7), random.uniform(-7, 8))
+        if any(abs(y - r) < wide + 0.02 for r in rows):
             continue
-        a, h, w = random.uniform(0, TAU), random.uniform(0.06, 0.13), 0.06 if far else 0.009
+        a, h, w = random.uniform(0, TAU), random.uniform(0.06, 0.13), 0.06 if far else 0.01
         dx, dy = math.cos(a) * w, math.sin(a) * w
         bx, by = random.gauss(0, 0.03), random.gauss(0, 0.03)
         k = len(v)
@@ -89,87 +90,450 @@ def cricket():
         f.append((k, k + 1, k + 2))
     me = bpy.data.meshes.new("grass")
     me.from_pydata(v, [], f)
-    blade = material("blade", "#46b85f", 0.6, sss=0.0)
-    add(me, "grass", blade)
-    block((30, 1.56, 0.1), 0.03, material("pitch", "#ecd6a8", 0.85), (0, 0, 0.0))
+    add(me, "grass", material("blade", "#46b85f", 0.6))
     white = material("crease", "#ffffff", 0.7)
-    block((0.06, 1.5, 0.11), 0.01, white, (1.35, 0, 0))
-    # stumps that light up, as in the real game
     wood = material("stump", "#f7e3bd", 0.3, coat=1)
-    lit = material("bail", "#ff3b22", 0.3, coat=1)
-    for y in (-0.25, 0, 0.25):
-        rod(0.058, 1.62, wood, (1.95, y, 0.81), round_=0.05)
-        rod(0.061, 0.16, lit, (1.95, y, 1.42), round_=0.01)
-    bails = []
-    for y in (-0.125, 0.125):
-        b = rod(0.036, 0.25, lit, (1.95, y, 1.655), round_=0.03)
-        b.rotation_euler.x = math.pi / 2
-        bails.append(b)
-    # the ball: leather and a seam of real stitches
-    leather = material("leather", "#b3121d", 0.3, coat=0.7)
-    thread = material("thread", "#fff3df", 0.7)
-    b = empty("cricket ball")
-    b.scale = (1.45,) * 3
-    ball(0.17, leather, parent=b)
-    for z in (-0.02, 0.02):
-        r = math.sqrt(0.17**2 - z * z)
-        ring = rounded([(math.cos(a) * r, math.sin(a) * r, z) for a in (TAU * i / 96 for i in range(96))], 0.0, 1, True)
-        tube(ring, 0.0042, thread, True, b, 4)
-    for i in range(56):
-        a = TAU * i / 56
-        t = block((0.012, 0.0075, 0.062), 0.0035, thread, (math.cos(a) * 0.171, math.sin(a) * 0.171, 0), b, 2)
-        t.rotation_euler = (0.35, 0, a)
-    # down the pitch, one bounce, on to the top of the middle stump
-    path = []
-    hop = -0.55
-    for i in range(81):
-        x = mix(-3.6, hop, i / 80)
-        k = (x + 3.6) / (hop + 3.6)
-        path.append((x, mix(0.2, 0.05, k), 0.3 + 1.25 * (1 - k**1.9)))
-    for i in range(1, 61):
-        k = i / 60
-        x = mix(hop, 3.2, k)
-        path.append((x, mix(0.05, -0.02, k), 0.3 + 2.1 * k - 0.95 * k * k))
-    way = Way(path)
-    past = tube(path, 0.05, material("past", "#ff4a36", 0.3, glow=0.5, alpha=0.5))
-    nxt = tube(path, 0.017, material("next", "#ffffff", 0.3, glow=1.2, alpha=0.85))
-    for t in (past, nxt):
-        t.data.bevel_factor_mapping_start = t.data.bevel_factor_mapping_end = "SPLINE"
-    mark = [rod(0.16, 0.012, material("mark", "#ffffff", 0.5, glow=1.0, alpha=0.8), (hop, 0.05, 0.058), round_=0)]
-    look = camera((-1.5, -6.3, 3.5), (0.62, 0.1, 0.86), 58, (1.2, 0, 0.9), 0.6)
-    hit = way.near((1.66, 0, 1.3))
+
+    def pitch(y, name, hue, leather, stump, high):
+        block((30, wide * 2, 0.1), 0.03, material("pitch", "#ecd6a8", 0.85), (0, y, 0))
+        block((0.06, wide * 2 - 0.06, 0.11), 0.01, white, (1.35, y, 0))
+        words(name, 0.74, material("paint", hue, 0.8), (0.0, y - 0.5, 0.052))
+        lit = material("bail", hue, 0.3, coat=1)
+        for s in (-0.22, 0, 0.22):
+            rod(0.056, 1.5, stump, (1.95, y + s, 0.75), round_=0.05)
+            rod(0.059, 0.17, lit, (1.95, y + s, 1.3), round_=0.01)
+        bails = []
+        for s in (-0.11, 0.11):
+            b = rod(0.036, 0.23, lit, (1.95, y + s, 1.535), round_=0.03)
+            b.rotation_euler.x = math.pi / 2
+            bails.append(b)
+        # the ball: leather and a seam of real stitches
+        skin = material("leather", leather, 0.3, coat=0.7)
+        thread = material("thread", "#fff3df" if leather != "#ffffff" else "#c9ced6", 0.7)
+        b = empty("cricket ball")
+        b.scale = (1.4,) * 3
+        ball(0.17, skin, parent=b)
+        for z in (-0.02, 0.02):
+            r = math.sqrt(0.17**2 - z * z)
+            tube([(math.cos(a) * r, math.sin(a) * r, z) for a in (TAU * i / 96 for i in range(96))], 0.0042, thread, True, b, 4)
+        for i in range(56):
+            a = TAU * i / 56
+            s = block((0.012, 0.0075, 0.062), 0.0035, thread, (math.cos(a) * 0.171, math.sin(a) * 0.171, 0), b, 2)
+            s.rotation_euler = (0.35, 0, a)
+        # down the pitch, one bounce, on to the stumps
+        hop = -0.75
+        path = [(mix(-4.6, hop, k), y, 0.29 + high * (1 - k**1.9)) for k in (i / 80 for i in range(81))]
+        path += [(mix(hop, 1.72, k), y, 0.29 + high * (1.55 * k - 0.62 * k * k)) for k in (i / 60 for i in range(1, 61))]
+        way = Way(path)
+        past = tube(path, 0.05, material("past", hue, 0.3, glow=0.6, alpha=0.6))
+        nxt = tube(path, 0.02, material("next", "#ffffff", 0.3, glow=1.4, alpha=0.9))
+        for o in (past, nxt):
+            o.data.bevel_factor_mapping_start = o.data.bevel_factor_mapping_end = "SPLINE"
+        mark = rod(0.16, 0.012, material("mark", "#ffffff", 0.5, glow=1.0, alpha=0.8), (hop, y, 0.058), round_=0)
+        red = linear(hue)
+
+        def play(u, start, long, guess=0.0):
+            """`start` and `long` are when its ball is thrown and how long it flies; `guess` when its path is drawn."""
+            k = clamp((u - start) / long)
+            d = way.long * (1 - (1 - k) ** 1.5)
+            after = u - start - long
+            back = ease(after / 0.1)
+            gone = ease((u - 0.88) / 0.1)
+            p, _ = way.go(d)
+            b.location = (p.x - 0.45 * back, y - 0.34 * back, mix(p.z, 0.29, ease(back)) + 0.2 * math.sin(math.pi * back))
+            b.scale = (1.4 * (1 - gone) * ease(k * 40),) * 3
+            b.rotation_euler = (1.15, 0.25, k * TAU * 2.5)
+            fade = 1 - ease((u - 0.84) / 0.1)
+            at = d / way.long
+            past.data.bevel_factor_end = max(0.0001, at)
+            socket(past.data.materials[0], "Alpha").default_value = 0.6 * fade
+            past.hide_render = k <= 0 or fade <= 0
+            nxt.data.bevel_factor_start = min(at, 0.999)
+            nxt.data.bevel_factor_end = max(at, ease((u - guess) / 0.14)) if guess else at
+            nxt.hide_render = not guess or u <= guess or at > 0.99
+            land = ease((at - way.near((hop, y, 0.29)) / way.long) * 30) * fade
+            mark.scale = (land, land, 1)
+            mark.hide_render = land <= 0
+            # the stumps light up and the bails jump, then everything is put back
+            hit = ease(after / 0.02) * (1 - ease((u - 0.86) / 0.08))
+            tint(lit, blend(red, (1, 1, 1), 0.25 * hit), 0.1 + 2.2 * hit)
+            # and they fall to the ground
+            t = clamp(after / 0.15) if u < 0.915 else 0
+            for i, o in enumerate(bails):
+                s = (-1, 1)[i]
+                o.location = (1.95 + 1.1 * t, y + s * (0.11 + 0.22 * t), 1.535 + 2.5 * t - 3.94 * t * t)
+                o.rotation_euler = (math.pi / 2 + s * TAU * t, math.pi * t, 0)
+                o.scale = (1 - ease((u - 0.86) / 0.05) + ease((u - 0.92) / 0.06),) * 3
+
+        return play
+
+    test = pitch(rows[0], "Test", "#e5281c", "#b3121d", wood, 0.82)
+    day = pitch(rows[1], "ODI", "#1f6bff", "#ffffff", material("blue", "#2f7bff", 0.3, coat=1), 0.94)
+    t20 = pitch(rows[2], "T20", "#ff2e93", "#ffffff", material("pink", "#ff4fa3", 0.3, coat=1), 1.08)
+    look = camera((-3.6, -9.4, 6.5), (0.35, -0.2, 0.5), 47, (1.2, -1.2, 0.8), 0.9)
 
     def pose(u):
-        # slow in the middle, where there is something to see
-        k = clamp(u / 0.62)
-        d = hit * (1 - (1 - k) ** 1.7)
-        back = ease((u - 0.62) / 0.14)
-        p, _ = way.go(d)
-        b.location = (p.x - 0.5 * back, p.y - 0.9 * back, mix(p.z, 0.3, ease(back)) + 0.25 * math.sin(math.pi * back))
-        gone = ease((u - 0.86) / 0.12)
-        b.location.y -= gone * 3.4
-        b.location.x -= gone * 0.6
-        b.rotation_euler = (1.15, 0.25, u * TAU * 3)
-        fade = ease((u - 0.72) / 0.16)
-        past.data.bevel_factor_start = 0
-        past.data.bevel_factor_end = max(0.0001, d / way.long)
-        nxt.data.bevel_factor_start = d / way.long
-        nxt.data.bevel_factor_end = max(d, hit) / way.long
-        socket(past.data.materials[0], "Alpha").default_value = 0.5 * (1 - fade) * ease(u / 0.06)
-        socket(nxt.data.materials[0], "Alpha").default_value = 0.85 * ease((u - 0.05) / 0.12) * (1 - ease((u - 0.56) / 0.06))
-        land = way.near((hop, 0.05, 0.3)) / way.long
-        seen = ease((d / way.long - land + 0.004) * 40) * (1 - fade)
-        mark[0].scale = (1.0 + 0.5 * seen, 1.0 + 0.5 * seen, 1)
-        socket(mark[0].data.materials[0], "Alpha").default_value = 0.7 * seen
-        glow = ease((u - 0.61) / 0.02) * (1 - ease((u - 0.84) / 0.1))
-        socket(lit, "Emission Strength").default_value = 2.2 * glow
-        for i, o in enumerate(bails):
-            j = clamp((u - 0.62) / 0.24)
-            up = math.sin(math.pi * j) * (0.52 + 0.12 * i)
-            o.location = (1.95 + 0.22 * math.sin(math.pi * j), (-0.125, 0.125)[i] * (1 + up), 1.655 + up)
-            o.rotation_euler = (math.pi / 2 + ease(j) * TAU * (1, -1)[i], ease(j) * TAU, 0)
+        test(u, 0.02, 0.26)
+        day(u, 0.16, 0.22)
+        t20(u, 0.56, 0.16, 0.4)
         s = math.sin(TAU * u)
-        look((-1.5 + 0.16 * s, -6.3, 3.5))
+        look((-3.6 + 0.16 * s, -9.4, 6.5))
+
+    return pose
+
+
+# HAEE's patent: the whole subway. Three questions on the board, a train for each. The supervisor sends the easy
+# ones straight to the answer; the hard one stops to search, to read and to write, and one overtakes it.
+def subway():
+    studio(key=950, fill=420, world="#fffaf0", sky_=0.95)
+    floor(material("table", "#f6e6c4", 0.6))
+    ends = (-4.55, 4.75)
+    gate = -2.75
+    red = rounded([(ends[0], 0.17), (gate + 0.3, 0.17), (gate + 1.3, 1.1), (3.1, 1.1), (4.05, 0.17), (ends[1], 0.17)], 0.5)
+    blue = rounded([(ends[0], -0.17), (gate + 0.3, -0.17), (gate + 1.3, -1.1), (3.1, -1.1), (4.05, -0.17), (ends[1], -0.17)], 0.5)
+    RED, BLUE, INK = "#f2361c", "#1a56ea", "#141518"
+    for way, colour in ((red, RED), (blue, BLUE)):
+        tube(way, 0.155, material("line", colour, 0.22, coat=1)).location.z = 0.1
+    red, blue = Way(red), Way(blue)
+    white = material("white", "#ffffff", 0.3, coat=0.6)
+    ink = material("ink", INK, 0.35, coat=0.4)
+    say = material("say", INK, 0.6)
+    for x in ends:
+        block((0.44, 0.96, 0.34), 0.16, ink, (x, 0, 0.17))
+        block((0.25, 0.77, 0.36), 0.11, white, (x, 0, 0.18))
+    words("Ask", 0.42, say, (ends[0], -0.95, 0.004), align="CENTER")
+    words("Answer", 0.42, say, (ends[1] - 0.1, -0.95, 0.004), align="CENTER")
+    # the supervisor: a gate over both lines, with a light for each
+    for y in (-0.62, 0.62):
+        block((0.3, 0.26, 1.0), 0.1, ink, (gate, y, 0.5))
+    block((0.34, 1.5, 0.34), 0.14, ink, (gate, 0, 1.1))
+    signs = []
+    for y, hue in ((0.3, RED), (-0.3, BLUE)):
+        m = material("sign", hue, 0.25, glow=0)
+        ball(0.125, m, (gate - 0.02, y, 1.24), seg=48)
+        signs.append((m, linear(hue)))
+    words("Supervisor", 0.42, say, (gate, -1.3, 0.004), align="CENTER")
+
+    # its stops, each with its tool
+    stops = (-0.75, 0.95, 2.65)
+    tools, lamps = [], []
+    for x, name in zip(stops, ("Search", "Read", "Write")):
+        rod(0.27, 0.1, ink, (x, -1.1, 0.235), round_=0.04)
+        m = material("stop", "#ffffff", 0.3)
+        rod(0.185, 0.12, m, (x, -1.1, 0.24), round_=0.03)
+        lamps.append(m)
+        words(name, 0.42, say, (x, -2.62, 0.004), align="CENTER")
+        g = empty("tool")
+        g.location = (x, -1.95, 0)
+        tools.append(g)
+    yellow = material("yellow", "#ffc21a", 0.3, coat=0.8)
+    sky_blue = material("glass", "#bfe0ff", 0.06, coat=1)
+    search, read, write = tools
+    ring = [(0.19 * math.cos(a), 0, 0.5 + 0.19 * math.sin(a)) for a in (TAU * i / 48 for i in range(48))]
+    tube(ring, 0.045, ink, True, search)
+    glass = rod(0.17, 0.03, sky_blue, (0, 0, 0.5), search, 0.01)
+    glass.rotation_euler.x = math.pi / 2
+    tube([(-0.13, 0, 0.35), (-0.3, 0, 0.1)], 0.06, yellow, False, search)
+    for s in (-1, 1):
+        for w, d, h, m, z in ((0.34, 0.44, 0.05, material("cover", BLUE, 0.35, coat=0.5), 0.17), (0.3, 0.39, 0.07, white, 0.215)):
+            p = block((w, h, d), 0.02, m, (s * w * 0.5, -(z - 0.17), 0.3), read, 5)
+            p.rotation_euler = (-0.35, 0, s * 0.35)
+    pen = empty("pencil", write)
+    rod(0.07, 0.46, yellow, (0, 0, 0.42), pen, 0.012, 6)
+    rod(0.072, 0.09, material("rubber", "#ff7f9a", 0.6), (0, 0, 0.69), pen, 0.02, 24)
+    lathe([(0.0, 0.03), (0.022, 0.08)], ink, parent=pen, seg=24)
+    lathe([(0.022, 0.08), (0.07, 0.19)], material("wood", "#f3d9ae", 0.6), parent=pen, seg=24)
+    pen.rotation_euler = (-0.25, 0.4, 0)
+
+    def train(hue, n):
+        cars = []
+        band = material("band", hue, 0.3, coat=0.6)
+        for i in range(n):
+            g = empty("train")
+            block((0.52, 0.36, 0.34), 0.14, white, (0, 0, 0.46), g, 10)
+            block((0.36, 0.368, 0.11), 0.045, ink, (0, 0, 0.52), g, 6)
+            block((0.47, 0.366, 0.05), 0.02, band, (0, 0, 0.38), g, 4)
+            cars.append(g)
+        return cars
+
+    # the board: what was asked, and where it is
+    board = empty("board")
+    board.location = (1.5, 2.35, 0)
+    board.rotation_euler.x = math.radians(68)
+    block((6.5, 2.36, 0.24), 0.11, ink, (0, 1.3, -0.16), board)
+    for x in (-2.4, 2.4):
+        block((0.2, 0.5, 0.14), 0.05, ink, (x, 0.1, -0.2), board)
+    row = material("row", "#26282e", 0.55)
+    pale = material("pale", "#ffffff", 0.5, glow=0.75)
+    lit = material("lit", "#ffc21a", 0.5, glow=1.3)
+    dim = material("dim", "#8d929c", 0.5, glow=0.35)
+    hard = (("Asked", 0), ("Local", 0), ("Searching", 0), ("Reading", 0), ("Writing", 0), ("Answered", 1))
+    easy = (("Asked", 0), ("Express", 0), ("Answered", 1))
+    asked = (("How much does it weigh?", RED, easy), ("What do buyers dislike?", BLUE, hard), ("Is it waterproof?", RED, easy))
+    flaps = []
+    for i, (q, hue, says) in enumerate(asked):
+        y = 2.0 - i * 0.7
+        block((6.14, 0.6, 0.05), 0.02, row, (0, y, -0.03), board, 4)
+        rod(0.19, 0.04, material("badge", hue, 0.35, glow=0.4), (-2.76, y, 0.0), board, 0.01)
+        words("L" if hue == BLUE else "E", 0.29, pale, (-2.76, y - 0.1, 0.022), board, "CENTER")
+        words(q, 0.34, pale, (-2.42, y - 0.115, 0.005), board)
+        g = empty("flap", board)
+        g.location = (2.92, y, 0.005)
+        flaps.append((g, [words(s, 0.34, dim if done else lit, (0, -0.115, 0), g, "RIGHT") for s, done in says]))
+
+    # a tick that jumps up at the answer, and a question mark at the start
+    def bubble(x, text, hue):
+        g = empty("bubble")
+        g.location = (x, 0.1, 0.42)
+        face = empty("face", g)
+        face.location = (0, 0, 0.62)
+        face.rotation_euler.x = math.radians(58)
+        rod(0.4, 0.16, material("bubble", hue, 0.3, coat=0.8), (0, 0, 0), face, 0.07)
+        if text:
+            words(text, 0.56, pale, (0, -0.2, 0.09), face, "CENTER", 0.02)
+        else:
+            tube(rounded([(-0.17, 0.0, 0.1), (-0.05, -0.13, 0.1), (0.19, 0.15, 0.1)], 0.02), 0.045, pale, False, face)
+        return g
+
+    ask, answer = bubble(ends[0], "?", INK), bubble(ends[1], "", "#17b26a")
+
+    gap = 0.56
+    go = gate - ends[0] - 0.35
+    far = red.long + gap * 1.2
+    stop = [blue.near((x, -1.1)) + gap for x in stops]
+    end = blue.long + gap * 2.2
+    # when each one leaves, and its journey: seconds since then, how far its first car is, what the board says
+    fast = ((0.3, 0), (1.1, go), (1.45, go), (3.1, far))
+    slow = ((0.3, 0), (1.1, go), (1.45, go), (2.6, stop[0]), (3.3, stop[0]), (4.1, stop[1]), (4.8, stop[1]), (5.6, stop[2]), (6.3, stop[2]), (7.6, end))
+    fast_says, slow_says = (0, 1.3, 2.7), (0, 1.3, 2.3, 3.8, 5.3, 7.1)
+    SECONDS = 10
+    plan = ((0.0, red, fast, fast_says, train(RED, 2), 0), (1.9, blue, slow, slow_says, train(BLUE, 3), 1), (5.1, red, fast, fast_says, train(RED, 2), 0))
+    look = camera((-1.3, -10.6, 8.6), (0.0, 0.32, 0.3), 45, (0.9, -0.9, 0.3), 1.4)
+
+    def pop(t, long=0.9):
+        """Jumps up, a little too far, and goes."""
+        if t < 0 or t > long:
+            return 0
+        a = clamp(t / 0.28)
+        return (1 + 2.2 * (a - 1) ** 3 + 1.2 * (a - 1) ** 2) * (1 - ease((t - long + 0.2) / 0.2))
+
+    def pose(u):
+        now = u * SECONDS
+        up = done = 0
+        glow = [0, 0]
+        for (left, way, ride, says, cars, line), (flap, texts) in zip(plan, flaps):
+            t = (now - left) % SECONDS
+            i = max([k for k, (s, _) in enumerate(ride) if s <= t], default=0)
+            (s0, d0), (s1, d1) = ride[i], ride[min(i + 1, len(ride) - 1)]
+            k = clamp((t - s0) / (s1 - s0)) if s1 > s0 else 0
+            d = mix(d0, d1, ease(k))
+            for c, g in enumerate(cars):
+                s = d - c * gap
+                p, _ = way.go(clamp(s, 0, way.long))
+                g.location = (p.x, p.y, 0)
+                g.rotation_euler.z = way.turned(clamp(s, 0.21, way.long - 0.21), 0.2)
+                size = ease((s - 0.02) / 0.4) * ease((way.long - s) / 0.4)
+                g.scale = (size,) * 3
+                for o in g.children:
+                    o.hide_render = size <= 0.001
+            up = max(up, pop(t))
+            done = max(done, pop(t - says[-1], 1.3))
+            glow[line] = max(glow[line], ease((t - 1.15) / 0.2) * (1 - ease((t - 2.2) / 0.5)))
+            # its flap turns over
+            j = max(k for k, s in enumerate(says) if s <= t)
+            turn = clamp((t - says[j]) / 0.3)
+            shown = j if turn > 0.5 else (j - 1) % len(says)
+            flap.rotation_euler.x = math.pi * (0.5 - abs(turn - 0.5)) * (1 if turn < 0.5 else -1)
+            for k, o in enumerate(texts):
+                o.hide_render = k != shown
+        for g, size in ((ask, up), (answer, done)):
+            g.scale = (size,) * 3
+            for o in g.children_recursive:
+                o.hide_render = size <= 0.001
+        for (m, hue), on in zip(signs, glow):
+            tint(m, blend([c * 0.3 for c in hue], hue, on), 5 * on)
+        t = (now - plan[1][0]) % SECONDS
+        for k, (m, g) in enumerate(zip(lamps, tools)):
+            since = t - slow[3 + 2 * k][0] + 0.25
+            on = ease(since / 0.2) * (1 - ease((since - 0.95) / 0.25))
+            tint(m, blend((1, 1, 1), linear("#ffc21a"), on), 1.6 * on)
+            hop = clamp(since / 0.95)
+            g.location.z = 0.3 * abs(math.sin(TAU * hop)) * (1 - hop * 0.5)
+            g.rotation_euler.z = 0.35 * math.sin(TAU * hop) * on
+            g.scale = (1 + 0.22 * on,) * 3
+        s = math.sin(TAU * u)
+        look((-1.3 + 0.18 * s, -10.6, 8.6))
+
+    return pose
+
+
+# The steering patent: a racing wheel that a motor turns with a belt. Two hands take it, the belt winds itself
+# back into the motor, and the colours turn over. Then they let go.
+def steering():
+    sky_light = studio(warm="#fffdf8", key=900, fill=420, world="#fff6dc", sky_=1.0)
+    SUN, INK = linear("#ffc400"), linear("#15120a")
+    ground = material("ground", "#ffc400", 0.75)
+    floor(ground)
+    dark = material("dark", "#15120a", 0.32, coat=0.5)
+    grip = material("grip", "#15120a", 0.5)
+    white = material("white", "#ffffff", 0.35, coat=0.5)
+    screen = material("screen", "#ffc400", 0.3, glow=0.25)
+    road = material("road", "#15120a", 0.5)
+    hole = material("hole", "#ffc400", 0.5)
+
+    rig = empty("rig")
+    rig.location = (0, 0, 2.25)
+    rig.rotation_euler.x = math.radians(56)
+    wheel = empty("wheel", rig)
+    wheel.location.z = 0.45
+    # round, with a flat bottom like a racing wheel
+    R = 1.84
+    flat = lambda y: math.log(math.exp(9 * y) + math.exp(9 * -1.42)) / 9
+    outline = [(R * math.cos(a), flat(R * math.sin(a)), 0) for a in (TAU * i / 160 for i in range(160))]
+    tube(outline, 0.185, grip, True, wheel, 12)
+    for s in (-1, 1):
+        arc = [(s * R * math.cos(a), R * math.sin(a), 0) for a in (mix(-0.24, 0.24, i / 24) for i in range(25))]
+        tube(arc, 0.196, white, False, wheel, 12)
+        tube([(s * 0.7, 0, -0.05), (s * (R - 0.1), 0, 0)], 0.12, dark, False, wheel)
+        tube([(s * 0.42, -0.4, -0.05), (s * 0.66, -1.36, 0)], 0.11, dark, False, wheel)
+    block((2.0, 1.2, 0.34), 0.16, dark, (0, 0, 0.05), wheel, 10)
+    block((0.86, 0.92, 0.05), 0.02, screen, (0.44, 0, 0.215), wheel, 5)
+    number = words("0°", 0.42, screen, (-0.47, -0.14, 0.225), wheel, "CENTER", 0.01)
+    way = add(bpy.data.meshes.new("road"), "road", road, wheel)
+    line = [add(bpy.data.meshes.new("line"), "line", screen, wheel) for _ in range(5)]
+    racer = block((0.11, 0.2, 0.05), 0.03, white, (0.44, -0.28, 0.27), wheel, 4)
+
+    # behind it: a pulley, the motor and its belt
+    big = empty("pulley", rig)
+    rod(1.0, 0.22, white, (0, 0, 0), big, 0.04, 128)
+    for i in range(6):
+        a = TAU * i / 6 + 0.5
+        rod(0.15, 0.24, hole, (0.76 * math.cos(a), 0.76 * math.sin(a), 0), big, 0.01, 40)
+    rod(0.24, 1.9, dark, (0, 0, -0.9), rig)
+    MX, MY, MR = 2.5, -1.35, 0.42
+    motor = empty("motor", rig)
+    motor.location = (MX, MY, 0)
+    block((1.0, 1.0, 0.9), 0.14, dark, (0, 0, -0.62), motor)
+    small = empty("small", motor)
+    rod(MR - 0.03, 0.24, white, (0, 0, 0), small, 0.03)
+    for i in range(3):
+        a = TAU * i / 3
+        rod(0.08, 0.26, hole, (0.22 * math.cos(a), 0.22 * math.sin(a), 0), small, 0.01, 24)
+    belt = add(bpy.data.meshes.new("belt"), "belt", grip, rig)
+    N = 220
+    TEETH = 64
+    teeth = [block((0.035, 0.05, 0.2), 0.008, white, parent=rig, seg=2) for _ in range(TEETH)]
+
+    # a light for every step to the left or the right
+    lamps = []
+    for i in range(-7, 8):
+        m = material("lamp", "#ffffff", 0.3)
+        a = math.pi / 2 - i * 0.115
+        ball(0.075, m, (2.36 * math.cos(a), 2.36 * math.sin(a), 0.45), rig, 32)
+        lamps.append((i, m))
+
+    # two gloves. Each holds the rim at its side: a palm outside, a thumb on the front, fingers around the back
+    suede = material("glove", "#ffffff", 0.55, sheen=0.3)
+    cuff = material("cuff", "#f2361c", 0.45, coat=0.3)
+    hands = []
+    for s in (-1, 1):
+        g = empty("hand", wheel)
+        palm = ball(0.3, suede, (s * 0.27, -0.06, 0.2), g, 64)
+        palm.scale = (0.92, 1.3, 0.86)
+        for k in range(4):
+            y = 0.3 - k * 0.19
+            turn = [(s * (0.33 * math.cos(a)), y, 0.33 * math.sin(a)) for a in (mix(1.15, -2.3, i / 20) for i in range(21))]
+            tube(turn, 0.105, suede, False, g, 10)
+            for q in (turn[0], turn[-1]):
+                ball(0.105, suede, q, g, 32)
+        thumb = [(s * 0.2, -0.22, 0.34), (s * 0.02, -0.02, 0.37), (-s * 0.05, 0.24, 0.3)]
+        tube(rounded(thumb, 0.2), 0.105, suede, False, g, 10)
+        for q in (thumb[0], thumb[-1]):
+            ball(0.105, suede, q, g, 32)
+        wrist = empty("wrist", g)
+        wrist.location = (s * 0.4, -0.42, 0.3)
+        wrist.rotation_euler = (math.radians(62), 0, s * math.radians(38))
+        rod(0.25, 0.3, suede, (0, 0, 0.02), wrist, 0.05)
+        rod(0.29, 0.2, cuff, (0, 0, 0.24), wrist, 0.06)
+        hands.append((s, g))
+
+    look = camera((-1.9, -9.6, 7.0), (-0.15, -0.1, 2.0), 43, (0.1, -0.7, 2.5), 1.6)
+
+    def loop(x0, y0, r0):
+        """The belt around the wheel's pulley and the motor's, as N points."""
+        to = math.atan2(MY - y0, MX - x0)
+        far = max(1e-4, math.hypot(MX - x0, MY - y0))
+        lean = math.acos(clamp((r0 - MR) / far, -1, 1))
+        p, q = to + lean, to - lean
+        a = [(x0 + r0 * math.cos(t), y0 + r0 * math.sin(t)) for t in (mix(p, q + TAU, i / 60) for i in range(61))]
+        b = [(MX + MR * math.cos(t), MY + MR * math.sin(t)) for t in (mix(q, p, i / 40) for i in range(41))]
+        return Way([*a, *b], True)
+
+    def pose(u):
+        # who has the wheel: the motor, then you
+        mine = ease((u - 0.47) / 0.07) * (1 - ease((u - 0.91) / 0.07))
+        near = ease((u - 0.38) / 0.12) * (1 - ease((u - 0.93) / 0.07))
+        a = 0.5 * math.sin(TAU * 2 * u) + 0.24 * math.sin(TAU * 3 * u + 0.6) - 0.24 * math.sin(0.6)
+        wheel.rotation_euler.z = a
+        big.rotation_euler.z = a
+        held = clamp(u, 0, 0.47)
+        m = a if u < 0.47 or u > 0.98 else 0.5 * math.sin(TAU * 2 * held) + 0.24 * math.sin(TAU * 3 * held + 0.6) - 0.24 * math.sin(0.6)
+        m = mix(m, a, ease((u - 0.91) / 0.07)) if u > 0.9 else m
+        small.rotation_euler.z = m * 2.4
+        number.data.body = f"{round(-math.degrees(a))}°"
+
+        # the belt winds into the motor
+        k = mine
+        way_ = loop(mix(0, MX - 0.02, k), mix(0, MY + 0.02, k), mix(1.03, MR + 0.012, k))
+        pts = [way_.go(way_.long * i / N)[0] for i in range(N)]
+        v, f = [], []
+        for i, p in enumerate(pts):
+            n = (pts[(i + 1) % N] - pts[i - 1]).normalized()
+            out = Vector((n.y, -n.x, 0)) * 0.05
+            v += [(p.x, p.y, -0.1), (p.x + out.x, p.y + out.y, -0.1), (p.x + out.x, p.y + out.y, 0.1), (p.x, p.y, 0.1)]
+        if len(belt.data.vertices) == len(v):
+            belt.data.vertices.foreach_set("co", [c for p in v for c in p])
+        else:
+            for i in range(N):
+                j = (i + 1) % N
+                f += [(4 * i + e, 4 * i + (e + 1) % 4, 4 * j + (e + 1) % 4, 4 * j + e) for e in range(4)]
+            belt.data.from_pydata(v, [], f)
+        belt.data.update()
+        for i, o in enumerate(teeth):
+            p, n = way_.go((way_.long * i / TEETH + m * 1.03) % way_.long)
+            o.location = (p.x + n.y * 0.045, p.y - n.x * 0.045, 0)
+            o.rotation_euler.z = math.atan2(n.y, n.x)
+            o.scale = (1 - ease(k * 1.4),) * 3
+
+        # the colours turn over
+        back, front = blend(SUN, INK, mine), blend(INK, SUN, mine)
+        for o in (ground, hole):
+            socket(o, "Base Color").default_value = (*back, 1)
+        sky_light.inputs[0].default_value = (*blend(linear("#fff6dc"), linear("#5a5036"), mine), 1)
+        for o in (dark, grip):
+            socket(o, "Base Color").default_value = (*front, 1)
+        tint(screen, blend(SUN, INK, mine), 0.25 * (1 - mine))
+        socket(road, "Base Color").default_value = (*blend(INK, SUN, mine), 1)
+        for i, o in lamps:
+            d = clamp(-a * 9 - i + 1) if i > 0 else clamp(a * 9 + i + 1) if i < 0 else 1
+            tint(o, blend(blend(back, front, 0.22), (1, 1, 1), d), 2.4 * d)
+
+        # the road on its screen bends the way it steers
+        y = [-0.43 + 0.86 * i / 24 for i in range(25)]
+        bend = lambda t: 0.44 - 0.3 * a * ((t + 0.43) / 0.86) ** 2 * 0.62
+        for o, w, ys, z in ((way, 0.17, y, 0.246), *((l, 0.012, [clamp(-0.43 + ((i + (u * 14) % 1) / 5) * 0.86 + e * 0.02, -0.43, 0.43) for e in range(5)], 0.25) for i, l in enumerate(line))):
+            lay(o, [(bend(t) - w, t, z) for t in ys], [(bend(t) + w, t, z) for t in ys])
+        racer.rotation_euler.z = a * 0.3
+
+        for s, g in hands:
+            off = 1 - near
+            g.location = (s * (R + 1.5 * off), 0.04 - 2.1 * off, 1.5 * off)
+            g.rotation_euler = (0.5 * off, 0, -s * 0.5 * off)
+            g.scale = (ease(near * 3),) * 3
+            for o in g.children_recursive:
+                o.hide_render = near <= 0.001
+        s = math.sin(TAU * u)
+        look((-1.9 + 0.16 * s, -9.6, 7.0))
 
     return pose
 
@@ -554,6 +918,6 @@ def atv():
     return pose
 
 
-SETS = {"haee": haee, "cricket": cricket, "noise": noise, "lane": lane, "cnn-sim": simulator, "m5": home, "atv": atv}
+SETS = {"haee": haee, "cricket": cricket, "noise": noise, "lane": lane, "cnn-sim": simulator, "m5": home, "atv": atv, "subway": subway, "steering": steering}
 # how far each picture is moved right and up (negative), so that what happens is clear of the fade
-SHIFT = {"haee": (-0.05, -0.03), "cricket": (-0.06, -0.06), "noise": (0, 0), "lane": (-0.07, -0.11), "cnn-sim": (-0.1, -0.06), "m5": (-0.06, -0.11), "atv": (-0.05, -0.06)}
+SHIFT = {"haee": (-0.05, -0.03), "cricket": (-0.09, -0.09), "noise": (0, 0), "lane": (-0.07, -0.11), "cnn-sim": (-0.1, -0.06), "m5": (-0.06, -0.11), "atv": (-0.05, -0.06), "subway": (0, 0), "steering": (0, 0)}

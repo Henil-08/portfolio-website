@@ -30,7 +30,7 @@ Only agents read this code. Keep it small, keep one place for each thing, and ke
 | `lib/schema.ts`, `lib/markdown.ts` | The site for machines: structured data on every page, and /index.md, which "/" answers with when asked for text/markdown. Both built from content/. lib/site.ts makes full addresses |
 | `lib/citations.ts`, `lib/scholar.ts` | Citations from my Google Scholar page, once a day. When Scholar says no, content/scholar.json, which `node scripts/scholar.mjs` saves again |
 | `lib/places.ts` | Every address in the nav and buttons |
-| `scripts/` | shoot.mjs (screenshots), journal.mjs, ask-eval.mjs (checks Ask me's answers), scholar.mjs (saves my citations). `films/`: the 3D films of the papers, made in Blender. studio.py is the light, the materials and the car; sets.py is one function per film; film.py renders (`only=0.3` for a still); encode.sh writes public/research/ |
+| `scripts/` | shoot.mjs (screenshots), journal.mjs, ask-eval.mjs (checks Ask me's answers), scholar.mjs (saves my citations). `films/`: the 3D films of the papers and the patents, made in Blender. studio.py is the light, the materials and the car; sets.py is one function per film; film.py renders (`only=0.3` for a still); encode.sh writes public/research/ |
 
 Rules the code depends on:
 - One `createMetal` per page, one pair of drops, one `M.sheet`. Positions are page coordinates (`getBoundingClientRect` plus `M.sy`).
@@ -43,7 +43,7 @@ Recipes:
 - **A section on the home page:** component in its own folder, `id` on its `<section>`, add it to app/page.tsx and to `sections` there, its address in lib/places.ts. If it moves metal, export a `More` (type in scene.ts) and add it to the list in Stage.tsx. Return null when it isn't the one on screen or its `.btn` is hovered.
 - **A page of its own:** copy app/experience/page.tsx. Start with `<Back to="/#section">`, give it an absolute title and a graph in lib/schema.ts, add it to app/sitemap.ts.
 - **A shape:** a private-use character and a drawing in shapes.ts, in ems around its middle, standing 0.36 under it. No bar thinner than 0.045.
-- **A film:** a function in scripts/films/sets.py that builds its set and returns pose(u), the same at 0 and 1. Look at stills first, then a small preview (`frames=72 size=320x240 samples=8`), then render (5 minutes each), look at every 15th picture (a long render once left one object black; those pictures rendered again were right) and encode.sh. Nothing flat or hand-drawn: he threw that out.
+- **A film:** a function in scripts/films/sets.py that builds its set and returns pose(u), the same at 0 and 1. Look at stills first, then a small preview (`frames=72 size=320x240 samples=8`), then render, one film at a time (5 to 10 minutes each; two at once take far longer), look at every 15th picture and encode.sh. Nothing flat or hand-drawn: he threw that out.
 - **Something the owner has to pick:** a page per option under app/options/, deleted once he has picked. It never goes on the live page first. "Design it" counts as something he has to pick.
 
 Before every commit: `npx tsc --noEmit; npx eslint app components lib content`. After adding or removing a page, `npx next typegen` first. For unused code: `npx knip`.
