@@ -1,0 +1,7 @@
+.ask {
+  padding-right: 7px;
+}
+/* room for the two drops, or they run into the key's mercury */
+.ask .d {
+  margin-right: 16px;
+}

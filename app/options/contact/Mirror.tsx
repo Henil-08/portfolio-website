@@ -6,17 +6,18 @@
 import { useEffect, useRef, useState } from "react";
 import Logos from "@/components/home/Logos";
 import type { More } from "@/components/home/scene";
+import { returnKey } from "@/components/metal/key";
 import { rig, twoDrops } from "@/components/metal/rig";
 import { Spare } from "@/components/metal/Spare";
 import Loose from "@/components/site/Loose";
 import { profile } from "@/content/profile";
-import { smooth } from "@/lib/math";
-import Call, { type Kind } from "./Call";
+import { mix, smooth } from "@/lib/math";
+import Call from "./Call";
 import Write from "./Write";
 
 const NO_HOLES = new Float32Array(48);
 
-export default function Mirror({ call }: { call: Kind }) {
+export default function Mirror() {
   const [open, setOpen] = useState<"" | "call" | "write">("");
   const [copied, setCopied] = useState(false);
   const from = useRef<HTMLButtonElement | null>(null);
@@ -64,7 +65,7 @@ export default function Mirror({ call }: { call: Kind }) {
           </h2>
           {open ? (
             <div className="mr-in" key={open} role="dialog" aria-label={open === "call" ? "Book a call" : "Write to me"}>
-              {open === "call" ? <Call kind={call} /> : <Write />}
+              {open === "call" ? <Call /> : <Write />}
               <div className="mr-out">
                 <button className="pill" type="button" onClick={() => setOpen(open === "call" ? "write" : "call")}>
                   {open === "call" ? "Write instead" : "Book a call instead"}
@@ -118,6 +119,9 @@ const mirror: More = (M) => {
     const b = (e.target as Element).closest(".mr-foot .btn")?.getBoundingClientRect();
     if (b) Object.assign(press, { x: b.left + b.width / 2, y: b.top + b.height / 2 });
   });
+  // a bay of mercury comes into the corner of the form, to hold the return key
+  const keyOf = returnKey(M);
+  const bay = { x: 0, y: 0, in: 0, v: 0 };
   let glide: number | null = null;
   return (dt, t) => {
     const b = all.getBoundingClientRect();
@@ -146,6 +150,13 @@ const mirror: More = (M) => {
       v[k] += ((to[k] - cut[k]) * (r ? 150 : 230) - v[k] * (r ? 19 : 28)) * step;
       cut[k] += v[k] * step;
     }
+    const sends = inside?.querySelector(".key");
+    const k = sends?.getBoundingClientRect();
+    if (k) Object.assign(bay, { x: k.left - 26, y: k.top - 22 });
+    bay.v += ((+!!k - bay.in) * 170 - bay.v * 21) * step;
+    bay.in = M.still ? +!!k : bay.in + bay.v * step;
+    const [right, bottom] = [cut.x + cut.w, cut.y + cut.h];
+    const [left, above] = [mix(right + 60, bay.x, bay.in), mix(bottom + 60, bay.y, bay.in)];
     const half = (H + 260 - top) / 2;
     M.sheet = {
       x: W / 2,
@@ -153,12 +164,13 @@ const mirror: More = (M) => {
       r: 9999,
       box: [W / 2, top + half, W / 2 + 220, half - 60],
       cut: cut.w > 2 && cut.h > 2 ? [cut.x, cut.y, cut.w, cut.h] : undefined,
+      pool: bay.in > 0.02 && cut.w > 2 ? [(left + right + 80) / 2, (above + bottom + 80) / 2, (right + 80 - left) / 2, (bottom + 80 - above) / 2] : undefined,
       holes: NO_HOLES,
       er: 0,
       t,
       emb: 0,
       dk: smooth(0.25, 0.95, glide),
-      key: null,
+      key: keyOf(sends, dt),
       bar: null,
     };
     const spot = inside?.querySelector<HTMLElement>("[data-drops]");

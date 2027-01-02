@@ -4,6 +4,7 @@
 // (app/api/message), or opens in the visitor's own mail app when that can't be.
 import { useRef, useState } from "react";
 import Loose from "@/components/site/Loose";
+import Return from "@/components/site/Return";
 import { profile } from "@/content/profile";
 
 const TOPICS = [
@@ -86,9 +87,7 @@ export default function Write() {
       <div className="wr-foot">
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email, so I can answer" aria-label="Your email" autoComplete="email" required maxLength={200} />
         <p role="alert">{error}</p>
-        <button className="btn" type="submit" disabled={state === "sending"}>
-          Send
-        </button>
+        <Return busy={state === "sending"}>Send</Return>
       </div>
       <input className="sr" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={(e) => setWebsite(e.target.value)} />
     </form>

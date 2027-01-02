@@ -266,7 +266,7 @@
   height: 52px;
   flex: none;
 }
-.ask button {
+.ask button:not(.key) {
   height: 52px;
   padding: 0 24px;
   border-radius: 26px;
@@ -425,7 +425,7 @@
   .ask .d {
     width: 70px;
   }
-  .ask button {
+  .ask button:not(.key) {
     height: 46px;
   }
   .ask textarea {

@@ -1,13 +1,11 @@
 "use client";
 
-// Booking a call, in the opening in the mirror. Two ways to ask for the same four things: I, a sentence that
-// fills itself in as you answer, and J, a month with its times beside it. An element with [data-drops] is where
-// the two drops go (Mirror.tsx).
+// Booking a call, in the opening in the mirror: a sentence that fills itself in as you answer. An element with
+// [data-drops] is where the two drops go (Mirror.tsx).
 import { useState } from "react";
 import Loose from "@/components/site/Loose";
+import Return from "@/components/site/Return";
 import { book, type Booked, clock, dayKey, dayOf, longDay, place, plus, say, type Times, useTimes, type Who, zone } from "./times";
-
-export type Kind = "sentence" | "month";
 
 /** What's picked so far, and what happens when it's sent. */
 function useCall() {
@@ -85,9 +83,7 @@ function Hours({ c, free }: { c: State; free: string[] }) {
   );
 }
 
-// ---- I, the sentence
-
-function Sentence() {
+export default function Call() {
   const c = useCall();
   const [weeks, setWeeks] = useState(0);
   const [today] = useState(() => new Date());
@@ -178,122 +174,11 @@ function Sentence() {
         ) : step === "time" ? (
           <span>Times are for {place(zone())}.</span>
         ) : (
-          <button className="btn" type="submit" disabled={c.state === "sending"}>
-            Book it
-          </button>
+          <Return busy={c.state === "sending"}>Book it</Return>
         )}
       </div>
       <Trap c={c} />
       <Sample times={times} />
     </form>
   );
-}
-
-// ---- J, the month
-
-function Month() {
-  const c = useCall();
-  const [today] = useState(() => new Date());
-  const [ahead, setAhead] = useState(0);
-  const first = new Date(today.getFullYear(), today.getMonth() + ahead, 1, 12);
-  const last = new Date(first.getFullYear(), first.getMonth() + 1, 0, 12);
-  const { times, error, waiting, again } = useTimes(dayKey(ahead ? first : today), dayKey(last));
-  if (typeof c.state === "object") return <Done c={c} out={c.state} />;
-  const free = (k: string) => times?.days[k]?.length ?? 0;
-  const turn = (by: number) => {
-    setAhead(ahead + by);
-    c.pickDay(null);
-  };
-  return (
-    <form
-      className="cl cm"
-      onSubmit={(e) => {
-        e.preventDefault();
-        c.send(again);
-      }}
-    >
-      <div className="cm-what">
-        <h3>
-          <Loose text={`${times?.minutes ?? 30} minutes`} />
-        </h3>
-        <p>{c.day ? longDay(c.day) : "Pick a day."}</p>
-        {c.start ? (
-          <p>
-            {clock(c.start)}, {place(zone())} time
-          </p>
-        ) : c.day ? (
-          <p>Now a time. They&apos;re for {place(zone())}.</p>
-        ) : null}
-        {waiting || c.state === "sending" ? <i data-drops="wait" /> : <i data-drops="pair" />}
-      </div>
-      {c.start ? (
-        <div className="cm-who">
-          <input value={c.who.name} onChange={c.set("name")} placeholder="Your name" aria-label="Your name" autoComplete="name" required autoFocus maxLength={100} />
-          <input type="email" value={c.who.email} onChange={c.set("email")} placeholder="Your email, for the invite" aria-label="Your email" autoComplete="email" required maxLength={200} />
-          <textarea value={c.who.note} onChange={c.set("note")} placeholder="What should we talk about? You can leave this out." aria-label="What should we talk about?" maxLength={1000} />
-          <div>
-            <button type="button" className="pill" onClick={() => c.pickStart(null)}>
-              Another time
-            </button>
-            <button className="btn" type="submit" disabled={c.state === "sending"}>
-              Book it
-            </button>
-          </div>
-        </div>
-      ) : (
-        <>
-          <div className="cm-month" aria-busy={waiting}>
-            <div className="cm-top">
-              <b>{say(first, { month: "long", year: "numeric" })}</b>
-              <button type="button" className="pill" onClick={() => turn(-1)} disabled={!ahead} aria-label="The month before">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M15 5l-7 7 7 7" />
-                </svg>
-              </button>
-              <button type="button" className="pill" onClick={() => turn(1)} disabled={ahead > 3} aria-label="The next month">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-            <div className="cm-days" role="group" aria-label="Days">
-              {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
-                <span key={i} aria-hidden="true">
-                  {d}
-                </span>
-              ))}
-              {Array.from({ length: last.getDate() }, (_, i) => {
-                const k = dayKey(plus(first, i));
-                return (
-                  <button
-                    key={k}
-                    type="button"
-                    disabled={!free(k)}
-                    aria-pressed={k === c.day}
-                    aria-label={longDay(k)}
-                    style={i ? undefined : { gridColumnStart: first.getDay() + 1 }}
-                    onClick={() => c.pickDay(k)}
-                  >
-                    {i + 1}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-          <div className="cm-hours">{error ? <p className="cl-soft">{error}</p> : c.day ? <Hours key={c.day} c={c} free={times?.days[c.day] ?? []} /> : null}</div>
-        </>
-      )}
-      {c.error ? (
-        <p className="cm-error" role="alert">
-          {c.error}
-        </p>
-      ) : null}
-      <Trap c={c} />
-      <Sample times={times} />
-    </form>
-  );
-}
-
-export default function Call({ kind }: { kind: Kind }) {
-  return kind === "sentence" ? <Sentence /> : <Month />;
 }
