@@ -1,8 +1,8 @@
 "use client";
 
 // The research page: a wall of papers in boxes of one size, the name of each field taking a box of its own,
-// and the patents at the end, two in a row in the same boxes. Every paper has its shape in metal and a film of
-// its own; every patent has a drawing you can play with (patents/).
+// and the patents at the end, two in a row in the same boxes. Every paper has its shape in metal, and every
+// paper and patent a film of its own.
 import { useEffect, useState } from "react";
 import { drawAgain, rig, twoDrops } from "@/components/metal/rig";
 import { Spare } from "@/components/metal/Spare";
@@ -12,11 +12,12 @@ import type { Work } from "@/components/research/works";
 import Loose from "@/components/site/Loose";
 import type { Citations } from "@/lib/scholar";
 import Film from "./Film";
-import { HaeePatent, SteerPatent } from "./patents/Panels";
+import Patent from "./Patent";
 import Top, { PARTS, years } from "./Top";
 import "./page.css";
 
-const listed = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
+/** Initials stay on one line with the name after them. */
+const listed = (names: string[]) => [names.slice(0, -1).join(", "), names[names.length - 1]].filter(Boolean).join(" and ").replace(/\. (?=[A-Z])/g, ".\u00a0");
 
 export default function Research({ works, cites, scholar }: { works: Work[]; cites: Citations; scholar: string }) {
   const [at, setAt] = useState(works[0].id);
@@ -48,7 +49,6 @@ export default function Research({ works, cites, scholar }: { works: Work[]; cit
     [],
   );
   const papers = works.filter((w) => w.id !== "solar");
-  const patented = works.filter((w) => w.patent);
   return (
     <section className="rp">
       <Spare shapes={works.map((w) => w.shape).join("")} />
@@ -90,11 +90,12 @@ export default function Research({ works, cites, scholar }: { works: Work[]; cit
         <h2>
           <Loose text="Patents" />
         </h2>
-        {patented.map((w) => {
-          const Patent = w.id === "solar" ? SteerPatent : HaeePatent;
-          // HAEE is on the wall too, so its patent has a name of its own here
-          return <Patent key={w.id} w={w} on={at === `${w.id} patent`} point={() => setAt(`${w.id} patent`)} />;
-        })}
+        {works
+          .filter((w) => w.patent)
+          .map((w) => (
+            // HAEE is on the wall too, so its patent has a name of its own here
+            <Patent key={w.id} w={w} on={at === `${w.id} patent`} point={() => setAt(`${w.id} patent`)} />
+          ))}
       </div>
     </section>
   );

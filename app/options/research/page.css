@@ -143,12 +143,9 @@
   font-size: 128px;
 }
 /* a paper's film: in the corner, out of focus and then gone at its left and bottom */
-.film,
-.pn {
+.film {
   --left: linear-gradient(to right, transparent 3%, rgb(0 0 0 / 0.28) 16%, rgb(0 0 0 / 0.8) 30%, #000 42%);
   --under: linear-gradient(to top, transparent 6%, rgb(0 0 0 / 0.16) 17%, rgb(0 0 0 / 0.68) 29%, #000 41%);
-}
-.film {
   position: absolute;
   top: 0;
   right: 0;
@@ -191,9 +188,8 @@
   margin-top: auto;
   padding-top: 8px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: 16px;
   min-height: 50px;
 }
 .wl-end b {
@@ -211,13 +207,47 @@
 .pt article {
   container-type: inline-size;
 }
-.pt button {
-  border: 0;
-  cursor: pointer;
-}
 .pt h2 {
   grid-column: 1 / -1;
   margin-bottom: 16px;
+}
+/* a patent's film fills the top of its box */
+.pn {
+  position: relative;
+  align-self: stretch;
+  aspect-ratio: 1.6;
+  margin: -28px -30px 4px;
+}
+.pn .film {
+  --under: linear-gradient(to top, transparent, rgb(0 0 0 / 0.4) 7%, #000 17%);
+  width: 100%;
+  height: 100%;
+}
+.film-subway {
+  --left: linear-gradient(to right, rgb(0 0 0 / 0.3), #000 6%);
+}
+.film-steering {
+  --left: linear-gradient(to right, transparent 13%, rgb(0 0 0 / 0.14) 22%, rgb(0 0 0 / 0.75) 30%, #000 37%);
+}
+.pn .film i {
+  display: none;
+}
+.pt .pn-name {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  font-size: clamp(25px, 9.2cqw, 84px);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.036em;
+}
+/* one word to a line, with the full stop after the last */
+.film-steering + .pn-name {
+  width: min-content;
+}
+.pn-stop {
+  display: inline-block;
+  margin-left: 0.07em;
 }
 @media (max-width: 1080px) {
   .wl {

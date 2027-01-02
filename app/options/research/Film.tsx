@@ -1,10 +1,11 @@
 "use client";
 
-// The film in the top right corner of a paper's box (scripts/films/ makes them). It blurs and fades into
+// The film of a paper, in the top right corner of its box, or of a patent (scripts/films/ makes them). It blurs and fades into
 // the box at its left and bottom, loads when it's near, and only plays while you can see it.
 import { useEffect, useRef, useState } from "react";
 
-export default function Film({ id }: { id: string }) {
+/** `at` is told how far the film is, from 0 to 1, a few times a second. */
+export default function Film({ id, at }: { id: string; at?: (u: number) => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
   useEffect(() => {
@@ -20,8 +21,8 @@ export default function Film({ id }: { id: string }) {
     };
   }, [near]);
   return (
-    <div className="film" aria-hidden="true">
-      <video ref={ref} key={String(near)} poster={`/research/${id}.webp`} muted loop playsInline preload={near ? "auto" : "none"}>
+    <div className={`film film-${id}`} aria-hidden="true">
+      <video ref={ref} key={String(near)} poster={`/research/${id}.webp`} muted loop playsInline preload={near ? "auto" : "none"} onTimeUpdate={at && ((e) => at(e.currentTarget.currentTime / e.currentTarget.duration))}>
         {near ? (
           <>
             <source src={`/research/${id}.av1.mp4`} type='video/mp4; codecs="av01.0.05M.10"' />
