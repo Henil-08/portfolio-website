@@ -28,8 +28,9 @@ Only agents read this code. Keep it small, keep one place for each thing, and ke
 | `app/options/` | Only what the owner is choosing between now. Bar.tsx switches. Not in the nav or the sitemap |
 | `content/` | Every fact and word. Nothing is typed in a component if it's a fact. intro.ts and tools.ts wait for their sections |
 | `lib/schema.ts`, `lib/markdown.ts` | The site for machines: structured data on every page, and /index.md, which "/" answers with when asked for text/markdown. Both built from content/. lib/site.ts makes full addresses |
+| `lib/citations.ts`, `lib/scholar.ts` | Citations from my Google Scholar page, once a day. When Scholar says no, content/scholar.json, which `node scripts/scholar.mjs` saves again |
 | `lib/places.ts` | Every address in the nav and buttons |
-| `scripts/` | shoot.mjs (screenshots), journal.mjs, ask-eval.mjs (checks Ask me's answers) |
+| `scripts/` | shoot.mjs (screenshots), journal.mjs, ask-eval.mjs (checks Ask me's answers), scholar.mjs (saves my citations) |
 
 Rules the code depends on:
 - One `createMetal` per page, one pair of drops, one `M.sheet`. Positions are page coordinates (`getBoundingClientRect` plus `M.sy`).

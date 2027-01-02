@@ -1,0 +1,29 @@
+{
+  "total": 79,
+  "years": [
+    [
+      2023,
+      4
+    ],
+    [
+      2024,
+      22
+    ],
+    [
+      2025,
+      23
+    ],
+    [
+      2026,
+      28
+    ]
+  ],
+  "papers": {
+    "acomprehensivestudyonlanedetectingautonomouscarusingcomputervision": 71,
+    "comparativeanalysisofcnnmodelsforselfdrivingcarsinasimulatedenvironment": 4,
+    "enhancinghomeautomationasmartsystemwithm5stackandmultiplecontrolinterfaces": 2,
+    "anindepthstudyoflanedetectionforautonomouscarsusingcomputervisiontechniques": 2,
+    "acomparativeanalysisofvariousdeeplearningmodelsfornoisesuppression": 0,
+    "lowvoltagesystemsforelectricatvs": 0
+  }
+}
