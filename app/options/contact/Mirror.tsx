@@ -6,12 +6,11 @@
 import { useEffect, useRef, useState } from "react";
 import Logos from "@/components/home/Logos";
 import type { More } from "@/components/home/scene";
-import { returnKey } from "@/components/metal/key";
 import { rig, twoDrops } from "@/components/metal/rig";
 import { Spare } from "@/components/metal/Spare";
 import Loose from "@/components/site/Loose";
 import { profile } from "@/content/profile";
-import { mix, smooth } from "@/lib/math";
+import { smooth } from "@/lib/math";
 import Call from "./Call";
 import Write from "./Write";
 
@@ -31,11 +30,11 @@ export default function Mirror() {
     [],
   );
   useEffect(() => {
-    if (!open) return;
+    // closed: back to the button that opened it, once it's on the page again
+    if (!open) return from.current?.focus({ preventScroll: true });
     const esc = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setOpen("");
-      from.current?.focus();
     };
     addEventListener("keydown", esc);
     return () => removeEventListener("keydown", esc);
@@ -74,10 +73,7 @@ export default function Mirror() {
                   className="pill"
                   type="button"
                   aria-label="Close"
-                  onClick={() => {
-                    setOpen("");
-                    from.current?.focus();
-                  }}
+                  onClick={() => setOpen("")}
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M6 6l12 12M18 6L6 18" />
@@ -119,9 +115,6 @@ const mirror: More = (M) => {
     const b = (e.target as Element).closest(".mr-foot .btn")?.getBoundingClientRect();
     if (b) Object.assign(press, { x: b.left + b.width / 2, y: b.top + b.height / 2 });
   });
-  // a bay of mercury comes into the corner of the form, to hold the return key
-  const keyOf = returnKey(M);
-  const bay = { x: 0, y: 0, in: 0, v: 0 };
   let glide: number | null = null;
   return (dt, t) => {
     const b = all.getBoundingClientRect();
@@ -150,13 +143,6 @@ const mirror: More = (M) => {
       v[k] += ((to[k] - cut[k]) * (r ? 150 : 230) - v[k] * (r ? 19 : 28)) * step;
       cut[k] += v[k] * step;
     }
-    const sends = inside?.querySelector(".key");
-    const k = sends?.getBoundingClientRect();
-    if (k) Object.assign(bay, { x: k.left - 26, y: k.top - 22 });
-    bay.v += ((+!!k - bay.in) * 170 - bay.v * 21) * step;
-    bay.in = M.still ? +!!k : bay.in + bay.v * step;
-    const [right, bottom] = [cut.x + cut.w, cut.y + cut.h];
-    const [left, above] = [mix(right + 60, bay.x, bay.in), mix(bottom + 60, bay.y, bay.in)];
     const half = (H + 260 - top) / 2;
     M.sheet = {
       x: W / 2,
@@ -164,13 +150,12 @@ const mirror: More = (M) => {
       r: 9999,
       box: [W / 2, top + half, W / 2 + 220, half - 60],
       cut: cut.w > 2 && cut.h > 2 ? [cut.x, cut.y, cut.w, cut.h] : undefined,
-      pool: bay.in > 0.02 && cut.w > 2 ? [(left + right + 80) / 2, (above + bottom + 80) / 2, (right + 80 - left) / 2, (bottom + 80 - above) / 2] : undefined,
       holes: NO_HOLES,
       er: 0,
       t,
       emb: 0,
       dk: smooth(0.25, 0.95, glide),
-      key: keyOf(sends, dt),
+      key: null,
       bar: null,
     };
     const spot = inside?.querySelector<HTMLElement>("[data-drops]");
@@ -183,6 +168,6 @@ const mirror: More = (M) => {
       return [0, Math.PI].map((o) => [x + Math.cos(t * 5.2 + o) * q, y + Math.sin(t * 5.2 + o) * q, 10.5]);
     }
     const size = Math.min(11, s.height * 0.5);
-    return [-1, 1].map((d, i) => [x + d * size * 1.7, y - (M.still ? 0 : Math.max(0, Math.sin(t * 3.4 - i * 0.7)) ** 3 * size * 0.5), size]);
+    return [-1, 1].map((d, i) => [x + d * (size + 7), y - (M.still ? 0 : Math.max(0, Math.sin(t * 3.4 - i * 0.7)) ** 3 * size * 0.5), size]);
   };
 };

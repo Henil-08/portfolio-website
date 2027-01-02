@@ -4,7 +4,6 @@
 // [data-drops] is where the two drops go (Mirror.tsx).
 import { useState } from "react";
 import Loose from "@/components/site/Loose";
-import Return from "@/components/site/Return";
 import { book, type Booked, clock, dayKey, dayOf, longDay, place, plus, say, type Times, useTimes, type Who, zone } from "./times";
 
 /** What's picked so far, and what happens when it's sent. */
@@ -174,7 +173,9 @@ export default function Call() {
         ) : step === "time" ? (
           <span>Times are for {place(zone())}.</span>
         ) : (
-          <Return busy={c.state === "sending"}>Book it</Return>
+          <button className="btn" type="submit" disabled={c.state === "sending"}>
+            Book it
+          </button>
         )}
       </div>
       <Trap c={c} />
