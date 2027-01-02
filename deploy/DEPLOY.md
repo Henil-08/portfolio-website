@@ -32,6 +32,8 @@ Create `~/portfolio/.env` on the VM (see `.env.example` in the repo root):
 NEXT_PUBLIC_SITE_URL=https://yourdomain.com
 DOMAIN=yourdomain.com      # or :80 if you have no domain yet
 GROQ_API_KEY=...           # the Ask me field; without it only the ready questions answer
+CAL_LINK=user/30min        # booking a call; without it the calendar says it can't be reached
+RESEND_API_KEY=...         # messages to my inbox; without it they open in the visitor's mail app
 ```
 
 ## 3. Domain (optional but recommended)
