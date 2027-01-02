@@ -19,7 +19,7 @@ Only agents read this code. Keep it small, keep one place for each thing, and ke
 | `app/api/ask/` | Ask me. Answers from content/ only, through lib/knowledge.ts |
 | `app/globals.css` | Colours, `.btn` (main button), `.pill` (small one), `.v` (loose word), the nav |
 | `components/site/` | Shared by every page: Nav, Title (section name in the nav), Back, Loose, useReading (what you're reading) |
-| `components/metal/` | The liquid metal. engine.ts draws; shapes.ts is what it can turn into; rig.ts starts it on pages other than home and has `slab` (around a picture) and `twoDrops`; tube.ts draws bars; Spare.tsx is for pages without a metal word |
+| `components/metal/` | The liquid metal. engine.ts draws; shapes.ts is what it can turn into; atlas.ts draws the letters and swell.ts measures them in workers; rig.ts starts it on pages other than home and has `slab` (around a picture) and `twoDrops`; tube.ts draws bars; Spare.tsx is for pages without a metal word |
 | `components/home/` | First screens, and scene.ts, which moves all the metal on the home page. opening.ts is the terminal opening |
 | `components/story/` | Experience on the home page (sideways): Path.tsx places it, land.ts is the ground, ride.ts what the drop becomes |
 | `components/experience/` | /experience |
@@ -45,6 +45,8 @@ Recipes:
 - **Something the owner has to pick:** a page per option under app/options/, deleted once he has picked. It never goes on the live page first. "Design it" counts as something he has to pick.
 
 Before every commit: `npx tsc --noEmit; npx eslint app components lib content`. After adding or removing a page, `npx next typegen` first. For unused code: `npx knip`.
+
+**If localhost is slow:** a page takes about 20ms, so look at the dev server's CPU (`ps -o pcpu -p $(lsof -tnP -iTCP:3100 -sTCP:LISTEN)`). Idle it is near 0. Moving a special file (robots.ts to robots.txt/route.ts) once left both in its cache, and it rewrote one file without end: 400% CPU, 3.5s a page. Fix: move `.next/dev/cache/turbopack` away, save next.config.ts again (the server reloads by itself), then delete the old cache. Check this after moving or renaming anything in app/.
 
 # Journal
 
