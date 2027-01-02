@@ -17,20 +17,22 @@ Only agents read this code. Keep it small, keep one place for each thing, and ke
 | `app/page.tsx` | The home page: sections in order, and `sections`, the names shown in the nav |
 | `app/{experience,research,projects/[slug]}/page.tsx` | The pages of their own. Metadata only; the page itself is in components/ |
 | `app/api/ask/` | Ask me. Answers from content/ only, through lib/knowledge.ts |
+| `app/api/call/`, `app/api/message/` | Booking a call on Cal.com (`CAL_LINK`) and a message to his inbox through Resend (`RESEND_API_KEY`). Without them: sample times in development, and the visitor's own mail app |
 | `app/globals.css` | Colours, `.btn` (main button), `.pill` (small one), `.v` (loose word), the nav |
 | `components/site/` | Shared by every page: Nav, Title (section name in the nav), Back, Loose, useReading (what you're reading) |
 | `components/metal/` | The liquid metal. engine.ts draws; shapes.ts is what it can turn into; atlas.ts draws the letters and swell.ts measures them in workers; rig.ts starts it on pages other than home and has `slab` (around a picture) and `twoDrops`; tube.ts draws bars; Spare.tsx is for pages without a metal word |
 | `components/home/` | First screens, and scene.ts, which moves all the metal on the home page. opening.ts is the terminal opening |
 | `components/story/` | Experience on the home page (sideways): Path.tsx places it, land.ts is the ground, ride.ts what the drop becomes |
 | `components/experience/` | /experience |
+| `components/apps/` | Apps I use, on the home page: Dock.tsx |
 | `components/projects/` | List.tsx on the home page; Read.tsx and parts.tsx a project's page |
 | `components/research/` | Sentence.tsx on the home page. /research: Wall.tsx (the page), Top.tsx (name, citations, the strip), Film.tsx (a film in a box), Patent.tsx. works.ts is the data of both; objects.ts stands shapes on things |
 | `app/options/` | Only what the owner is choosing between now; not there when there's nothing to choose. Not in the nav or the sitemap |
-| `content/` | Every fact and word. Nothing is typed in a component if it's a fact. tools.ts waits for its section; intro.ts has approved words that no section uses |
+| `content/` | Every fact and word. Nothing is typed in a component if it's a fact. intro.ts has approved words that no section uses |
 | `lib/schema.ts`, `lib/markdown.ts` | The site for machines: structured data on every page, and /index.md, which "/" answers with when asked for text/markdown. Both built from content/. lib/site.ts makes full addresses |
 | `lib/citations.ts`, `lib/scholar.ts` | Citations from my Google Scholar page, once a day. When Scholar says no, content/scholar.json, which `node scripts/scholar.mjs` saves again |
 | `lib/places.ts` | Every address in the nav and buttons |
-| `scripts/` | shoot.mjs (screenshots), journal.mjs, ask-eval.mjs (checks Ask me's answers), scholar.mjs (saves my citations). `films/`: the 3D films of the papers and the patents, made in Blender. studio.py is the light, the materials and the car; sets.py is one function per film; film.py renders (`only=0.3` for a still); encode.sh writes public/research/. keys.py is the keypad of Apps option D |
+| `scripts/` | shoot.mjs (screenshots), journal.mjs, ask-eval.mjs (checks Ask me's answers), scholar.mjs (saves my citations). `films/`: the 3D films of the papers and the patents, made in Blender. studio.py is the light, the materials and the car; sets.py is one function per film; film.py renders (`only=0.3` for a still); encode.sh writes public/research/ |
 
 Rules the code depends on:
 - One `createMetal` per page, one pair of drops, one `M.sheet`. Positions are page coordinates (`getBoundingClientRect` plus `M.sy`).
