@@ -52,6 +52,8 @@ export type Sheet = {
   holes: Float32Array;
   /** an opening in it with round corners: centre and half size */
   cut?: [number, number, number, number];
+  /** a pool of it that stays inside the opening, or stands alone: centre and half size */
+  pool?: [number, number, number, number];
   /** how much has been eaten from the edge */
   er: number;
   t: number;
@@ -394,6 +396,7 @@ export async function createMetal({ hero, signal, onStep }: { hero: HTMLElement;
       gl.uniform4f(u.fl, q.x, q.y, q.r, 1.12);
       gl.uniform4fv(u.bx, q.box);
       gl.uniform4fv(u.ct, q.cut ?? [0, 0, 0, 0]);
+      gl.uniform4fv(u.pl, q.pool ?? [0, 0, 0, 0]);
       gl.uniform3fv(u["ho[0]"], q.holes);
       gl.uniform1f(u.er, q.er);
       gl.uniform1f(u.t, q.t);

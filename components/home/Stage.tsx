@@ -3,6 +3,7 @@
 // Brings the page to life once it's in the browser: the metal, the drops, the opening (scene.ts).
 import { useEffect } from "react";
 import "./home.css";
+import "@/components/site/return.css";
 import "./opening.css";
 
 /**
