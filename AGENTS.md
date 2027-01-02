@@ -38,6 +38,7 @@ Rules the code depends on:
 - A shape or character has to be in some `data-chars` or `data-metal` when the page loads, or the metal can't draw it.
 - Heights come from CSS, never from a script after load, or links like `/#research` land in the wrong place.
 - Every step handles `M.still` (reduced motion: the finished shape, no movement) and every page reads without the metal (`html.nometal`).
+- Every screen has to work in a laptop's window, so look at 1440x700 and 1035x660, not only 1440x900.
 - Canvas z-index 5, pictures in metal 6, nav 7, section name 8.
 
 Recipes:
