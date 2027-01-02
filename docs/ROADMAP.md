@@ -55,8 +55,9 @@ How to add a section is in AGENTS.md.
 - [x] Research, its own page: /research, live since 2027-01-02 (components/research/Wall.tsx, films in scripts/films/).
 - [ ] From him for Research: whether the numbers in the HAEE and cricket papers may be shown while they are under review. The ideas are on the page, the numbers are not.
 - [ ] Apps I use: the dock is picked and built at /options/apps/a (content/tools.ts). **Not live until he says so.** Then it moves to components/apps/, after Research on the home page, with its step in Stage.tsx and its list in lib/markdown.ts.
-- [ ] Contact: Mirror is picked. Booking a call is at /options/contact/i and j, waiting for his pick; the message is the same in both. When he says to go live, it moves to components/contact/, becomes the last section of the home page, and CONTACT in lib/places.ts becomes /#contact.
-- [ ] From him for Contact: his Cal.com link (`CAL_LINK`) and a Resend key (`RESEND_API_KEY`), both in .env.local. Until then the times are samples and a message opens in the visitor's mail app. Then book one real call and send one real message: neither has been done yet.
+- [ ] Contact: Mirror is picked, and I (Sentence) for booking a call. Built at /options/contact/i. **Not live until he says so.** Then it moves to components/contact/, becomes the last section of the home page, and CONTACT in lib/places.ts becomes /#contact.
+- [x] Cal.com and Resend are connected (.env.local). On 2027-01-02 one real message was accepted by Resend, and one real call was booked, refused a second time at the same hour, and cancelled. Both keys still have to go on the server (deploy/DEPLOY.md).
+- [ ] The return key: in Contact's two forms, and in Ask me at /options/return/a. Waiting for his answer. When he says yes, Ask me's moves to components/home/ (`askKey` in app/options/return/Alive.tsx goes in Stage.tsx's list, `<Return>` in app/page.tsx). The same key could run the opening again on the "How I built this" page.
 
 ## Then: two pages about the site
 
