@@ -1,8 +1,8 @@
 "use client";
 
 // The research page: a wall of papers in boxes of one size, the name of each field taking a box of its own,
-// and the patents at the end. Every paper has its shape in metal and a film of its own; every patent has a
-// panel with an interface of its own (patents/).
+// and the patents at the end, two in a row in the same boxes. Every paper has its shape in metal and a film of
+// its own; every patent has a drawing you can play with (patents/).
 import { useEffect, useState } from "react";
 import { drawAgain, rig, twoDrops } from "@/components/metal/rig";
 import { Spare } from "@/components/metal/Spare";
@@ -12,7 +12,7 @@ import type { Work } from "@/components/research/works";
 import Loose from "@/components/site/Loose";
 import type { Citations } from "@/lib/scholar";
 import Film from "./Film";
-import { HaeePanel, SteerPanel } from "./patents/Panels";
+import { HaeePatent, SteerPatent } from "./patents/Panels";
 import Top, { PARTS, years } from "./Top";
 import "./page.css";
 
@@ -91,9 +91,9 @@ export default function Research({ works, cites, scholar }: { works: Work[]; cit
           <Loose text="Patents" />
         </h2>
         {patented.map((w) => {
-          const Panel = w.id === "solar" ? SteerPanel : HaeePanel;
-          // HAEE is on the wall too, so its panel has a name of its own here
-          return <Panel key={w.id} w={w} on={at === `${w.id} patent`} point={() => setAt(`${w.id} patent`)} />;
+          const Patent = w.id === "solar" ? SteerPatent : HaeePatent;
+          // HAEE is on the wall too, so its patent has a name of its own here
+          return <Patent key={w.id} w={w} on={at === `${w.id} patent`} point={() => setAt(`${w.id} patent`)} />;
         })}
       </div>
     </section>

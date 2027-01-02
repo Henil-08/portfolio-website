@@ -51,7 +51,7 @@ function Flap({ text }: { text: string }) {
 
 const start: Train[] = [3, 2, 1, 0].map((i) => ({ id: i, ...ASKED[i], t: i === 3 ? 5 : 99, says: i === 3 ? "Reading" : "Answered" }));
 
-export default function Transit() {
+export default function Transit({ asked }: { asked: { hard: boolean } | null }) {
   const box = useRef<HTMLDivElement>(null);
   const trains = useRef<Train[]>(start.map((x) => ({ ...x })));
   const send = useRef((hard?: boolean) => void hard);
@@ -60,18 +60,19 @@ export default function Transit() {
     const svg = box.current!.querySelector("svg")!;
     const ways = { easy: svg.querySelector<SVGPathElement>("#tr-easy")!, hard: svg.querySelector<SVGPathElement>("#tr-hard")! };
     const cars = [...svg.querySelectorAll<SVGGElement>(".tr-car")];
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let next = 4;
     let wait = 2;
     const show = () => setRows(trains.current.map((x) => ({ ...x })));
     send.current = (hard) => {
       let i = next % ASKED.length;
       while (hard !== undefined && ASKED[i].hard !== hard) i = (i + 1) % ASKED.length;
-      trains.current = [{ id: Math.max(...trains.current.map((x) => x.id)) + 1, ...ASKED[i], t: 0, says: "Asked" }, ...trains.current].slice(0, ROWS);
+      trains.current = [{ id: Math.max(...trains.current.map((x) => x.id)) + 1, ...ASKED[i], ...(still ? { t: 99, says: "Answered" } : { t: 0, says: "Asked" }) }, ...trains.current].slice(0, ROWS);
       next = i + 1;
       wait = 3.6;
       show();
     };
-    return play(svg, (dt, _t, still) => {
+    return play(svg, (dt) => {
       if (!still && (wait -= dt) < 0) send.current();
       let changed = false;
       cars.forEach((car, k) => {
@@ -96,6 +97,9 @@ export default function Transit() {
       if (changed) show();
     });
   }, []);
+  useEffect(() => {
+    if (asked) send.current(asked.hard);
+  }, [asked]);
   return (
     <div className="tr" ref={box}>
       <ol className="tr-board" aria-label="Questions and where they are">
@@ -135,14 +139,6 @@ export default function Transit() {
           </g>
         ))}
       </svg>
-      <p className="tr-ask">
-        <button onClick={() => send.current(false)}>
-          <b className="tr-e">E</b>Ask an easy one
-        </button>
-        <button onClick={() => send.current(true)}>
-          <b className="tr-l">L</b>Ask a hard one
-        </button>
-      </p>
     </div>
   );
 }

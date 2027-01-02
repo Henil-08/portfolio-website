@@ -12,7 +12,7 @@ const LOOP = belt(CX, CY, 112, MOTOR.x, MOTOR.y, MOTOR.r);
 // round, with a flat bottom like a racing wheel
 const RING = "M-112 146A184 184 0 1 1 112 146Q104 152 92 152H-92Q-104 152 -112 146Z";
 
-export default function Hands({ hold, press, mine }: ReturnType<typeof useWheel>) {
+export default function Hands(hold: ReturnType<typeof useWheel>["hold"]) {
   const box = useRef<SVGSVGElement>(null);
   useEffect(() => {
     const svg = box.current!;
@@ -31,7 +31,8 @@ export default function Hands({ hold, press, mine }: ReturnType<typeof useWheel>
       ring.style.transform = hub.style.transform = `rotate(${a}rad)`;
       small.style.transform = `rotate(${motor * 2.43}rad)`;
       teeth.style.strokeDashoffset = String(motor * -112);
-      off.style.transform = `translate(${wheel.off * 40}px, ${wheel.off * 520}px) rotate(${wheel.off * 0.25}rad)`;
+      off.style.transform = `translate(${wheel.off * 40}px, ${wheel.off * 260}px) rotate(${wheel.off * 0.25}rad)`;
+      off.style.opacity = String(Math.max(0, 1 - wheel.off * 1.6));
       deg.textContent = `${Math.round((a * 180) / Math.PI)}°`;
       const lit = Math.round(wheel.a * 4.6);
       lamps.forEach((l, i) => l.toggleAttribute("data-on", lit > 0 ? LAMPS[i] >= 0 && LAMPS[i] <= lit : LAMPS[i] <= 0 && LAMPS[i] >= lit));
@@ -100,10 +101,6 @@ export default function Hands({ hold, press, mine }: ReturnType<typeof useWheel>
           </g>
         </g>
       </svg>
-      <button className="hn-switch" role="switch" aria-checked={mine} aria-label="Take the wheel" {...press}>
-        <span>Motor</span>
-        <span>You</span>
-      </button>
     </div>
   );
 }

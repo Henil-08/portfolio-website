@@ -1,87 +1,67 @@
-/* a patent's panel */
-.pn .pn-name {
-  letter-spacing: -0.02em;
-  white-space: nowrap;
+/* a patent's drawing: the top of its box. Its colour blurs away like a paper's film */
+.pt .pn {
+  --a: #fbe9c4;
+  --b: var(--ink);
+  /* it starts after the name */
+  --left: linear-gradient(to right, transparent 15%, rgb(0 0 0 / 0.2) 26%, rgb(0 0 0 / 0.8) 38%, #000 48%);
+  position: relative;
+  align-self: stretch;
+  height: min(70cqw, 560px);
+  margin: -28px -30px 10px;
+}
+.pn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--a);
+  -webkit-mask: var(--left), var(--under);
+  -webkit-mask-composite: source-in;
+  mask: var(--left), var(--under);
+  mask-composite: intersect;
+}
+.pt .pn-name {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  font-size: clamp(40px, 9.4cqw, 76px);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.036em;
+  pointer-events: none;
 }
 .pn-stop {
   display: inline-block;
-}
-.pn {
-  border-radius: 34px;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
-  min-height: 600px;
-}
-.pn-say {
-  padding: 42px 0 42px 42px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.pt .pn h3 {
-  margin: auto 0 12px;
-  padding-top: 40px;
-  font-size: clamp(24px, 2.1vw, 38px);
-}
-.pn button {
-  cursor: pointer;
-  color: inherit;
-  border: 0;
+  margin-left: 0.07em;
 }
 
 /* HAEE, a subway */
-.pn-haee {
-  background: #f4eee0;
-  color: #111;
-}
-.pn-haee .pn-name {
-  font-size: clamp(84px, 10.5vw, 190px);
-  letter-spacing: -0.065em;
-  line-height: 0.8;
-}
-.pn-haee .pn-say > p:not(.pn-name, .pn-sign) {
-  font-family: var(--font-archivo), sans-serif;
-  font-weight: 400;
-  max-width: 27em;
-}
-.pn-sign {
-  margin-top: 24px;
-  background: #111;
-  color: #fff;
-  font-size: 27px;
-  letter-spacing: -0.025em;
-  line-height: 1;
-  padding: 21px 22px 16px;
-  border-radius: 5px;
-  box-shadow: inset 0 7px #111, inset 0 10px #fff;
-}
 .tr {
-  padding: 42px 42px 42px 30px;
+  position: absolute;
+  inset: 28px 30px 0;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  align-items: flex-end;
   justify-content: space-between;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 .tr-board {
-  background: #111;
+  width: 64%;
+  background: var(--ink);
   color: #fff;
-  border-radius: 10px;
-  padding: 6px 20px;
+  border-radius: 18px;
+  padding: 4px 16px;
   list-style: none;
-  font-size: clamp(18px, 1.65vw, 28px);
+  font-size: clamp(13px, 2.5cqw, 20px);
   line-height: 1.2;
 }
 .tr-board li {
   display: flex;
   align-items: center;
-  gap: 14px;
-  height: 2.15em;
+  gap: 10px;
+  height: 2.5em;
   border-bottom: 1px solid #3b3b3b;
   white-space: pre;
-  transition: opacity 0.4s;
 }
 .tr-board li:last-child {
   border: 0;
@@ -119,6 +99,7 @@
 .tr svg {
   display: block;
   width: 100%;
+  max-height: 58%;
 }
 .tr svg path {
   fill: none;
@@ -144,101 +125,40 @@
 .tr-car rect + rect {
   fill: #fff;
 }
-.tr-ask {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.tr-ask button {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  background: #fff;
-  border-radius: 30px;
-  padding: 8px 20px 8px 8px;
-  font-weight: 700;
-  font-size: 19px;
-  transition: scale 0.2s;
-}
-.tr-ask button:active {
-  scale: 0.95;
-}
 
 /* the steering system, a solar racer */
-.pn-steer {
+.pt .pn-solar {
   --a: #ffc400;
   --b: #15120a;
-  background: var(--a);
-  color: var(--b);
 }
-.pn-steer[data-mine] {
+.pn-solar .pn-name {
+  width: min-content;
+}
+.pt .pn-solar[data-mine] {
   --a: #15120a;
   --b: #ffc400;
 }
-.pn-steer,
-.pn-steer * {
+.pn-solar::before,
+.pn-solar svg * {
   transition:
     background-color 0.35s,
-    color 0.35s,
     fill 0.35s,
     stroke 0.35s;
 }
-.pn-steer .pn-name {
-  font-size: clamp(46px, 5.5vw, 102px);
-  letter-spacing: -0.05em;
-  line-height: 0.96;
-  white-space: normal;
-}
-.pn-steer .pn-name span {
-  display: inline-block;
-  animation: swap 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
-}
-@keyframes swap {
-  from {
-    translate: 0 0.35em;
-    rotate: 8deg;
-    opacity: 0;
-  }
-}
-.pn-steer .pn-say > p:not(.pn-name, .pn-plate) {
-  max-width: 27em;
-}
-.pn-plate {
-  margin-top: 24px;
-  display: grid;
-  gap: 5px;
-  background: var(--b);
-  color: var(--a);
-  border-radius: 18px;
-  padding: 16px 22px 17px;
-  line-height: 1.15;
-}
-.pn-plate b {
-  font-weight: inherit;
-  font-size: 23px;
-  letter-spacing: -0.04em;
-}
-.pn-plate span {
-  font-family: var(--font-archivo), sans-serif;
-  font-weight: 500;
-  font-size: 17px;
-}
 .hn {
-  position: relative;
+  position: absolute;
+  inset: 22px 20px 12px auto;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
-  display: grid;
-  align-items: center;
 }
 .hn:active {
   cursor: grabbing;
 }
 .hn > svg {
   display: block;
-  width: 100%;
-  max-height: 640px;
+  height: 100%;
   overflow: visible;
 }
 .hn-lamps circle {
@@ -317,72 +237,40 @@
   stroke: #15120a;
   stroke-width: 1.6;
 }
-.pn .hn-switch {
-  position: absolute;
-  z-index: 6;
-  right: 34px;
-  top: 34px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--b);
-  border-radius: 34px;
-  padding: 6px;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--a);
-}
-.hn-switch span {
-  position: relative;
-  padding: 11px 20px;
-}
-.hn-switch::before {
-  content: "";
-  position: absolute;
-  inset: 6px 50% 6px 6px;
-  border-radius: 28px;
-  background: var(--a);
-  transition: translate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
-}
-.hn-switch[aria-checked="true"]::before {
-  translate: 100% 0;
-}
-.hn-switch[aria-checked="false"] span:first-child,
-.hn-switch[aria-checked="true"] span:last-child {
-  color: var(--b);
-}
 
-@media (max-width: 1080px) {
-  .pn {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
+/* a narrow box: the drawing goes under the name */
+@container (max-width: 520px) {
+  .pt .pn {
+    --left: linear-gradient(to right, transparent 30%, rgb(0 0 0 / 0.2) 40%, rgb(0 0 0 / 0.8) 54%, #000 66%);
+    height: max(106cqw, 404px);
   }
-}
-@media (max-width: 820px) {
-  .pn-say {
-    padding: 26px 22px 0;
-  }
-  .pt .pn h3 {
-    padding-top: 22px;
+  .pt .pn-name {
+    font-size: 36px;
   }
   .tr {
-    padding: 26px 16px 18px;
+    inset: 84px 24px 0;
   }
   .tr-board {
-    padding: 4px 12px;
+    width: 100%;
     font-size: 15px;
   }
   .tr-board li {
-    gap: 9px;
+    height: 2.2em;
+  }
+  .tr svg {
+    max-height: none;
   }
   .tr svg text {
-    font-size: 22px;
+    font-size: 24px;
   }
   .hn {
-    padding: 92px 0 20px;
+    inset: 84px 12px 14px auto;
   }
-  .pn .hn-switch {
-    right: 22px;
-    top: 22px;
+  .pt .wl-end {
+    column-gap: 8px;
+  }
+  .pt .pill {
+    padding: 0 12px;
+    font-size: 16px;
   }
 }

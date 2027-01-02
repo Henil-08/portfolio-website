@@ -1,53 +1,56 @@
 "use client";
 
-// The two patents. Each has a panel to itself with its own typeface, colours and interface: HAEE is a
-// subway, the steering system the cockpit of a solar racer. The two drops are the full stop of the name of
-// the one you point at.
-import { Inter_Tight, Unbounded } from "next/font/google";
+// The two patents, in the same box as the papers: same type, same buttons, same order. Only the drawing is
+// their own. HAEE is a subway, the steering system the cockpit of a solar racer. The two drops are the full
+// stop of the name of the one you point at.
+import { type ReactNode, useState } from "react";
 import type { Work } from "@/components/research/works";
+import Loose from "@/components/site/Loose";
 import Hands from "./Hands";
 import Transit from "./Transit";
 import { useWheel } from "./wheel";
 import "./patents.css";
 
-// not preloaded: they are far down the page
-const transit = Inter_Tight({ subsets: ["latin"], weight: "800", preload: false });
-const sun = Unbounded({ subsets: ["latin"], weight: "800", preload: false });
+type Patent = { w: Work; on: boolean; point: () => void };
 
-type Panel = { w: Work; on: boolean; point: () => void };
-
-export const HaeePanel = ({ w, on, point }: Panel) => (
-  <article className="pn pn-haee" data-on={on ? "" : undefined} onPointerEnter={point}>
-    <div className={`pn-say ${transit.className}`}>
+const Box = ({ w, on, point, name, art, mine, children }: Patent & { name: string; art: ReactNode; mine?: boolean; children: ReactNode }) => (
+  <article data-on={on ? "" : undefined} onPointerEnter={point}>
+    <div className={`pn pn-${w.id}`} data-mine={mine ? "" : undefined}>
+      {art}
       <p className="pn-name">
-        HAEE
+        <Loose key={name} text={name} />
         <i className="pn-stop" />
       </p>
-      <h3>{w.title.replace("HAEE: ", "")}</h3>
-      <p>{w.about}</p>
-      <p className="pn-sign">{w.patent}</p>
     </div>
-    <Transit />
+    <h3>{w.title}</h3>
+    <p>{w.about}</p>
+    <p className="rp-facts">{w.where}.</p>
+    <div className="wl-end">
+      {children}
+      <b>{w.patent}</b>
+    </div>
   </article>
 );
 
-export function SteerPanel({ w, on, point }: Panel) {
-  const all = useWheel();
+export function HaeePatent(p: Patent) {
+  const [asked, ask] = useState<{ hard: boolean } | null>(null);
   return (
-    <article className="pn pn-steer" data-on={on ? "" : undefined} data-mine={all.mine ? "" : undefined} onPointerEnter={point}>
-      <div className="pn-say">
-        <p className={`pn-name ${sun.className}`}>
-          Hands <span key={String(all.mine)}>{all.mine ? "on" : "off"}</span>
-          <i className="pn-stop" />
-        </p>
-        <h3>{w.title}</h3>
-        <p>{w.about}</p>
-        <p className={`pn-plate ${sun.className}`}>
-          <b>{w.patent}</b>
-          <span>{w.where}</span>
-        </p>
-      </div>
-      <Hands {...all} />
-    </article>
+    <Box {...p} name="HAEE" art={<Transit asked={asked} />}>
+      <button className="pill on" onClick={() => ask({ hard: false })}>
+        Ask an easy one
+      </button>
+      <button className="pill on" onClick={() => ask({ hard: true })}>
+        Ask a hard one
+      </button>
+    </Box>
+  );
+}
+
+export function SteerPatent(p: Patent) {
+  const { mine, hold, press } = useWheel();
+  return (
+    <Box {...p} name={mine ? "Hands on" : "Hands off"} mine={mine} art={<Hands {...hold} />}>
+      <button className="pill on" {...press} />
+    </Box>
   );
 }

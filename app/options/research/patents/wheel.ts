@@ -1,6 +1,6 @@
 "use client";
 
-// The steering wheel the three options share. It steers itself until you take it, as the patent does: the
+// The steering wheel. It steers itself until you take it, as the patent does: the
 // motor drives it, and comes off when a person wants to drive.
 import { useEffect, useRef, useState } from "react";
 
@@ -21,7 +21,7 @@ export function turn(dt: number, t: number, still = false) {
   w.off += (+w.mine - w.off) * (1 - Math.exp(-dt * 7));
 }
 
-/** Everything a picture of the wheel needs: put `hold` on its panel, and `press` on the button. */
+/** Everything a picture of the wheel needs: put `hold` on the drawing, and `press` on the button. */
 export function useWheel() {
   const [mine, setMine] = useState(false);
   const from = useRef<{ x: number; a: number } | null>(null);
@@ -33,9 +33,7 @@ export function useWheel() {
   return {
     mine,
     hold: {
-      "data-mine": mine ? "" : undefined,
       onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
-        if ((e.target as Element).closest("button")) return;
         from.current = { x: e.clientX, a: wheel.a };
         e.currentTarget.setPointerCapture(e.pointerId);
         setMine(true);
@@ -57,15 +55,16 @@ export function useWheel() {
   };
 }
 
-/** Runs `draw` every frame while `el` is on screen, once if the visitor wants no movement. */
+/** Runs `draw` every frame while `el` is on screen. If the visitor wants no movement, time stands still. */
 export function play(el: Element, draw: (dt: number, t: number, still: boolean) => void) {
   let id = 0;
   let was = 0;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const frame = (now: number) => {
-    draw(was ? Math.min(0.05, (now - was) / 1000) : 0, now / 1000, still);
+    if (still) draw(0, 2, true);
+    else draw(was ? Math.min(0.05, (now - was) / 1000) : 0, now / 1000, false);
     was = now;
-    id = still ? 0 : requestAnimationFrame(frame);
+    id = requestAnimationFrame(frame);
   };
   const seen = new IntersectionObserver(([e]) => {
     cancelAnimationFrame(id);
