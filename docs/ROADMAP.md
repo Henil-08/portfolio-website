@@ -55,7 +55,8 @@ How to add a section is in AGENTS.md.
 - [x] Research, its own page: /research, live since 2027-01-02 (components/research/Wall.tsx, films in scripts/films/).
 - [ ] From him for Research: whether the numbers in the HAEE and cricket papers may be shown while they are under review. The ideas are on the page, the numbers are not.
 - [x] Apps I use: the dock, live since 2027-01-02 (components/apps/, content/tools.ts).
-- [ ] Contact: Mirror is picked, and I (Sentence) for booking a call. Built at /options/contact/i. **Not live until he says so.** Then it moves to components/contact/, becomes the last section of the home page, and CONTACT in lib/places.ts becomes /#contact.
+- [x] Contact: the mirror, live since 2027-01-02 (components/contact/).
+- [ ] Letters under the pointer: A (the glide, live) or B (Wave), at /options/letters. When he picks, B becomes components/site/Loose.tsx or app/options/ is deleted.
 - [x] Cal.com and Resend are connected (.env.local). On 2027-01-02 one real message was accepted by Resend, and one real call was booked, refused a second time at the same hour, and cancelled. Both keys still have to go on the server (deploy/DEPLOY.md).
 
 ## Then: two pages about the site
