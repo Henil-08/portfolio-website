@@ -52,7 +52,8 @@ How to add a section is in AGENTS.md.
 - [ ] **HIGH PRIORITY. My story, the rest of it.** It is live on the home page, before Projects, since 2027-01-01 (components/story/Path.tsx, land.ts, ride.ts). Needed from him: **his full story** (he'll share it; it replaces content/story.ts) and photos of Nirma, Boston and the internships, which are grey stand-ins on the live page now. Still open: whether E14 is also the solar car that steered by itself, how many interviews, when he was a TA, which research to name, and whether Hyperlab is fine with its clip and picture of Helios being here.
 - [x] A visible title on each section: in the nav beside the Hg, its letters turning over (components/site/Title.tsx). Every new section goes in `sections` in app/page.tsx.
 - [x] Research on the home page: the sentence, after Projects (components/research/, words in content/publications.ts).
-- [ ] Research, its own page. **Waiting for his pick**: A Object, B Word, C Questions or D Wall at /options/research. When he picks: move it to components/research/ and app/research/page.tsx (title "What Henil Gajjar has published"), point RESEARCH in lib/places.ts at /research, put the button "See all my research" back at the right of `.st-foot` in Sentence.tsx (its step returns null while the button is hovered, as in Path.tsx), add it to app/sitemap.ts, delete app/options/. To ask: whether HAEE is under review at MLSys (this site, his publications page) or ICML 2027 (his latest résumé), and whether `plain` and `about` say each paper right.
+- [ ] Research, its own page. **Waiting for his pick**: C Questions, D Wall, E Switch, F List or G Patents first, at /options/research. When he picks: move it to components/research/ and app/research/page.tsx (title "What Henil Gajjar has published", its own graph in lib/schema.ts), point RESEARCH in lib/places.ts at /research, put the button "See all my research" back at the right of `.st-foot` in Sentence.tsx (its step returns null while the button is hovered, as in Path.tsx), add it to app/sitemap.ts, delete app/options/.
+- [ ] From him for Research: **the certificate of the steering patent** (G has his drawing in its place, in public/_options/, not in git), the full author list of the cricket paper, and whether `plain` and `about` in content/publications.ts say each paper right.
 - [ ] About: his approved words are in content/intro.ts.
 - [ ] Apps I use: scored 9/10 in Squared, so keep its idea and change only its skin. content/tools.ts.
 - [ ] Contact.
@@ -68,6 +69,8 @@ Both are written from `journal/` (see below), in his words, with real before and
 
 - [ ] Safari, Firefox and real phones: never tested yet.
 - [ ] Keyboard, screen reader and contrast pass.
+- [ ] AI and search: done on the page (lib/schema.ts, lib/markdown.ts, app/robots.txt/). On a local production build it scores 86 of 100 for a content site. After the domain is up: run the seo-aeo-geo skill's agent-ready.mjs with `--remote`, add the site to Google Search Console, make sure a cache in front of "/" keeps HTML and markdown apart (Next drops our `Vary: Accept` on the HTML), and link the site from GitHub, LinkedIn and Google Scholar.
+- [ ] To ask: may AI companies train on the site? robots.txt says yes to search and to answering, and nothing about training.
 - [ ] Domain, SITE_URL, then DEPLOY_ENABLED on GitHub (deploy/DEPLOY.md).
 - [ ] Link previews on LinkedIn, Slack and iMessage.
 

@@ -27,6 +27,7 @@ Only agents read this code. Keep it small, keep one place for each thing, and ke
 | `components/research/` | Sentence.tsx on the home page; works.ts is its data; objects.ts stands shapes on things |
 | `app/options/` | Only what the owner is choosing between now. Bar.tsx switches. Not in the nav or the sitemap |
 | `content/` | Every fact and word. Nothing is typed in a component if it's a fact. intro.ts and tools.ts wait for their sections |
+| `lib/schema.ts`, `lib/markdown.ts` | The site for machines: structured data on every page, and /index.md, which "/" answers with when asked for text/markdown. Both built from content/. lib/site.ts makes full addresses |
 | `lib/places.ts` | Every address in the nav and buttons |
 | `scripts/` | shoot.mjs (screenshots), journal.mjs, ask-eval.mjs (checks Ask me's answers) |
 
@@ -39,7 +40,7 @@ Rules the code depends on:
 
 Recipes:
 - **A section on the home page:** component in its own folder, `id` on its `<section>`, add it to app/page.tsx and to `sections` there, its address in lib/places.ts. If it moves metal, export a `More` (type in scene.ts) and add it to the list in Stage.tsx. Return null when it isn't the one on screen or its `.btn` is hovered.
-- **A page of its own:** copy app/experience/page.tsx. Start with `<Back to="/#section">`, give it an absolute title, add it to app/sitemap.ts.
+- **A page of its own:** copy app/experience/page.tsx. Start with `<Back to="/#section">`, give it an absolute title and a graph in lib/schema.ts, add it to app/sitemap.ts.
 - **A shape:** a private-use character and a drawing in shapes.ts, in ems around its middle, standing 0.36 under it. No bar thinner than 0.045.
 - **Something the owner has to pick:** a page per option under app/options/, deleted once he has picked. It never goes on the live page first. "Design it" counts as something he has to pick.
 
