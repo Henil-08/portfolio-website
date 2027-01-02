@@ -27,10 +27,11 @@ const PHI = `uniform sampler2D F;uniform float K,G;
 vec3 phi(vec2 uv){vec4 f=texture(F,uv);float em=f.r+f.g<1e-5?0.:f.b/(f.r+f.g);float kl=max(.012*em,.8);float a=f.r<2e-5?-99.:log(f.r)*kl,b=f.g<2e-5?-99.:log(f.g)*K;float k=G;float h=clamp(.5+.5*(a-b)/k,0.,1.);float x=mix(b,a,h)+k*h*(1.-h);if(f.a>.5){float q=f.a-21.,k2=G*1.7,g=clamp(.5+.5*(x-q)/k2,0.,1.);x=mix(q,x,g)+k2*g*(1.-g);em=mix(78.,em,g);}return vec3(x,clamp(em*.13,2.5,46.),em);}`;
 // a sheet of metal over the page: it floods out from a point, then tears (holes) and pulls back to a box
 export const HF = `#version 300 es
-precision highp float;uniform vec2 V,R;uniform vec4 fl,bx;uniform vec3 ho[16];uniform float er,t;out vec4 o;
+precision highp float;uniform vec2 V,R;uniform vec4 fl,bx,ct;uniform vec3 ho[16];uniform float er,t;out vec4 o;
 float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
 void main(){vec2 uv=gl_FragCoord.xy/R,p=vec2(uv.x,1.-uv.y)*V;p+=8.*vec2(sin(p.y*.0085+t*1.5)+.3*sin(p.y*.021-t*2.2),sin(p.x*.0075-t*1.3)+.3*sin(p.x*.019+t*1.9));
   float d=fl.z-length((p-fl.xy)*vec2(1.,fl.w));vec2 q=abs(p-bx.xy)-bx.zw;d=sm(d,60.-(length(max(q,0.))+min(max(q.x,q.y),0.)),70.);
+  if(ct.z>1.){float r=min(60.,min(ct.z,ct.w));vec2 c=abs(p-ct.xy)-ct.zw+r;d=sm(d,length(max(c,0.))+min(max(c.x,c.y),0.)-r,46.);}
   for(int i=0;i<16;i++)if(ho[i].z>0.)d=sm(d,length(p-ho[i].xy)-ho[i].z,46.);o=vec4(0,0,0,clamp(d-er,-20.,140.)+21.);}`;
 export const RF = `#version 300 es
 precision highp float;uniform sampler2D U;uniform vec2 S;uniform float h,sc;out vec4 o;${PHI}
