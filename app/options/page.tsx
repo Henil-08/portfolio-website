@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function Page() {
-  redirect("/options/research/a");
+  redirect("/options/research/c");
 }

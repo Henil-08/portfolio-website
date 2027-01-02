@@ -6,10 +6,11 @@ const SETS = [
     label: "Research page",
     at: "research",
     all: [
-      ["a", "Object"],
-      ["b", "Word"],
       ["c", "Questions"],
       ["d", "Wall"],
+      ["e", "Switch"],
+      ["f", "List"],
+      ["g", "Patents first"],
     ],
   },
 ];
