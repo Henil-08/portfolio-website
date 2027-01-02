@@ -5,6 +5,7 @@
 import { Fragment, useEffect, useState } from "react";
 import type { More } from "@/components/home/scene";
 import { drawAgain } from "@/components/metal/rig";
+import { cited } from "./cited";
 import { objects } from "./objects";
 import type { Work } from "./works";
 import "./research.css";
@@ -54,8 +55,9 @@ export default function Sentence({ works }: { works: Work[] }) {
         <div className="st-open" key={w.id} aria-live="polite">
           <h3>{w.title}</h3>
           <p>
+            {w.patent ? <span>{w.patent}.</span> : null}
             <span>{w.where}.</span>
-            {w.cites ? <span>{w.cites === 1 ? "Cited once." : `Cited ${w.cites} times.`}</span> : null}
+            {w.cites ? <span>{cited(w.cites)}.</span> : null}
             {w.href ? (
               <a href={w.href} target="_blank" rel="noopener">
                 Read it

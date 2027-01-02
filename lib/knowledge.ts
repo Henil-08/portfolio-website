@@ -21,7 +21,7 @@ const INDEX = [
   `Education:\n${education.map((e) => `- ${e.degree}, ${e.school}, ${e.dates}, ${e.detail}${e.assistant ? `. Teaching assistant there for ${e.assistant.join(", ")}` : ""}`).join("\n")}`,
   `Skills: ${skills.map((g) => `${g.group}: ${g.items.join(", ")}`).join(". ")}.`,
   `Projects, separate from the jobs, each with its REFS code in brackets:\n${projects.map((p) => `- ${p.name} [${p.slug}]. ${p.line} ${p.tags.join(", ")}`).join("\n")}`,
-  `Published papers (${papers.filter((p) => p.status === "Published").length}): ${papers.filter((p) => p.status === "Published").map((p) => `"${p.title}" (${p.venue}, ${p.date})`).join("; ")}. Under review, not published yet: ${papers.filter((p) => p.status !== "Published").map((p) => `"${p.title}" (${p.venue})`).join("; ")}. Patents (${patents.length}): ${patents.map((p) => `"${p.title}" (${p.office}, ${p.status ?? p.date})`).join("; ")}.`,
+  `Published papers (${papers.filter((p) => p.status === "Published").length}): ${papers.filter((p) => p.status === "Published").map((p) => `"${p.title}" (${p.venue}, ${p.date})`).join("; ")}. Not published yet: ${papers.filter((p) => p.status !== "Published").map((p) => `"${p.title}" (${p.status.toLowerCase()}, ${p.venue})`).join("; ")}. Patents (${patents.length}): ${patents.map((p) => `"${p.title}" (${p.office}, ${p.status ?? p.date})`).join("; ")}.`,
 ].join("\n\n");
 
 const DETAILS = [

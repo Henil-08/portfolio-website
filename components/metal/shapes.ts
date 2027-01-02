@@ -51,6 +51,7 @@ export const HOUSE = "\ue013";
 export const BATTERY = "\ue014";
 export const PAD = "\ue015";
 export const STEER = "\ue016";
+export const BAT = "\ue017";
 
 /** The drop's radius. */
 export const BALL = 0.15;
@@ -238,5 +239,15 @@ export const SHAPES: Partial<Record<string, (c: Pen) => void>> = {
     ball(c, 0, -0.02, 0.11);
     bar(c, 0.085, [-0.32, -0.06], [0.32, -0.06]);
     bar(c, 0.085, [0, 0], [0, 0.3]);
+  },
+  // a cricket bat leaning over its ball
+  [BAT]: (c) => {
+    c.save();
+    c.translate(-0.05, -0.02);
+    c.rotate(0.62);
+    box(c, -0.09, -0.12, 0.18, 0.54, 0.07);
+    bar(c, 0.075, [0, -0.1], [0, -0.48]);
+    c.restore();
+    ball(c, 0.25, 0.25, 0.11);
   },
 };

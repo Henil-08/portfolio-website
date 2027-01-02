@@ -1,6 +1,6 @@
 // Live citation counts for my papers, from OpenAlex (free, open, no key). Counted by DOI, refreshed
 // at most once a day through Next's fetch cache. OpenAlex counts differ a little from Google
-// Scholar's, so the page says where the number comes from and links to my Scholar profile.
+// Scholar's. The owner wants only the number on the page, without the source.
 // If OpenAlex is down, this returns null and the page shows the papers without counts.
 import "server-only";
 import { papers } from "@/content/publications";
