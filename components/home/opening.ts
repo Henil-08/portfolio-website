@@ -2,7 +2,6 @@
 // return is pressed, or Run. Then the slab floods the page into a mirror, the name rises in it, and
 // the metal tears and pulls back into the letters. Escape skips it without a word.
 import type { Drop, Metal, Word } from "@/components/metal/engine";
-import { RETURN } from "@/components/metal/key";
 import { clamp, mix, smooth } from "@/lib/math";
 
 const COMMAND = 'claude "build me a portfolio website. make no mistakes."';
@@ -18,7 +17,7 @@ const AT = (() => {
 })();
 const TYPED = AT[AT.length - 1];
 
-const ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${RETURN}"/></svg>`;
+const RETURN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6a3 3 0 0 1-3 3H4.5M9 9l-5 5 5 5"/></svg>`;
 
 type Options = { M: Metal; hero: Word; pair: Drop[]; tail: Drop[]; signal: AbortSignal; onDone: () => void };
 
@@ -35,7 +34,7 @@ export function opening({ M, hero, pair, tail, signal, onDone }: Options) {
     <p class="dim">henil ~/portfolio</p>
     <p aria-hidden="true">$ <span></span><span class="cur"></span></p>
     <div class="out">${REPLIES.map((l) => `<p>${l}</p>`).join("")}</div>
-    <div class="bar"><span>${touch ? "Tap to run" : `Press <kbd>return ${ICON}</kbd> to run`}</span><button class="key" type="button">Run ${ICON}</button></div>`;
+    <div class="bar"><span>${touch ? "Tap to run" : `Press <kbd>return ${RETURN}</kbd> to run`}</span><button class="key" type="button">Run ${RETURN}</button></div>`;
   document.body.append(term);
   const command = term.querySelector<HTMLElement>("p span")!;
   const bar = term.querySelector<HTMLElement>(".bar")!;

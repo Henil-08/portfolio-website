@@ -13,7 +13,7 @@ const NONE: Answer = { q: "", text: "", refs: [], ms: null };
 const DOWN = "I can't answer right now. Email works best.";
 const PROMPT = "Ask me anything, or paste a job post";
 
-export default function Ask({ places, children, send = <button>Ask</button> }: { places: Record<string, Place>; children: React.ReactNode; send?: React.ReactNode }) {
+export default function Ask({ places, children }: { places: Record<string, Place>; children: React.ReactNode }) {
   const [state, setState] = useState<State>("idle");
   const [answer, setAnswer] = useState(NONE);
   const [draft, setDraft] = useState("");
@@ -123,7 +123,7 @@ export default function Ask({ places, children, send = <button>Ask</button> }: {
           }}
         />
         <span className="d" id="well" data-state={state} />
-        {send}
+        <button>Ask</button>
       </form>
     </>
   );
