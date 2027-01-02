@@ -54,10 +54,9 @@ How to add a section is in AGENTS.md.
 - [x] Research on the home page: the sentence, after Projects (components/research/, words in content/publications.ts).
 - [x] Research, its own page: /research, live since 2027-01-02 (components/research/Wall.tsx, films in scripts/films/).
 - [ ] From him for Research: whether the numbers in the HAEE and cricket papers may be shown while they are under review. The ideas are on the page, the numbers are not.
-- [ ] Apps I use: the dock is picked and built at /options/apps/a (content/tools.ts). **Not live until he says so.** Then it moves to components/apps/, after Research on the home page, with its step in Stage.tsx and its list in lib/markdown.ts.
+- [x] Apps I use: the dock, live since 2027-01-02 (components/apps/, content/tools.ts).
 - [ ] Contact: Mirror is picked, and I (Sentence) for booking a call. Built at /options/contact/i. **Not live until he says so.** Then it moves to components/contact/, becomes the last section of the home page, and CONTACT in lib/places.ts becomes /#contact.
 - [x] Cal.com and Resend are connected (.env.local). On 2027-01-02 one real message was accepted by Resend, and one real call was booked, refused a second time at the same hour, and cancelled. Both keys still have to go on the server (deploy/DEPLOY.md).
-- [ ] The return key in Ask me, at /options/return/a. He turned it down in Contact. When he says yes, it moves to components/home/ (`askKey` in app/options/return/Alive.tsx goes in Stage.tsx's list, `<Return>` in app/page.tsx). If no: delete app/options/return/, components/site/Return.tsx, `returnKey` in components/metal/key.ts, `pool` in the engine and `send` in Ask.tsx.
 
 ## Then: two pages about the site
 

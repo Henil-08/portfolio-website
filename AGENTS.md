@@ -19,13 +19,14 @@ Only agents read this code. Keep it small, keep one place for each thing, and ke
 | `app/api/ask/` | Ask me. Answers from content/ only, through lib/knowledge.ts |
 | `app/api/call/`, `app/api/message/` | Booking a call on Cal.com (`CAL_LINK`) and a message to his inbox through Resend (`RESEND_API_KEY`). Without them: sample times in development, and the visitor's own mail app |
 | `app/globals.css` | Colours, `.btn` (main button), `.pill` (small one), `.v` (loose word), the nav |
-| `components/site/` | Shared by every page: Nav, Title (section name in the nav), Back, Loose, useReading (what you're reading), Return (the return key from the opening, as a form's send button; never for a link) |
-| `components/metal/` | The liquid metal. engine.ts draws; shapes.ts is what it can turn into; atlas.ts draws the letters and swell.ts measures them in workers; rig.ts starts it on pages other than home and has `slab` (around a picture) and `twoDrops`; tube.ts draws bars; key.ts draws the return key, which needs mercury under it (`pool` in `M.sheet`); Spare.tsx is for pages without a metal word |
+| `components/site/` | Shared by every page: Nav, Title (section name in the nav), Back, Loose, useReading (what you're reading) |
+| `components/metal/` | The liquid metal. engine.ts draws; shapes.ts is what it can turn into; atlas.ts draws the letters and swell.ts measures them in workers; rig.ts starts it on pages other than home and has `slab` (around a picture) and `twoDrops`; tube.ts draws bars; Spare.tsx is for pages without a metal word |
 | `components/home/` | First screens, and scene.ts, which moves all the metal on the home page. opening.ts is the terminal opening |
 | `components/story/` | Experience on the home page (sideways): Path.tsx places it, land.ts is the ground, ride.ts what the drop becomes |
 | `components/experience/` | /experience |
 | `components/projects/` | List.tsx on the home page; Read.tsx and parts.tsx a project's page |
 | `components/research/` | Sentence.tsx on the home page. /research: Wall.tsx (the page), Top.tsx (name, citations, the strip), Film.tsx (a film in a box), Patent.tsx. works.ts is the data of both; objects.ts stands shapes on things |
+| `components/apps/` | The dock of apps on the home page |
 | `app/options/` | Only what the owner is choosing between now; not there when there's nothing to choose. Not in the nav or the sitemap |
 | `content/` | Every fact and word. Nothing is typed in a component if it's a fact. tools.ts waits for its section; intro.ts has approved words that no section uses |
 | `lib/schema.ts`, `lib/markdown.ts` | The site for machines: structured data on every page, and /index.md, which "/" answers with when asked for text/markdown. Both built from content/. lib/site.ts makes full addresses |
