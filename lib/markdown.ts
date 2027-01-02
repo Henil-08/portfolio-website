@@ -15,7 +15,7 @@ export async function markdown() {
 
 ${profile.name} is an ${profile.role} at ${profile.company}, based in ${profile.location}. ${profile.relocation}.
 
-${list([`Website: ${at("/")}`, `Email: ${profile.email}`, `GitHub: ${profile.links.github}`, `LinkedIn: ${profile.links.linkedin}`, `Google Scholar: ${profile.links.scholar}`])}
+${list([`Website: ${at("/")}`, `Email: ${profile.email}`, `Book a call or write to me: ${at("/#contact")}`, `GitHub: ${profile.links.github}`, `LinkedIn: ${profile.links.linkedin}`, `Google Scholar: ${profile.links.scholar}`])}
 
 ## Experience
 

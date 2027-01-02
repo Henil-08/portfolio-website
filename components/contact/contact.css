@@ -1,13 +1,9 @@
 /* Contact: the mirror, and the booking and the message inside it. */
-.mr-before {
-  height: 100svh;
-  display: grid;
-  place-items: center;
-  color: var(--grey);
-}
 .mr {
   position: relative;
   height: 160svh;
+  /* a link lands where the mercury has filled the window and the words are up */
+  scroll-margin-top: -50svh;
 }
 /* over the metal */
 .mr-pin {
@@ -120,6 +116,10 @@
   transition: color 0.3s;
 }
 .nav[data-mirror] {
+  background: none;
+  color: #fff;
+}
+.at[data-mirror]:has([data-is]) {
   background: none;
   color: #fff;
 }
@@ -442,6 +442,9 @@
     padding: 0 6px;
   }
   /* the form takes the whole window */
+  body:has(.mr-pin[data-open]) .at {
+    visibility: hidden;
+  }
   .mr-pin[data-open] {
     row-gap: 0;
   }

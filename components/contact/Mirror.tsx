@@ -6,13 +6,12 @@
 import { useEffect, useRef, useState } from "react";
 import Logos from "@/components/home/Logos";
 import type { More } from "@/components/home/scene";
-import { rig, twoDrops } from "@/components/metal/rig";
-import { Spare } from "@/components/metal/Spare";
 import Loose from "@/components/site/Loose";
 import { profile } from "@/content/profile";
 import { smooth } from "@/lib/math";
 import Call from "./Call";
 import Write from "./Write";
+import "./contact.css";
 
 const NO_HOLES = new Float32Array(48);
 
@@ -20,15 +19,6 @@ export default function Mirror() {
   const [open, setOpen] = useState<"" | "call" | "write">("");
   const [copied, setCopied] = useState(false);
   const from = useRef<HTMLButtonElement | null>(null);
-  useEffect(
-    () =>
-      rig((M) => {
-        const run = mirror(M);
-        const drops = twoDrops(M, 1.2);
-        return (dt, t) => drops(run(dt, t) ?? [[innerWidth / 2, M.sy - 200, 0], [innerWidth / 2, M.sy - 200, 0]], dt);
-      }),
-    [],
-  );
   useEffect(() => {
     // closed: back to the button that opened it, once it's on the page again
     if (!open) return from.current?.focus({ preventScroll: true });
@@ -52,60 +42,54 @@ export default function Mirror() {
       () => (location.href = `mailto:${profile.email}`),
     );
   return (
-    <>
-      <section className="mr-before" aria-hidden="true">
-        <p>Scroll. This stands in for the section before it.</p>
-      </section>
-      <section className="mr" id="contact">
-        <Spare />
-        <div className="mr-pin" data-open={open || undefined}>
-          <h2>
-            <Loose text="Let's talk" />
-          </h2>
-          {open ? (
-            <div className="mr-in" key={open} role="dialog" aria-label={open === "call" ? "Book a call" : "Write to me"}>
-              {open === "call" ? <Call /> : <Write />}
-              <div className="mr-out">
-                <button className="pill" type="button" onClick={() => setOpen(open === "call" ? "write" : "call")}>
-                  {open === "call" ? "Write instead" : "Book a call instead"}
-                </button>
-                <button
-                  className="pill"
-                  type="button"
-                  aria-label="Close"
-                  onClick={() => setOpen("")}
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6L6 18" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          ) : null}
-          <div className="mr-foot">
-            <p>{profile.email}</p>
-            <div>
-              <button className="btn" type="button" onClick={(e) => show("call", e.currentTarget)} aria-expanded={open === "call"}>
-                Book a call
+    <section className="mr" id="contact">
+      <div className="mr-pin" data-open={open || undefined}>
+        <h2>
+          <Loose text="Let's talk" />
+        </h2>
+        {open ? (
+          <div className="mr-in" key={open} role="dialog" aria-label={open === "call" ? "Book a call" : "Write to me"}>
+            {open === "call" ? <Call /> : <Write />}
+            <div className="mr-out">
+              <button className="pill" type="button" onClick={() => setOpen(open === "call" ? "write" : "call")}>
+                {open === "call" ? "Write instead" : "Book a call instead"}
               </button>
-              <button className="btn" type="button" onClick={(e) => show("write", e.currentTarget)} aria-expanded={open === "write"}>
-                Write to me
+              <button
+                className="pill"
+                type="button"
+                aria-label="Close"
+                onClick={() => setOpen("")}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
               </button>
-              <button className="btn l" type="button" onClick={copy} aria-live="polite">
-                {copied ? "Copied" : "Copy my email"}
-              </button>
-              <Logos />
             </div>
           </div>
+        ) : null}
+        <div className="mr-foot">
+          <p>{profile.email}</p>
+          <div>
+            <button className="btn" type="button" onClick={(e) => show("call", e.currentTarget)} aria-expanded={open === "call"}>
+              Book a call
+            </button>
+            <button className="btn" type="button" onClick={(e) => show("write", e.currentTarget)} aria-expanded={open === "write"}>
+              Write to me
+            </button>
+            <button className="btn l" type="button" onClick={copy} aria-live="polite">
+              {copied ? "Copied" : "Copy my email"}
+            </button>
+            <Logos />
+          </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
 
 /** Its step: the mercury, the opening in it, and where the two drops go inside that. */
-const mirror: More = (M) => {
-  const nav = document.getElementById("nav")!;
+export const mirror: More = (M) => {
+  const over = document.querySelectorAll("#nav, .at"); // white while the mercury is under them
   const all = document.querySelector<HTMLElement>(".mr")!;
   const pin = all.querySelector<HTMLElement>(".mr-pin")!;
   const cut = { x: 0, y: 0, w: 0, h: 0 };
@@ -122,10 +106,10 @@ const mirror: More = (M) => {
     const H = innerHeight;
     const raw = 1 - b.top / H; // 0 as it comes in at the bottom, 1 when it fills the window
     glide = glide === null || M.still ? raw : glide + (raw - glide) * (1 - Math.exp(-dt * 11));
-    M.pinned = b.top < 0 && b.bottom > H;
+    if (b.top < 0 && b.bottom > H) M.pinned = true;
     const up = smooth(0.02, 1.25, glide);
     const top = H * (1 - up) - 90 * up + 40 * (1 - up);
-    nav.toggleAttribute("data-mirror", top < 30);
+    for (const e of over) e.toggleAttribute("data-mirror", top < 30);
     pin.toggleAttribute("data-on", glide > 1.12);
     if (glide <= 0.01) {
       M.sheet = null;

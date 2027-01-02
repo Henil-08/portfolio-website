@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Mirror from "@/components/contact/Mirror";
 import Dock from "@/components/apps/Dock";
 import Ask from "@/components/home/Ask";
 import GitHub from "@/components/home/GitHub";
@@ -20,7 +21,7 @@ import { homeSchema } from "@/lib/schema";
 import { CONTACT, places, PROJECTS } from "@/lib/places";
 
 // In Quicksilver: my name, ask me (with my GitHub), one sentence about what I do, my story,
-// my projects, my research and the apps I use.
+// my projects, my research, the apps I use and how to reach me.
 // [data-metal] is what the liquid metal draws (components/metal). Rebuilt at most once a day, so the
 // GitHub count keeps up.
 export const revalidate = 86400;
@@ -31,6 +32,7 @@ const sections: Named[] = [
   { id: "projects", name: "Projects" },
   { id: "research", name: "Research" },
   { id: "apps", name: "Apps" },
+  { id: "contact", name: "Contact" },
 ];
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -80,6 +82,8 @@ export default async function Home() {
         <Sentence works={works} />
 
         <Dock />
+
+        <Mirror />
       </main>
     </>
   );

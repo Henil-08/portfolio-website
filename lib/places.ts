@@ -1,12 +1,11 @@
-// Where the nav, the buttons and Ask me's answers lead. Contact has no section yet, so it opens an email.
+// Where the nav, the buttons and Ask me's answers lead.
 // When an address changes, change it here and nowhere else.
-import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 
 export const PROJECTS = "/#projects";
 export const EXPERIENCE = "/experience";
 export const RESEARCH = "/research";
-export const CONTACT = `mailto:${profile.email}`;
+export const CONTACT = "/#contact";
 
 export const nav = [
   { label: "Experience", href: EXPERIENCE },
