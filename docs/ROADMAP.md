@@ -54,8 +54,8 @@ How to add a section is in AGENTS.md.
 - [x] Research on the home page: the sentence, after Projects (components/research/, words in content/publications.ts).
 - [x] Research, its own page: /research, live since 2027-01-02 (components/research/Wall.tsx, films in scripts/films/).
 - [ ] From him for Research: whether the numbers in the HAEE and cricket papers may be shown while they are under review. The ideas are on the page, the numbers are not.
-- [x] Apps I use: the dock, live after Research since 2027-01-02 (components/apps/Dock.tsx, content/tools.ts).
-- [ ] Contact: Mirror is picked. Booking a call is at /options/contact/i and j, waiting for his pick; the message is the same in both. Then it moves to components/contact/, becomes the last section of the home page, and CONTACT in lib/places.ts becomes /#contact.
+- [ ] Apps I use: the dock is picked and built at /options/apps/a (content/tools.ts). **Not live until he says so.** Then it moves to components/apps/, after Research on the home page, with its step in Stage.tsx and its list in lib/markdown.ts.
+- [ ] Contact: Mirror is picked. Booking a call is at /options/contact/i and j, waiting for his pick; the message is the same in both. When he says to go live, it moves to components/contact/, becomes the last section of the home page, and CONTACT in lib/places.ts becomes /#contact.
 - [ ] From him for Contact: his Cal.com link (`CAL_LINK`) and a Resend key (`RESEND_API_KEY`), both in .env.local. Until then the times are samples and a message opens in the visitor's mail app. Then book one real call and send one real message: neither has been done yet.
 
 ## Then: two pages about the site

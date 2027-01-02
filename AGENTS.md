@@ -24,11 +24,10 @@ Only agents read this code. Keep it small, keep one place for each thing, and ke
 | `components/home/` | First screens, and scene.ts, which moves all the metal on the home page. opening.ts is the terminal opening |
 | `components/story/` | Experience on the home page (sideways): Path.tsx places it, land.ts is the ground, ride.ts what the drop becomes |
 | `components/experience/` | /experience |
-| `components/apps/` | Apps I use, on the home page: Dock.tsx |
 | `components/projects/` | List.tsx on the home page; Read.tsx and parts.tsx a project's page |
 | `components/research/` | Sentence.tsx on the home page. /research: Wall.tsx (the page), Top.tsx (name, citations, the strip), Film.tsx (a film in a box), Patent.tsx. works.ts is the data of both; objects.ts stands shapes on things |
 | `app/options/` | Only what the owner is choosing between now; not there when there's nothing to choose. Not in the nav or the sitemap |
-| `content/` | Every fact and word. Nothing is typed in a component if it's a fact. intro.ts has approved words that no section uses |
+| `content/` | Every fact and word. Nothing is typed in a component if it's a fact. tools.ts waits for its section; intro.ts has approved words that no section uses |
 | `lib/schema.ts`, `lib/markdown.ts` | The site for machines: structured data on every page, and /index.md, which "/" answers with when asked for text/markdown. Both built from content/. lib/site.ts makes full addresses |
 | `lib/citations.ts`, `lib/scholar.ts` | Citations from my Google Scholar page, once a day. When Scholar says no, content/scholar.json, which `node scripts/scholar.mjs` saves again |
 | `lib/places.ts` | Every address in the nav and buttons |
@@ -46,7 +45,7 @@ Recipes:
 - **A page of its own:** copy app/experience/page.tsx. Start with `<Back to="/#section">`, give it an absolute title and a graph in lib/schema.ts, add it to app/sitemap.ts.
 - **A shape:** a private-use character and a drawing in shapes.ts, in ems around its middle, standing 0.36 under it. No bar thinner than 0.045.
 - **A film:** a function in scripts/films/sets.py that builds its set and returns pose(u), the same at 0 and 1. Look at stills first, then a small preview (`frames=72 size=320x240 samples=8`), then render, one film at a time (5 to 10 minutes each; two at once take far longer), look at every 15th picture and encode.sh. Nothing flat or hand-drawn: he threw that out.
-- **Something the owner has to pick:** a page per option under app/options/, deleted once he has picked. It never goes on the live page first. "Design it" counts as something he has to pick.
+- **Something the owner has to pick:** a page per option under app/options/, deleted once he has picked. It never goes on the live page first, and a pick is not a go-live: wait until he says to put it live. "Design it" counts as something he has to pick.
 
 Before every commit: `npx tsc --noEmit; npx eslint app components lib content`. After adding or removing a page, `npx next typegen` first. For unused code: `npx knip`.
 
