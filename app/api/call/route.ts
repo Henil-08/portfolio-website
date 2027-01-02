@@ -97,14 +97,16 @@ export async function POST(req: Request) {
   const who = link();
   if (!who) return process.env.NODE_ENV === "production" ? no(LATER, 503) : Response.json({ uid: null, sample: true });
 
+  // the title is a field Cal.com requires, though its own page fills it in by itself
   const res = await cal("/bookings", "2026-02-25", {
     method: "POST",
-    body: JSON.stringify({ ...who, start: new Date(start).toISOString(), attendee: { name, email, timeZone: tz, language: "en" }, ...(note ? { bookingFieldsResponses: { notes: note } } : {}) }),
+    body: JSON.stringify({ ...who, start: new Date(start).toISOString(), attendee: { name, email, timeZone: tz, language: "en" }, bookingFieldsResponses: { title: `Call with ${name}`, ...(note ? { notes: note } : {}) } }),
   });
   kept.clear();
   const out = (await res?.json().catch(() => null)) as { data?: { uid?: string }; error?: { message?: string } } | null;
   if (res?.ok && out?.data?.uid) return Response.json({ uid: out.data.uid });
   console.warn(`call: booking said ${res?.status ?? "nothing"} ${out?.error?.message ?? ""}`);
-  // it refuses a time that has just gone with a 400 or a 409
-  return res && [400, 409].includes(res.status) ? no("That time just went. Pick another one.", 409) : no(LATER, 502);
+  // a 400 is also what it says to a form it doesn't like, so a time is gone only when it says so
+  const gone = res?.status === 409 || (res?.status === 400 && /already has booking|not available|no_available|booking_conflict/i.test(out?.error?.message ?? ""));
+  return gone ? no("That time just went. Pick another one.", 409) : no(LATER, 502);
 }
