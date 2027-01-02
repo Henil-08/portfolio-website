@@ -168,6 +168,6 @@ const mirror: More = (M) => {
       return [0, Math.PI].map((o) => [x + Math.cos(t * 5.2 + o) * q, y + Math.sin(t * 5.2 + o) * q, 10.5]);
     }
     const size = Math.min(11, s.height * 0.5);
-    return [-1, 1].map((d, i) => [x + d * (size + 7), y - (M.still ? 0 : Math.max(0, Math.sin(t * 3.4 - i * 0.7)) ** 3 * size * 0.5), size]);
+    return [-1, 1].map((d, i) => [x + d * (size + (W > 820 ? 7 : 6)), y - (M.still ? 0 : Math.max(0, Math.sin(t * 3.4 - i * 0.7)) ** 3 * size * 0.5), size]);
   };
 };
