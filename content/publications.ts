@@ -18,7 +18,7 @@ export type Paper = {
   /** Full venue, from the paper's record. */
   venueFull?: string;
   date: string;
-  status: "Published" | "Under review" | "Submitted";
+  status: "Published" | "Under review";
   authors?: string[];
   doi?: string;
   href?: string;
@@ -43,7 +43,7 @@ export const papers: Paper[] = [
     field: "Machine learning",
     venue: "Journal of Statistics and Data Science in Sports",
     date: "",
-    status: "Submitted",
+    status: "Under review",
     authors: ["Pranav R. Swaminathan", "Henil Gajjar", "Eric A. E. Gerber"],
   },
   {

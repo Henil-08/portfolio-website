@@ -5,7 +5,7 @@ import { projects } from "@/content/projects";
 
 export const PROJECTS = "/#projects";
 export const EXPERIENCE = "/experience";
-export const RESEARCH = "/#research";
+export const RESEARCH = "/research";
 export const CONTACT = `mailto:${profile.email}`;
 
 export const nav = [

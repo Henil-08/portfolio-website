@@ -3,7 +3,7 @@
 // A patent, in the same box as the papers: same type, same order. Its film takes the whole top of the box, and
 // its name stands on it with the two drops as its full stop. HAEE is a subway, the steering system a cockpit.
 import { useState } from "react";
-import type { Work } from "@/components/research/works";
+import type { Work } from "./works";
 import Loose from "@/components/site/Loose";
 import Film from "./Film";
 
@@ -16,7 +16,7 @@ export default function Patent({ w, on, point }: { w: Work; on: boolean; point: 
   const name = steers ? (held ? "Hands on" : "Hands off") : "HAEE";
   return (
     <article data-on={on ? "" : undefined} onPointerEnter={point}>
-      <div className="pn">
+      <div className="pn" data-held={held ? "" : undefined}>
         <Film id={steers ? "steering" : "subway"} at={steers ? (u) => hold(u > HELD[0] && u < HELD[1]) : undefined} />
         <p className="pn-name">
           <Loose key={name} text={name} />

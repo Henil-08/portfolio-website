@@ -15,7 +15,7 @@ Only agents read this code. Keep it small, keep one place for each thing, and ke
 | Where | What |
 |---|---|
 | `app/page.tsx` | The home page: sections in order, and `sections`, the names shown in the nav |
-| `app/{experience,projects/[slug]}/page.tsx` | The pages of their own. Metadata only; the page itself is in components/ |
+| `app/{experience,research,projects/[slug]}/page.tsx` | The pages of their own. Metadata only; the page itself is in components/ |
 | `app/api/ask/` | Ask me. Answers from content/ only, through lib/knowledge.ts |
 | `app/globals.css` | Colours, `.btn` (main button), `.pill` (small one), `.v` (loose word), the nav |
 | `components/site/` | Shared by every page: Nav, Title (section name in the nav), Back, Loose, useReading (what you're reading) |
@@ -24,8 +24,8 @@ Only agents read this code. Keep it small, keep one place for each thing, and ke
 | `components/story/` | Experience on the home page (sideways): Path.tsx places it, land.ts is the ground, ride.ts what the drop becomes |
 | `components/experience/` | /experience |
 | `components/projects/` | List.tsx on the home page; Read.tsx and parts.tsx a project's page |
-| `components/research/` | Sentence.tsx on the home page; works.ts is its data; objects.ts stands shapes on things |
-| `app/options/` | Only what the owner is choosing between now. Bar.tsx switches. Not in the nav or the sitemap |
+| `components/research/` | Sentence.tsx on the home page. /research: Wall.tsx (the page), Top.tsx (name, citations, the strip), Film.tsx (a film in a box), Patent.tsx. works.ts is the data of both; objects.ts stands shapes on things |
+| `app/options/` | Only what the owner is choosing between now; not there when there's nothing to choose. Not in the nav or the sitemap |
 | `content/` | Every fact and word. Nothing is typed in a component if it's a fact. intro.ts and tools.ts wait for their sections |
 | `lib/schema.ts`, `lib/markdown.ts` | The site for machines: structured data on every page, and /index.md, which "/" answers with when asked for text/markdown. Both built from content/. lib/site.ts makes full addresses |
 | `lib/citations.ts`, `lib/scholar.ts` | Citations from my Google Scholar page, once a day. When Scholar says no, content/scholar.json, which `node scripts/scholar.mjs` saves again |

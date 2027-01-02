@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import type { Metal } from "@/components/metal/engine";
 import { tube } from "@/components/metal/tube";
-import { cited } from "@/components/research/cited";
+import { cited } from "./cited";
 import Back from "@/components/site/Back";
 import Loose from "@/components/site/Loose";
 import type { Citations } from "@/lib/scholar";

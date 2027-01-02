@@ -1,8 +1,8 @@
 import type { Metal, Piece } from "@/components/metal/engine";
 
-export const piece = (ch: string): Piece => ({ ch, cb: ch, t: 0, x: 0, y: 0, em: 0, turn: 0 });
+const piece = (ch: string): Piece => ({ ch, cb: ch, t: 0, x: 0, y: 0, em: 0, turn: 0 });
 /** How far the middle of a shape is above the ground it stands on, in ems. */
-export const FOOT = 0.36;
+const FOOT = 0.36;
 
 /** One metal shape for each [data-shape] element, standing on its bottom edge. They spring up one after
  *  another the first time they're on screen, and the one inside [data-on] is bigger and hops. `size`

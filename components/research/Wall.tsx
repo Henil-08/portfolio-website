@@ -1,25 +1,25 @@
 "use client";
 
-// The research page: a wall of papers in boxes of one size, the name of each field taking a box of its own,
+// /research: a wall of papers in boxes of one size, the name of each field taking a box of its own,
 // and the patents at the end, two in a row in the same boxes. Every paper has its shape in metal, and every
 // paper and patent a film of its own.
 import { useEffect, useState } from "react";
 import { drawAgain, rig, twoDrops } from "@/components/metal/rig";
 import { Spare } from "@/components/metal/Spare";
-import { cited } from "@/components/research/cited";
-import { objects } from "@/components/research/objects";
-import type { Work } from "@/components/research/works";
+import { cited } from "./cited";
+import { objects } from "./objects";
+import type { Work } from "./works";
 import Loose from "@/components/site/Loose";
 import type { Citations } from "@/lib/scholar";
 import Film from "./Film";
 import Patent from "./Patent";
 import Top, { PARTS, years } from "./Top";
-import "./page.css";
+import "./wall.css";
 
 /** Initials stay on one line with the name after them. */
 const listed = (names: string[]) => [names.slice(0, -1).join(", "), names[names.length - 1]].filter(Boolean).join(" and ").replace(/\. (?=[A-Z])/g, ".\u00a0");
 
-export default function Research({ works, cites, scholar }: { works: Work[]; cites: Citations; scholar: string }) {
+export default function Wall({ works, cites, scholar }: { works: Work[]; cites: Citations; scholar: string }) {
   const [at, setAt] = useState(works[0].id);
   useEffect(drawAgain, [at]);
   useEffect(

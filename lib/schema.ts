@@ -55,6 +55,13 @@ export const experienceSchema = () => [
   trail(["Experience", "/experience"]),
 ];
 
+export const researchSchema = (works: Work[]) => [
+  site,
+  person,
+  { "@type": "CollectionPage", "@id": at("/research"), url: at("/research"), name: `What ${profile.name} has published`, isPartOf: SITE, about: ME, hasPart: works.map(paper) },
+  trail(["Research", "/research"]),
+];
+
 export const projectSchema = (p: Project) => [
   site,
   person,

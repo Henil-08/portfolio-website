@@ -36,7 +36,7 @@ export async function getWorks(): Promise<Work[]> {
       plain: p.plain,
       about: p.about,
       title: p.title,
-      where: p.status === "Published" ? `${p.venueFull ?? p.venue}, ${p.date}` : `${p.status === "Submitted" ? "Submitted to" : "Under review at"} ${p.venue}`,
+      where: p.status === "Published" ? `${p.venueFull ?? p.venue}, ${p.date}` : `Under review ${p.venue.startsWith("Journal") ? "in" : "at"} ${p.venue}`,
       others: (p.authors ?? []).filter((a) => a !== "Henil Gajjar"),
       patent: p.title === haee.title ? haee.says : undefined,
       cites: live.papers[titleKey(p.title)] ?? null,
